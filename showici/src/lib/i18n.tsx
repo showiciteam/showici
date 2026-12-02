@@ -13,7 +13,7 @@ const dict = {
     "nav.localShows": "Spectacles locaux",
     "nav.bigEvents": "Grands événements",
     "nav.performers": "Artistes",
-    "nav.venues": "Venues",
+    "nav.venues": "Salles",
     "nav.private": "Événements privés",
     "nav.spotlight": "ShowIci Spotlight",
     "nav.news": "Nouvelles",
