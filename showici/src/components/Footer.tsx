@@ -28,6 +28,7 @@ export function Footer() {
         <div className="flex flex-col gap-2">
           <span className="text-sm text-on-dark">{t("footer.follow")} · {SOCIAL_HANDLE}</span>
           <SocialLinks tone="dark" />
+          <a href="mailto:info@showici.com" className={`${linkClass} text-sm`}>info@showici.com</a>
         </div>
       </div>
       <div className="border-t border-ink-line">

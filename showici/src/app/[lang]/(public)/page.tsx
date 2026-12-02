@@ -4,6 +4,7 @@ import { HomeMap } from "@/components/HomeMap";
 import { EventRow, ShowRow, TileCard } from "@/components/cards";
 import { ComingSoon, PageHero, PillLink, RedBand, SectionHead } from "@/components/sections";
 import { FollowButtons } from "@/components/Social";
+import { HomeFaq, faqLd } from "@/components/HomeFaq";
 import Link from "@/components/Link";
 import { getBigEvents, getPerformers, getShows, getStories, getVenues, venueListing } from "@/lib/data";
 import { label } from "@/lib/labels";
@@ -73,8 +74,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const siteLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "ShowIci", url: SITE_URL, logo: `${SITE_URL}/logo.png`, sameAs: SOCIAL_URLS, areaServed: "Québec, Canada" },
+      { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "ShowIci", url: SITE_URL, logo: `${SITE_URL}/logo.png`, email: "info@showici.com", sameAs: SOCIAL_URLS, areaServed: "Québec, Canada" },
       { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "ShowIci", url: SITE_URL, inLanguage: ["fr-CA", "en-CA"], publisher: { "@id": `${SITE_URL}/#organization` } },
+      faqLd(lang),
     ],
   };
 
@@ -147,6 +149,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           )}
         </div>
       </section>
+
+      <HomeFaq lang={lang} />
 
       <RedBand
         title={c.bandTitle}
