@@ -25,11 +25,11 @@ const copy = {
     discover: "Artistes à découvrir",
     discoverSub: "Cette semaine sur scène, partout au Québec",
     allArtists: "Voir tous les artistes",
-    thisWeek: "À l’affiche cette semaine",
+    thisWeek: "Spectacles à Montréal cette semaine",
     allShows: "Voir tous les spectacles",
     spotlight: "ShowIci Spotlight",
     read: "Lire l’entrevue",
-    bandTitle: "Explorez la scène québécoise",
+    bandTitle: "Artistes et salles partout au Québec",
     bandText: "Des artistes, des salles et une communauté passionnée, partout au Québec.",
     soon: "Information à venir",
   },
@@ -42,11 +42,11 @@ const copy = {
     discover: "Artists to discover",
     discoverSub: "On stage this week across Québec",
     allArtists: "See all artists",
-    thisWeek: "On stage this week",
+    thisWeek: "Shows in Montréal this week",
     allShows: "See all shows",
     spotlight: "ShowIci Spotlight",
     read: "Read the interview",
-    bandTitle: "Explore Québec’s live scene",
+    bandTitle: "Artists and venues across Québec",
     bandText: "Artists, venues and a passionate community, all across Québec.",
     soon: "Information coming soon",
   },
@@ -139,7 +139,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <img src={featured.photo} alt={featured.article.artist} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                 <span className="relative w-full bg-gradient-to-t from-black/90 to-transparent p-6 pt-16">
                   <span className="eyebrow text-accent-bright">{featured.article[lang].category} · {featured.city}</span>
-                  <span className="h-display mt-1 block text-[24px] leading-tight">{featured.article[lang].title}</span>
+                  <h3 className="h-display mt-1 text-[24px] leading-tight">{featured.article[lang].title}</h3>
                   <span className="mt-3 inline-block border-b-2 border-accent pb-1 font-display font-bold">{c.read} →</span>
                 </span>
               </Link>

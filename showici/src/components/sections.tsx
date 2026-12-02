@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import Link from "@/components/Link";
 
 /** Hand-drawn red stroke under hero headlines. */
@@ -32,10 +32,13 @@ export function PageHero({
   children?: ReactNode;
   bottomSpace?: string;
 }) {
-  const style = { "--hero-image": `url(${image})` } as CSSProperties;
   return (
-    <section className="hero-photo text-white" style={style}>
-      <div className={`wrap pt-10 sm:pt-14 ${bottomSpace}`}>
+    <section className="hero-photo relative isolate overflow-hidden text-white">
+      {/* A real image (not a CSS background) so the browser finds and loads it right away. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={image} alt="" aria-hidden="true" fetchPriority="high" decoding="async" className="hero-photo-img" />
+      <span className="hero-photo-shade" aria-hidden="true" />
+      <div className={`wrap relative pt-10 sm:pt-14 ${bottomSpace}`}>
         <h1
           className={
             hand
@@ -43,7 +46,7 @@ export function PageHero({
               : "font-display text-[clamp(42px,8vw,84px)] font-extrabold leading-none tracking-[-0.02em]"
           }
         >
-          <span className="block">{title}</span>
+          <span className="block">{title}</span>{" "}
           <span className="block text-accent-bright">{accent}</span>
         </h1>
         <Brush className="ml-6 mt-2.5" />

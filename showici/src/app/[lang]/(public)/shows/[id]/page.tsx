@@ -2,7 +2,6 @@ import { fill } from "@/lib/tr";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { getPerformer, getShow, getShows, getVenue } from "@/lib/data";
-import type { CSSProperties } from "react";
 import { Button, Placeholder, Stars, VideoBox } from "@/components/ui";
 import { ShareMenu } from "@/components/Social";
 import type { Metadata } from "next";
@@ -55,13 +54,19 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
     ...(performer && !show.artistTba && { performer: { "@type": "PerformingGroup", name: performer.name, url: absoluteUrl(`/performers/${performer.id}`) } }),
     ...(show.ticketUrl && { offers: { "@type": "Offer", url: show.ticketUrl, availability: "https://schema.org/InStock" } }),
   };
-  const heroStyle = cover ? ({ "--hero-image": `url(${cover})` } as CSSProperties) : undefined;
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(eventLd) }} />
-      <section className={cover ? "hero-photo text-white" : "bg-ink text-white"} style={heroStyle}>
-        <div className="wrap pb-12 pt-7 sm:pb-16">
+      <section className={cover ? "hero-photo relative isolate overflow-hidden text-white" : "bg-ink text-white"}>
+        {cover && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={cover} alt={show.title} fetchPriority="high" decoding="async" className="hero-photo-img" />
+            <span className="hero-photo-shade" aria-hidden="true" />
+          </>
+        )}
+        <div className="wrap relative pb-12 pt-7 sm:pb-16">
           <Link href="/shows" className="text-sm font-bold text-on-dark no-underline hover:text-white">{tr("← All shows")}</Link>
           <div className="mt-8 flex flex-wrap items-end gap-6">
             <span className="flex-none rounded-2xl bg-accent px-4 py-3 text-center text-[13px] font-bold uppercase leading-tight text-white">

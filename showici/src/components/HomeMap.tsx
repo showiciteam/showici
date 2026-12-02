@@ -98,8 +98,25 @@ export function HomeMap({ venues, performers }: { venues: Venue[]; performers: P
   const perfCount = perfPts.filter((x) => inRegion(x.p.base, x.at, x.p.distanceKm)).length;
   const cities = citiesIn(region);
 
+  // Wait until the map is near the screen before loading Leaflet and the map tiles, so they don't slow the first paint.
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || visible) return;
+    if (!("IntersectionObserver" in window)) return setVisible(true);
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setVisible(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "300px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [visible]);
+
   // Build the map once.
   useEffect(() => {
+    if (!visible) return;
     let cancelled = false;
     loadLeaflet()
       .then((L) => {
@@ -131,7 +148,7 @@ export function HomeMap({ venues, performers }: { venues: Venue[]; performers: P
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, [venuePts, perfPts]);
+  }, [visible, venuePts, perfPts]);
 
   // Region picker moves the map.
   useEffect(() => {
