@@ -71,12 +71,12 @@ export function TileCard({ href, external = false, image, title, meta }: { href:
     <>
       {image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+        <img src={image} alt={title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
       ) : (
         <span className="absolute inset-0 bg-gradient-to-br from-ink-soft to-ink" />
       )}
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-3.5 pt-12">
-        <span className="block font-display text-[17px] font-bold leading-tight">{title}</span>
+        <h3 className="font-display text-[17px] font-bold leading-tight">{title}</h3>
         <span className="mt-0.5 block text-[13px] text-[#E0E0E5]">{meta}</span>
       </span>
     </>
@@ -96,7 +96,7 @@ export function ShowRow({ show, venue }: { show: Show; venue?: Venue }) {
     <Link href={`/shows/${show.id}`} className="flex items-center gap-4 border-t border-white/10 py-3.5 text-white no-underline first:border-t-0 hover:text-white">
       <DateStack day={show.day} date={show.date} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-display font-bold">{show.title}</span>
+        <h3 className="truncate font-display font-bold">{show.title}</h3>
         <span className="block truncate text-sm text-on-dark">{venue ? `${venue.name}, ${venue.city}` : ""}</span>
       </span>
       <span className="hidden rounded-full bg-accent px-3 py-1 text-xs font-bold sm:inline">{label(show.genre, lang)}</span>
@@ -112,10 +112,10 @@ export function EventRow({ e }: { e: BigEvent }) {
       <DateStack day={e.day} date={e.date} month={e.month} />
       {e.image && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={e.image} alt="" loading="lazy" className="hidden h-[60px] w-24 flex-none rounded-lg object-cover sm:block" />
+        <img src={e.image} alt={e.name} loading="lazy" className="hidden h-[60px] w-24 flex-none rounded-lg object-cover sm:block" />
       )}
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-display font-bold">{e.name}</span>
+        <h3 className="truncate font-display font-bold">{e.name}</h3>
         <span className="block truncate text-sm text-on-dark">{[e.venue, e.city].filter(Boolean).join(", ")}</span>
       </span>
       <span className="hidden rounded-full bg-accent px-3 py-1 text-xs font-bold sm:inline">{label(e.category, lang)}</span>
@@ -155,7 +155,7 @@ export function BigEventCard({ e }: { e: BigEvent }) {
     <article className="relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-xl bg-ink text-white">
       {e.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={e.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={e.image} alt={e.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       ) : (
         <Placeholder tone={e.tone} className="absolute inset-0" />
       )}
@@ -215,7 +215,7 @@ export function PerformerRow({ p }: { p: Performer }) {
       <Link href={`/performers/${p.id}`} aria-label={p.name} className="flex h-[100px] w-[168px] flex-none items-center justify-center overflow-hidden rounded-xl bg-ink">
         {picture ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={picture} alt="" loading="lazy" className="h-full w-full object-cover" />
+          <img src={picture} alt={p.name} loading="lazy" className="h-full w-full object-cover" />
         ) : (
           <PlayIcon size={34} color="#E3262F" />
         )}
@@ -250,10 +250,10 @@ export function VenueCard({ v }: { v: Venue }) {
       <Link href={`/venues/${v.id}`} aria-label={v.name} className="relative flex h-40 items-center justify-center bg-[radial-gradient(70%_90%_at_50%_0%,rgba(215,20,31,0.45),transparent_70%),linear-gradient(160deg,#26262B,#121214)]">
         {picture ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={picture} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={picture} alt={v.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         ) : v.logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={v.logo} alt="" loading="lazy" className="h-24 w-40 rounded-lg bg-white object-contain p-2" />
+          <img src={v.logo} alt={`${v.name} logo`} loading="lazy" className="h-24 w-40 rounded-lg bg-white object-contain p-2" />
         ) : (
           <>
             <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{VENUE_ICON[v.type] ?? HALL_ICON}</svg>
