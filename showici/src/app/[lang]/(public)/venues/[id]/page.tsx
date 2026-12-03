@@ -15,6 +15,7 @@ import { label, whenLabel } from "@/lib/labels";
 import { isLang, localize, type Lang } from "@/lib/lang";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import type { Venue } from "@/lib/types";
+import { textInLanguage } from "@/lib/bilingual";
 
 type Params = Promise<{ lang: string; id: string }>;
 
@@ -48,7 +49,7 @@ const copy = {
 };
 
 function describe(v: Venue, lang: Lang) {
-  return `${label(v.type, lang)} ${copy[lang].in} ${placeLabel(v.area, v.city).replace(" · ", ", ")}. ${v.description}`.slice(0, 200);
+  return `${label(v.type, lang)} ${copy[lang].in} ${placeLabel(v.area, v.city).replace(" · ", ", ")}. ${textInLanguage(v.description, lang, Boolean(v.sourceRef))}`.slice(0, 200);
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -147,7 +148,7 @@ export default async function VenueProfile({ params }: { params: Params }) {
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-8">
           <section className="flex flex-col gap-2.5">
             <h2 className="h-display text-[26px]">{c.about}</h2>
-            <p className="whitespace-pre-line text-[17px] leading-relaxed text-graphite">{v.description || c.noDescription}</p>
+            <p className="whitespace-pre-line text-[17px] leading-relaxed text-graphite">{textInLanguage(v.description, lang, Boolean(v.sourceRef)) || c.noDescription}</p>
           </section>
           {featured && (
             <section className="flex flex-col gap-3">
