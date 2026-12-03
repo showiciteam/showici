@@ -80,6 +80,9 @@ export default async function PerformerProfile({ params }: { params: Params }) {
   const isMe = Boolean(user && p.ownerId && user.id === p.ownerId);
   const unclaimed = p.claimed === false;
   const header = p.cover ?? photos[0];
+  // Taller banner trial (option 2): a 3:1 banner capped at 560px, aimed a little above centre.
+  // On one profile only while it is reviewed live; remove the id check to roll it out to everyone.
+  const tallBanner = p.id === "acab575d-6eab-456e-9534-2c2e4b50c24d";
   const family = actFamily(p.actType);
 
   const facts: [string, string][] = [
@@ -110,7 +113,11 @@ export default async function PerformerProfile({ params }: { params: Params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(profileLd) }} />
       {header ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={header} alt={p.name} className="h-[220px] w-full bg-ink object-cover sm:h-[320px]" />
+        <img
+          src={header}
+          alt={p.name}
+          className={tallBanner ? "aspect-[3/1] max-h-[560px] w-full bg-ink object-cover object-[center_35%]" : "h-[220px] w-full bg-ink object-cover sm:h-[320px]"}
+        />
       ) : (
         <div className="h-[220px] bg-[radial-gradient(60%_120%_at_70%_0%,rgba(215,20,31,0.55),transparent_70%),#0B0B0D] sm:h-[300px]" />
       )}
