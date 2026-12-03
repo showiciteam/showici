@@ -69,6 +69,7 @@ function toPerformer(r: any): Performer {
     claimed: Boolean(r.owner),
     photos: photoUrls(r.performer_photos),
     cover: r.cover_path ? mediaUrl(r.cover_path) : undefined,
+    coverPosition: r.cover_position ?? undefined,
     logo: r.logo_path ? mediaUrl(r.logo_path) : undefined,
     links: linkList([["Instagram", r.instagram], ["Facebook", r.facebook], ["TikTok", r.tiktok], ["Music", r.music_url], ["Website", r.website]]),
   };
@@ -102,6 +103,7 @@ function toVenue(r: any): Venue {
     sourceRef: r.source_ref ?? undefined,
     street: r.street ?? "",
     photos: photoUrls(r.venue_photos),
+    coverPosition: r.cover_position ?? undefined,
     logo: r.logo_path ? mediaUrl(r.logo_path) : undefined,
     videos: (r.venue_videos ?? []).slice().sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0)).map((v: any) => ({ title: v.title ?? "", featured: !!v.featured, url: v.youtube_url })),
     links: linkList([["Website", r.website], ["Instagram", r.instagram], ["Facebook", r.facebook], ["YouTube", r.youtube_url]]),

@@ -34,6 +34,8 @@ export interface Performer {
   links?: { label: string; url: string }[];
   /** Header banner and logo uploaded separately from the gallery. */
   cover?: string;
+  /** Vertical framing of the banner photo: 0 = top, 50 = centre, 100 = bottom. */
+  coverPosition?: number;
   logo?: string;
 }
 
@@ -70,6 +72,8 @@ export interface Venue {
   /** "osm:n123" when the listing started from OpenStreetMap data (credited on the page). */
   sourceRef?: string;
   /** Logo uploaded by the venue (live data). */
+  /** Vertical framing of the main photo in the page header: 0 = top, 50 = centre, 100 = bottom. */
+  coverPosition?: number;
   logo?: string;
   /** YouTube videos of the room, featured first is not guaranteed: use `featured`. */
   videos?: { title: string; featured?: boolean; url: string }[];

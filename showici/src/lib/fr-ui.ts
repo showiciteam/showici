@@ -512,4 +512,9 @@ export const FR_UI: Record<string, string> = {
   "☆ Make featured": "☆ Mettre en vedette",
   "✓ Following": "✓ Abonné",
   "📅 Propose date": "📅 Proposer une date",
+  "Banner framing": "Cadrage de la bannière",
+  "Drag the photo up or down to choose what shows at the top of your page.": "Glissez la photo vers le haut ou le bas pour choisir ce qui s’affiche en haut de votre page.",
+  "Top": "Haut",
+  "Centre": "Centre",
+  "Bottom": "Bas",
 };

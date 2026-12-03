@@ -89,6 +89,8 @@ export interface PerformerInput {
   tiktok: string;
   music_url: string;
   website: string;
+  /** Banner framing, 0 (top) to 100 (bottom). */
+  cover_position?: number;
   videos: { youtube_url: string; title: string; featured: boolean }[];
   photos: File[];
   /** Storage paths of photos already saved that the user removed. */
@@ -172,6 +174,8 @@ export async function savePerformer(input: PerformerInput, existingId?: string):
 
 export interface VenueInput {
   name: string;
+  /** Framing of the main photo in the page header, 0 (top) to 100 (bottom). */
+  cover_position?: number;
   type: string;
   street: string;
   city: string;
