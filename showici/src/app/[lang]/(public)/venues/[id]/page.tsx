@@ -97,7 +97,7 @@ export default async function VenueProfile({ params }: { params: Params }) {
     <div className="wrap pb-[72px] pt-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(venueLd) }} />
       {photos.length > 0 ? (
-        <PhotoGallery photos={photos} alt={v.name} layout="hero" />
+        <PhotoGallery photos={photos} alt={v.name} layout="hero" position={v.coverPosition} />
       ) : supabaseEnabled ? (
         <div className="flex h-[200px] items-end rounded-2xl bg-[radial-gradient(60%_120%_at_75%_0%,rgba(215,20,31,0.55),transparent_70%),#0B0B0D] p-6 font-display text-xl font-extrabold text-white sm:h-[240px]">{label(v.type, lang)}</div>
       ) : (
