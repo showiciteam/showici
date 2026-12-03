@@ -183,6 +183,8 @@ export interface StoryArticle {
   en: StoryArticleText;
   fr: StoryArticleText;
   artist: string;
+  /** Genre · role · city line on the follow card. */
+  tagline?: { en: string; fr: string };
   /** The artist's ShowIci performer profile, when there is one. */
   performerId?: string;
   videos: { url: string; en: string; fr: string }[];

@@ -66,7 +66,7 @@ export function SpotlightArticleView({ s, more }: { s: Story; more: Story[] }) {
         )}
         <div className="mt-10 flex flex-wrap items-center gap-4 rounded-[18px] border border-line bg-white p-5 text-ink">
           <span className="flex h-16 w-16 flex-none items-center justify-center rounded-full bg-ink font-display font-extrabold text-accent">{art.artist[0]}</span>
-          <span className="flex-[1_1_220px] text-base"><strong className="text-lg">{fr ? `Suivez ${art.artist}` : `Follow ${art.artist}`}</strong><br /><span className="text-muted">{fr ? "Synth-pop · Auteure-compositrice-interprète · Montréal" : "Synth-pop · Singer-songwriter · Montréal"}</span></span>
+          <span className="flex-[1_1_220px] text-base"><strong className="text-lg">{fr ? `Suivez ${art.artist}` : `Follow ${art.artist}`}</strong><br /><span className="text-muted">{art.tagline ? art.tagline[lang] : fr ? "Synth-pop · Auteure-compositrice-interprète · Montréal" : "Synth-pop · Singer-songwriter · Montréal"}</span></span>
           <span className="flex flex-wrap gap-2">
             {art.performerId && (
               <Link href={`/performers/${art.performerId}`} className="rounded-[10px] bg-accent px-4 py-2.5 text-[15px] font-bold text-white no-underline hover:text-white">{fr ? "Profil ShowIci" : "ShowIci profile"}</Link>

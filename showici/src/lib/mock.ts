@@ -1,5 +1,6 @@
 // Sample data used until Supabase is connected. Names in [brackets] are placeholders.
 import { kbust } from "./spotlight/kbust";
+import { albino } from "./spotlight/albino";
 import type { BigEvent, EventRequest, NewsPost, Performer, Show, Story, Thread, Venue } from "./types";
 
 export const performers: Performer[] = [
@@ -98,6 +99,7 @@ export const eventRequests: EventRequest[] = [
 
 export const stories: Story[] = [
   kbust,
+  albino,
 ];
 
 export const news: NewsPost[] = [
