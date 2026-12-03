@@ -166,15 +166,17 @@ export function Lightbox({ photos, start, onClose, alt }: { photos: string[]; st
  * Photos that open in the full-screen viewer when clicked.
  * "hero" is the venue header collage (adapts to how many photos there are); "grid" is a plain grid.
  */
-export function PhotoGallery({ photos, alt, layout = "grid" }: { photos: string[]; alt: string; layout?: "hero" | "grid" }) {
+export function PhotoGallery({ photos, alt, layout = "grid", position = 35 }: { photos: string[]; alt: string; layout?: "hero" | "grid"; /** Framing of the first photo in the hero: 0 top, 100 bottom. */ position?: number }) {
   const tr = useTr();
   const [open, setOpen] = useState<number | null>(null);
   if (!photos.length) return null;
 
+  // Hero: a 3:1 banner on larger screens (up to 560px tall), so photos aren't cut to a thin strip.
+  const heroBox = "h-[220px] sm:h-auto sm:aspect-[3/1] sm:max-h-[560px]";
   const tile = (src: string, k: number, cls = "", overlay?: React.ReactNode) => (
     <button key={src} type="button" onClick={() => setOpen(k)} aria-label={`Open photo ${k + 1} of ${photos.length}`} className={`group relative overflow-hidden ${cls}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+      <img src={src} alt="" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" style={layout === "hero" && k === 0 ? { objectPosition: `center ${position}%` } : undefined} />
       {overlay}
     </button>
   );
@@ -187,15 +189,15 @@ export function PhotoGallery({ photos, alt, layout = "grid" }: { photos: string[
       </div>
     );
   } else if (photos.length === 1) {
-    body = <div className="h-[220px] overflow-hidden rounded-[18px] sm:h-[320px]">{tile(photos[0], 0, "h-full w-full")}</div>;
+    body = <div className={`${heroBox} overflow-hidden rounded-[18px]`}>{tile(photos[0], 0, "h-full w-full")}</div>;
   } else if (photos.length === 2) {
-    body = <div className="grid h-[200px] grid-cols-2 gap-2.5 overflow-hidden rounded-[18px] sm:h-[320px]">{photos.map((s, k) => tile(s, k, "h-full w-full"))}</div>;
+    body = <div className={`grid ${heroBox} grid-cols-2 gap-2.5 overflow-hidden rounded-[18px]`}>{photos.map((s, k) => tile(s, k, "h-full w-full"))}</div>;
   } else {
     const shown = photos.slice(0, 5);
     const extra = photos.length - shown.length;
     const small = shown.slice(1);
     body = (
-      <div className={`grid h-[220px] gap-2.5 overflow-hidden rounded-[18px] sm:h-[320px] ${small.length >= 4 ? "grid-cols-2 grid-rows-2 sm:grid-cols-4" : "grid-cols-2 grid-rows-2 sm:grid-cols-3"}`}>
+      <div className={`grid ${heroBox} gap-2.5 overflow-hidden rounded-[18px] ${small.length >= 4 ? "grid-cols-2 grid-rows-2 sm:grid-cols-4" : "grid-cols-2 grid-rows-2 sm:grid-cols-3"}`}>
         {tile(shown[0], 0, "col-span-2 row-span-2 h-full w-full max-sm:col-span-2 max-sm:row-span-2")}
         {small.map((s, j) =>
           tile(

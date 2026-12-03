@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { useTr } from "@/lib/i18n";
 import { Chip } from "./ui";
 
@@ -81,13 +82,16 @@ export function Dropzone({ files, onFiles, hint }: { files: File[]; onFiles: (f:
 }
 
 /** One image slot (header photo or logo): shows the current image, lets you pick a new one or remove it. */
-export function SingleImage({ label, hint, url, onFile, onRemove, shape = "wide" }: {
+export function SingleImage({ label, hint, url, onFile, onRemove, shape = "wide", position, onPosition }: {
   label: string;
   hint: string;
   url?: string;
   onFile: (f: File) => void;
   onRemove: () => void;
   shape?: "wide" | "round";
+  /** Wide banners: vertical framing (0 top, 100 bottom) and its setter, to show the framing control. */
+  position?: number;
+  onPosition?: (p: number) => void;
 }) {
   const tr = useTr();
   const box = shape === "round" ? "h-[120px] w-[120px] rounded-full" : "aspect-[3/1] w-full rounded-xl";
@@ -98,7 +102,7 @@ export function SingleImage({ label, hint, url, onFile, onRemove, shape = "wide"
         <label className={`relative flex flex-none cursor-pointer items-center justify-center overflow-hidden border-2 border-dashed border-line-strong bg-paper text-center ${box}`}>
           {url ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={url} alt="" className="absolute inset-0 h-full w-full object-cover" style={shape === "wide" && position != null ? { objectPosition: `center ${position}%` } : undefined} />
           ) : (
             <span className="px-3 text-sm font-bold text-accent-dark underline">{tr("Choose image")}</span>
           )}
@@ -113,6 +117,46 @@ export function SingleImage({ label, hint, url, onFile, onRemove, shape = "wide"
             </span>
           )}
         </div>
+      </div>
+      {shape === "wide" && url && onPosition && <BannerFraming url={url} position={position ?? 35} onPosition={onPosition} />}
+    </div>
+  );
+}
+
+/** Default framing of banner photos: a little above centre, where faces usually are. */
+export const DEFAULT_BANNER_POSITION = 35;
+
+/**
+ * Lets an artist or venue choose which part of their photo shows in the page banner:
+ * drag the preview up or down, or pick Top / Centre / Bottom. The preview has the banner's 3:1 shape.
+ */
+export function BannerFraming({ url, position, onPosition }: { url: string; position: number; onPosition: (p: number) => void }) {
+  const tr = useTr();
+  const drag = useRef<{ y: number; start: number; h: number } | null>(null);
+  const clamp = (n: number) => Math.round(Math.min(100, Math.max(0, n)));
+  const presets: [string, number][] = [[tr("Top"), 0], [tr("Centre"), 50], [tr("Bottom"), 100]];
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="text-sm font-bold text-ink">{tr("Banner framing")}</span>
+      <span className="hint">{tr("Drag the photo up or down to choose what shows at the top of your page.")}</span>
+      <div
+        className="relative aspect-[3/1] w-full cursor-grab touch-none select-none overflow-hidden rounded-xl bg-ink active:cursor-grabbing"
+        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); drag.current = { y: e.clientY, start: position, h: e.currentTarget.clientHeight }; }}
+        onPointerMove={(e) => { const d = drag.current; if (d) onPosition(clamp(d.start - ((e.clientY - d.y) / d.h) * 100)); }}
+        onPointerUp={() => { drag.current = null; }}
+        onPointerCancel={() => { drag.current = null; }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={url} alt="" draggable={false} className="pointer-events-none h-full w-full object-cover" style={{ objectPosition: `center ${position}%` }} />
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {presets.map(([name, p]) => (
+          <button key={p} type="button" onClick={() => onPosition(p)} aria-pressed={position === p} className={`min-h-9 rounded-full border px-3.5 text-sm font-bold ${position === p ? "border-ink bg-ink text-white" : "border-line-strong bg-white text-ink"}`}>{name}</button>
+        ))}
+        <label className="flex flex-1 items-center gap-2 text-sm text-ink-2">
+          <span className="sr-only">{tr("Banner framing")}</span>
+          <input type="range" min={0} max={100} value={position} onChange={(e) => onPosition(Number(e.target.value))} className="w-full min-w-[140px] accent-accent" />
+        </label>
       </div>
     </div>
   );
