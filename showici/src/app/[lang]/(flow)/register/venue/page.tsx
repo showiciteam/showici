@@ -4,7 +4,7 @@ import { useTr } from "@/lib/i18n";
 import Link from "@/components/Link";
 import { useRouter } from "@/lib/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { ChipGroup, Dropzone, FormCard, Notice, SingleImage } from "@/components/form";
+import { ChipGroup, Dropzone, FormCard, Notice, SingleImage, BannerFraming, DEFAULT_BANNER_POSITION } from "@/components/form";
 import { Button } from "@/components/ui";
 import { saveVenue, type Geo } from "@/lib/actions";
 import { AddressAutocomplete } from "@/components/AddressAutocomplete";
@@ -41,6 +41,9 @@ export default function RegisterVenue() {
   // Logo: a saved storage path, or a newly picked file (shown as a local preview).
   const [logoPath, setLogoPath] = useState<string | null>(null);
   const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [coverPosition, setCoverPosition] = useState(DEFAULT_BANNER_POSITION);
+  // The first photo (saved, or else the first new one) is the one shown big in the page header.
+  const coverUrl = useMemo(() => (savedPhotos[0] ? mediaUrl(savedPhotos[0]) : photos[0] ? URL.createObjectURL(photos[0]) : undefined), [savedPhotos, photos]);
   const logoUrl = useMemo(() => (logoFile ? URL.createObjectURL(logoFile) : logoPath ? mediaUrl(logoPath) : undefined), [logoFile, logoPath]);
   const [status, setStatus] = useState<{ kind: "ok" | "error"; msg: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -74,6 +77,7 @@ export default function RegisterVenue() {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         setSavedPhotos((v.venue_photos ?? []).sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0)).map((x: any) => x.storage_path));
         setLogoPath(v.logo_path ?? null);
+        setCoverPosition(v.cover_position ?? DEFAULT_BANNER_POSITION);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const saved = (v.venue_videos ?? []).sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0)).map((x: any) => ({ youtube_url: x.youtube_url, title: x.title ?? "", featured: !!x.featured }));
         // Venues saved before the video list existed had a single YouTube link: start the list with it.
@@ -95,7 +99,7 @@ export default function RegisterVenue() {
         fee_range: f.fee, lead_time: f.lead, open_to_new_acts: f.open, website: f.website, instagram: f.instagram,
         facebook: f.facebook, contact_name: f.contact, contact_role: f.role, phone: f.phone,
         videos: videos.map((v, i) => ({ ...v, title: v.title.trim() || `Video ${i + 1}` })),
-        photos, removedPhotos, publish, geo, logo: { file: logoFile, path: logoPath },
+        photos, removedPhotos, publish, geo, logo: { file: logoFile, path: logoPath }, cover_position: coverPosition,
       },
       existingId,
     );
@@ -172,6 +176,7 @@ export default function RegisterVenue() {
               </div>
             )}
             <Dropzone files={photos} onFiles={(fs) => setPhotos(fs.slice(0, Math.max(0, 12 - savedPhotos.length)))} hint={tr("Show the stage, the room on a busy night, and the outside. JPG or PNG, up to 10 MB, 12 photos max.")} />
+            {coverUrl && <BannerFraming url={coverUrl} position={coverPosition} onPosition={setCoverPosition} />}
           </FormCard>
 
           <FormCard id="v4" title={tr("4. Videos")}>
