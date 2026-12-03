@@ -3,7 +3,7 @@
 import { useTr } from "@/lib/i18n";
 import { useRouter } from "@/lib/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { ChipGroup, Dropzone, FormCard, Notice, SingleImage } from "@/components/form";
+import { ChipGroup, Dropzone, FormCard, Notice, SingleImage, DEFAULT_BANNER_POSITION } from "@/components/form";
 import { Button } from "@/components/ui";
 import { ACT_TYPES, LANGUAGES, actFamily, joinOther, splitOther } from "@/lib/acts";
 import { savePerformer, type Geo } from "@/lib/actions";
@@ -51,6 +51,7 @@ export default function RegisterPerformer() {
   const [coverPath, setCoverPath] = useState<string | null>(null);
   const [logoPath, setLogoPath] = useState<string | null>(null);
   const [coverFile, setCoverFile] = useState<File | null>(null);
+  const [coverPosition, setCoverPosition] = useState(DEFAULT_BANNER_POSITION);
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const coverUrl = useMemo(() => (coverFile ? URL.createObjectURL(coverFile) : coverPath ? mediaUrl(coverPath) : undefined), [coverFile, coverPath]);
   const logoUrl = useMemo(() => (logoFile ? URL.createObjectURL(logoFile) : logoPath ? mediaUrl(logoPath) : undefined), [logoFile, logoPath]);
@@ -82,6 +83,7 @@ export default function RegisterPerformer() {
         setGenres(styles.known);
         setStyleOther(styles.other);
         setCoverPath(p.cover_path ?? null);
+        setCoverPosition(p.cover_position ?? DEFAULT_BANNER_POSITION);
         setLogoPath(p.logo_path ?? null);
         setEventTypes(p.event_types ?? []);
         setDays(p.available_days ?? []);
@@ -126,7 +128,7 @@ export default function RegisterPerformer() {
         event_types: eventTypes, available_days: days, available, contact_name: f.contact,
         instagram: f.instagram, facebook: f.facebook, tiktok: f.tiktok, music_url: f.music, website: f.website,
         videos: videos.map((v, i) => ({ ...v, title: v.title.trim() || `Video ${i + 1}` })), photos, removedPhotos, phone: f.phone, publish, geo,
-        cover: { file: coverFile, path: coverPath }, logo: { file: logoFile, path: logoPath },
+        cover: { file: coverFile, path: coverPath }, cover_position: coverPosition, logo: { file: logoFile, path: logoPath },
       },
       existingId,
     );
@@ -202,7 +204,7 @@ export default function RegisterPerformer() {
 
           <FormCard id="photos" title={tr("3. Photos")}>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] items-start gap-5">
-              <SingleImage label={tr("Header image")} hint={tr("The wide banner at the top of your profile. Landscape, at least 1600 px wide.")} url={coverUrl} onFile={setCoverFile} onRemove={() => { setCoverFile(null); setCoverPath(null); }} />
+              <SingleImage label={tr("Header image")} hint={tr("The wide banner at the top of your profile. Landscape, at least 1600 px wide.")} url={coverUrl} onFile={setCoverFile} onRemove={() => { setCoverFile(null); setCoverPath(null); }} position={coverPosition} onPosition={setCoverPosition} />
               <SingleImage label={tr("Logo")} shape="round" hint={tr("Shown in the circle next to your name. Square works best.")} url={logoUrl} onFile={setLogoFile} onRemove={() => { setLogoFile(null); setLogoPath(null); }} />
             </div>
             <h3 className="mt-1 text-[17px] font-bold">{tr("Gallery")}</h3>
