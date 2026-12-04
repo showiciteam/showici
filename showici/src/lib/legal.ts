@@ -13,7 +13,7 @@ const PRIVACY_EMAIL = "privacy@showici.com";
 export const terms: Record<"en" | "fr", LegalDoc> = {
   en: {
     title: "Terms of use",
-    updated: "Last updated: November 26, 2026",
+    updated: "Last updated: December 4, 2026",
     intro: "These terms explain how ShowIci works and what we expect from everyone who uses it. By creating an account or using the site, you agree to them. Please read them, along with our Privacy policy.",
     sections: [
       { h: "1. Who we are", p: ["ShowIci (“ShowIci”, “we”) is an online platform based in Montréal, Québec, that helps venues, event planners and performers (bands, DJs, comedians, magicians, dancers and other acts) find each other, and lets the public browse upcoming shows. You can reach us with the Contact link on any page."] },
@@ -47,7 +47,7 @@ export const terms: Record<"en" | "fr", LegalDoc> = {
       ] },
       { h: "7. Reviews", p: ["Reviews must be honest, based on a real experience and only written after talking with that member on ShowIci. Don't review yourself, someone you're close to or a competitor, and don't offer or accept anything in exchange for a review. We may remove reviews that break these rules."] },
       { h: "8. Your content", p: [
-        "You keep ownership of what you post (text, photos, logos, video links, reviews). You give ShowIci a free, non-exclusive, worldwide licence to host, display, reproduce and adapt it (for example, resizing a photo) to run ShowIci and to promote ShowIci and your listing, including on our social media pages. This licence ends when you delete the content or your account, except for copies already shared publicly and reasonable backup copies.",
+        "You keep ownership of what you post (text, photos, logos, video links, reviews). You give ShowIci a free, non-exclusive, worldwide licence to host, display, reproduce and adapt it (for example, resizing a photo) to run ShowIci and to promote ShowIci and your listing in our marketing, including our website, social media, newsletters, ads and printed materials, crediting you when reasonable. This licence ends when you delete the content or your account, except for copies already shared publicly and reasonable backup copies.",
         "You confirm you have the rights needed for everything you post, including the consent of identifiable people in your photos and videos.",
       ] },
       { h: "9. What's not allowed", p: [
@@ -73,7 +73,7 @@ export const terms: Record<"en" | "fr", LegalDoc> = {
   },
   fr: {
     title: "Conditions d'utilisation",
-    updated: "Dernière mise à jour : 26 novembre 2026",
+    updated: "Dernière mise à jour: 4 décembre 2026",
     intro: "Ces conditions expliquent le fonctionnement de ShowIci et ce que nous attendons de toutes les personnes qui l'utilisent. En créant un compte ou en utilisant le site, vous les acceptez. Veuillez les lire, ainsi que notre Politique de confidentialité.",
     sections: [
       { h: "1. Qui nous sommes", p: ["ShowIci (« ShowIci », « nous ») est une plateforme en ligne basée à Montréal (Québec) qui aide les salles, les organisateurs d'événements et les artistes (groupes, DJ, humoristes, magiciens, danseurs et autres numéros) à se trouver, et qui permet au public de consulter les spectacles à venir. Vous pouvez nous joindre par le lien Contact au bas de chaque page."] },
@@ -107,7 +107,7 @@ export const terms: Record<"en" | "fr", LegalDoc> = {
       ] },
       { h: "7. Avis", p: ["Les avis doivent être honnêtes, fondés sur une expérience réelle et rédigés seulement après avoir échangé avec ce membre sur ShowIci. N'évaluez pas votre propre compte, un proche ou un concurrent, et n'offrez ni n'acceptez rien en échange d'un avis. Nous pouvons retirer les avis qui ne respectent pas ces règles."] },
       { h: "8. Votre contenu", p: [
-        "Vous restez propriétaire de ce que vous publiez (textes, photos, logos, liens vidéo, avis). Vous accordez à ShowIci une licence gratuite, non exclusive et mondiale pour l'héberger, l'afficher, le reproduire et l'adapter (par exemple, redimensionner une photo) afin d'exploiter ShowIci et de promouvoir ShowIci et votre fiche, y compris sur nos réseaux sociaux. Cette licence prend fin lorsque vous supprimez le contenu ou votre compte, sauf pour les copies déjà partagées publiquement et les copies de sauvegarde raisonnables.",
+        "Vous restez propriétaire de ce que vous publiez (textes, photos, logos, liens vidéo, avis). Vous accordez à ShowIci une licence gratuite, non exclusive et mondiale pour l'héberger, l'afficher, le reproduire et l'adapter (par exemple, redimensionner une photo) afin d'exploiter ShowIci et de promouvoir ShowIci et votre fiche dans nos communications marketing, y compris notre site web, nos réseaux sociaux, nos infolettres, nos publicités et nos imprimés, en vous créditant lorsque c'est raisonnable. Cette licence prend fin lorsque vous supprimez le contenu ou votre compte, sauf pour les copies déjà partagées publiquement et les copies de sauvegarde raisonnables.",
         "Vous confirmez détenir les droits nécessaires pour tout ce que vous publiez, y compris le consentement des personnes reconnaissables sur vos photos et vidéos.",
       ] },
       { h: "9. Ce qui est interdit", p: [
