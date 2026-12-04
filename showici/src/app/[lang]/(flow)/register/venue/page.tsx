@@ -176,6 +176,7 @@ export default function RegisterVenue() {
               </div>
             )}
             <Dropzone files={photos} onFiles={(fs) => setPhotos(fs.slice(0, Math.max(0, 12 - savedPhotos.length)))} hint={tr("Show the stage, the room on a busy night, and the outside. JPG or PNG, up to 10 MB, 12 photos max.")} />
+            <p className="hint mt-2">{tr("Photos you upload may be shared by ShowIci to promote your venue, with credit to you.")}</p>
             {coverUrl && <BannerFraming url={coverUrl} position={coverPosition} onPosition={setCoverPosition} />}
           </FormCard>
 
@@ -214,7 +215,7 @@ export default function RegisterVenue() {
               <label className="label">{tr("Role")}<select value={f.role} onChange={(e) => set("role", e.target.value)} className="input"><option value="Owner">{tr("Owner")}</option><option value="Manager">{tr("Manager")}</option><option value="Booker">{tr("Booker")}</option></select></label>
               <label className="label">{tr("Phone")}<input type="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} className="input" placeholder="514-555-0123" /><span className="hint">{tr("Private. Never shown on your page.")}</span></label>
             </div>
-            <label className="flex items-start gap-2.5 text-sm text-slate"><input type="checkbox" required className="mt-0.5 h-[18px] w-[18px] flex-none accent-ink" />{tr("I’m authorized to list this venue, and I agree to the")} <a href="/terms" target="_blank" rel="noopener">{tr("Terms")}</a>.</label>
+            <label className="flex items-start gap-2.5 text-sm text-slate"><input type="checkbox" required className="mt-0.5 h-[18px] w-[18px] flex-none accent-ink" />{tr("I’m authorized to list this venue and I have the rights to its photos. I allow ShowIci to use them to promote my venue and ShowIci (website, social media, newsletters and ads). I agree to the")} <a href="/terms" target="_blank" rel="noopener">{tr("Terms")}</a>.</label>
             {existingId && <p className="hint text-sm">{tr("Currently")} {published ? tr("published") : tr("a draft (hidden from the public)")}.</p>}
             {status && <Notice kind={status.kind}>{status.msg}</Notice>}
             <div className="flex flex-wrap justify-end gap-2.5">
