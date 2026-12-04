@@ -221,6 +221,7 @@ export default function RegisterPerformer() {
               </div>
             )}
             <Dropzone files={photos} onFiles={(fs) => setPhotos(fs.slice(0, Math.max(0, 12 - savedPhotos.length)))} hint={tr("JPG or PNG, up to 10 MB each. Up to 12 photos. Live shots work best. These appear in the Photos section of your profile.")} />
+            <p className="hint mt-2">{tr("Photos you upload may be shared by ShowIci to promote your profile, with credit to you.")}</p>
           </FormCard>
 
           <FormCard id="videos" title={tr("4. Videos and links")}>
@@ -282,7 +283,7 @@ export default function RegisterPerformer() {
               <div className="flex flex-[1_1_200px] flex-col gap-1"><span className="h-display text-xl">{f.name || tr("Your act name")}</span><span className="hint">{tr(actType[0])} · {joinOther(genres, styleOther).map(tr).join(", ")} · {radius} km · {videos.length} {tr("videos")} · {photoCount} {tr("photos")}</span></div>
               {existingId && <span className={`rounded-full px-3 py-1 text-sm font-bold ${published ? "bg-success text-success-ink" : "bg-line"}`}>{published ? tr("Published") : tr("Draft")}</span>}
             </div>
-            <label className="flex items-start gap-2.5 text-sm text-slate"><input type="checkbox" required className="mt-0.5 h-[18px] w-[18px] flex-none accent-ink" />{tr("I confirm I have the rights to the photos and videos, and I agree to the")} <a href="/terms" target="_blank" rel="noopener">{tr("Terms")}</a>.</label>
+            <label className="flex items-start gap-2.5 text-sm text-slate"><input type="checkbox" required className="mt-0.5 h-[18px] w-[18px] flex-none accent-ink" />{tr("I confirm I have the rights to the photos and videos, and I allow ShowIci to use them to promote my profile and ShowIci (website, social media, newsletters and ads). I agree to the")} <a href="/terms" target="_blank" rel="noopener">{tr("Terms")}</a>.</label>
             {status && <Notice kind={status.kind}>{status.msg}</Notice>}
             <div className="flex flex-wrap justify-end gap-2.5">
               <Button variant="secondary" disabled={busy || !f.name} onClick={() => save(false)}>{tr("Save as draft")}</Button>
