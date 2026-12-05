@@ -34,3 +34,7 @@ where not exists (select 1 from public.performer_videos where performer_id = '3f
 
 -- Dec 5, 2026: Linktree removed from the live row (it exposes his direct email).
 update public.performers set website = null where id = '3f3998c1-b6f6-4859-a6b2-6e742e2ee845' and website = 'https://linktr.ee/felixemond';
+
+-- Dec 5, 2026: bio updated with the artist's answers (open mic, travels anywhere, corporate events, own equipment).
+update public.performers set bio = 'Humoriste de la nouvelle génération originaire de Trois-Rivières, Félix Emond fait de l''humour depuis l''âge de 18 ans. Cet « observateur comique » autodidacte dit tout haut ce que les gens pensent tout bas. Il anime L''Open mic du District Golf à Trois-Rivières et se déplace partout pour des soirées d''humour et des événements corporatifs, avec son propre matériel (prix à discuter).'
+where id = '3f3998c1-b6f6-4859-a6b2-6e742e2ee845';
