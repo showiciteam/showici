@@ -21,6 +21,15 @@ const FR: Record<string, string> = {
   Covers: "Reprises",
   Originals: "Compositions",
   Both: "Reprises et compositions",
+  // Comedy content
+  "Clean (all ages)": "Pour tous",
+  "Mature (18+)": "Pour adultes (18+)",
+  "Can adapt to the crowd": "S’adapte au public",
+  // Profile details and links
+  "On request": "Sur demande",
+  "Prefer not to say": "Sur demande",
+  Website: "Site web",
+  Music: "Musique",
   // Styles
   Rock: "Rock",
   Pop: "Pop",

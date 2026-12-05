@@ -222,7 +222,7 @@ export function PerformerRow({ p }: { p: Performer }) {
       </Link>
       <div className="flex flex-[1_1_240px] flex-col gap-1">
         <span className="font-display text-xl font-extrabold">{p.name}</span>
-        <span className="text-[15px] text-slate">{[p.actType, p.repertoire, ...p.genres].map((g) => label(g, lang)).join(" · ")}</span>
+        <span className="text-[15px] text-slate">{[p.actType, p.repertoire, ...p.genres].filter(Boolean).map((g) => label(g, lang)).join(" · ")}</span>
         <span className="text-sm text-muted">{p.base} · {p.claimed === false ? c.listed : c.travels(p.travelKm)}</span>
       </div>
       <Link href={`/performers/${p.id}`} className="font-display font-bold no-underline">{c.viewProfile} →</Link>

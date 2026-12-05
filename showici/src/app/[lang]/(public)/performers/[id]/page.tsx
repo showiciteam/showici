@@ -1,6 +1,7 @@
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { SaveButton } from "@/components/ProfileActions";
+import { ContactButton } from "@/components/ContactDialog";
 import { getPerformer, getReviewsFor, getShows, getVenues } from "@/lib/data";
 import { isSaved } from "@/lib/dashboard";
 import { getSessionUser } from "@/lib/session";
@@ -29,7 +30,11 @@ const copy = {
     noReviewsYet: (n: string) => `Aucun avis pour l’instant. Les salles et les organisateurs peuvent laisser un avis sur ${n} après avoir échangé sur ShowIci.`,
     facts: { type: "Type", members: "membres", performers: "artistes", languages: "Langues", set: "Durée du spectacle", fee: "Cachet habituel", base: "Basé à", travel: "Déplacements", upTo: (n: number) => `Jusqu’à ${n} km` },
     online: "Sur le web", book: (n: string) => `Réserver ${n}?`,
-    notHere: (n: string) => `${n} n’est pas encore sur ShowIci : les messages ne peuvent pas l’atteindre ici. Contactez l’artiste par ses liens officiels ci-dessus.`,
+    contactIt: (n: string) => `Contacter ${n}`,
+    notHere: (n: string) => `Inscrivez-vous sur ShowIci pour contacter ${n}. Nous lui transmettons votre demande, et vos coordonnées restent privées jusqu’à ce que vous conveniez des détails.`,
+    notHereIn: (n: string) => `Envoyez votre demande à ShowIci et nous la transmettrons à ${n}. Vos coordonnées restent privées jusqu’à ce que vous conveniez des détails.`,
+    signupToContact: (n: string) => `S’inscrire pour contacter ${n}`, haveAccount: "Déjà membre? Se connecter",
+    contactMsg: (n: string) => `Bonjour, j’aimerais contacter ${n} pour `,
     sources: "Ces informations viennent de notre entrevue et des pages publiques de l’artiste, et peuvent ne plus être à jour. Une erreur, ou vous voulez retirer cette page? Écrivez-nous avec le lien Contact au bas de la page.",
     planning: "Vous organisez un spectacle ou une fête?", planningText: (n: string) => `Écrivez à ${n} sur ShowIci. Vos coordonnées restent privées et vous convenez du paiement directement.`,
     caption: (n: string, t: string) => `${n} sur ShowIci : ${t}. Les artistes d’ici.`,
@@ -45,7 +50,11 @@ const copy = {
     noReviewsYet: (n: string) => `No reviews yet. Venues and planners can review ${n} after talking on ShowIci.`,
     facts: { type: "Type", members: "members", performers: "performers", languages: "Languages", set: "Set length", fee: "Typical fee", base: "Based in", travel: "Travels", upTo: (n: number) => `Up to ${n} km` },
     online: "Find them online", book: (n: string) => `Want to book ${n}?`,
-    notHere: (n: string) => `${n} isn’t on ShowIci yet, so messages can’t reach them here. Contact them through their official links above.`,
+    contactIt: (n: string) => `Contact ${n}`,
+    notHere: (n: string) => `Sign up on ShowIci to contact ${n}. We pass your request along, and your contact details stay private until you agree on the details.`,
+    notHereIn: (n: string) => `Send your request to ShowIci and we’ll pass it along to ${n}. Your contact details stay private until you agree on the details.`,
+    signupToContact: (n: string) => `Sign up to contact ${n}`, haveAccount: "Already a member? Log in",
+    contactMsg: (n: string) => `Hi, I’d like to contact ${n} about `,
     sources: "Details come from our interview and the artist’s public pages, and may be out of date. Something wrong, or want this page removed? Use Contact at the bottom of the page.",
     planning: "Planning a show or party?", planningText: (n: string) => `Message ${n} through ShowIci. Contact details stay private, and you agree on payment directly.`,
     caption: (n: string, t: string) => `${n} on ShowIci: ${t}. Book local talent.`,
@@ -87,7 +96,7 @@ export default async function PerformerProfile({ params }: { params: Params }) {
     [lang === "fr" ? "Répertoire" : family.repertoireLabel, label(p.repertoire, lang)],
     [c.facts.languages, p.languages.join(", ")],
     [c.facts.set, p.setLength],
-    [c.facts.fee, p.feeRange],
+    [c.facts.fee, label(p.feeRange, lang)],
     [c.facts.base, p.base],
     [c.facts.travel, unclaimed ? "" : c.facts.upTo(p.travelKm)],
   ];
@@ -247,13 +256,22 @@ export default async function PerformerProfile({ params }: { params: Params }) {
             {(p.links?.length ?? 0) > 0 && (
               <div className="card flex flex-col gap-3 p-[22px]">
                 <h3 className="h-display text-xl">{c.online}</h3>
-                <div className="flex flex-wrap gap-2">{p.links!.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line-strong bg-white px-3 py-1 text-[13px] text-graphite no-underline">{l.label} ↗</a>)}</div>
+                <div className="flex flex-wrap gap-2">{p.links!.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line-strong bg-white px-3 py-1 text-[13px] text-graphite no-underline">{label(l.label, lang)} ↗</a>)}</div>
               </div>
             )}
             {unclaimed && (
               <div className="flex flex-col gap-3 rounded-2xl bg-sand p-[22px]">
                 <strong className="text-[17px]">{c.book(p.name)}</strong>
-                <span className="text-[15px] text-slate">{c.notHere(p.name)}</span>
+                <span className="text-[15px] text-slate">{user ? c.notHereIn(p.name) : c.notHere(p.name)}</span>
+                {user ? (
+                  <ContactButton label={c.contactIt(p.name)} preset={{ role: "planner", topic: "Help finding an act", message: c.contactMsg(p.name) }}
+                    className="min-h-11 rounded-[10px] bg-accent px-[18px] py-3 text-[15px] font-bold text-white" />
+                ) : (
+                  <>
+                    <Button href={`/signup?role=planner&next=${encodeURIComponent(`/performers/${p.id}`)}`} variant="accent">{c.signupToContact(p.name)}</Button>
+                    <Link href={`/login?next=${encodeURIComponent(`/performers/${p.id}`)}`} className="text-center text-[14px] font-bold text-graphite">{c.haveAccount}</Link>
+                  </>
+                )}
                 <p className="text-[13px] leading-relaxed text-muted">{c.sources}</p>
               </div>
             )}

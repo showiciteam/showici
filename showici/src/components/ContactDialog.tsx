@@ -56,23 +56,25 @@ const T = {
   close: { en: "Close", fr: "Fermer" },
 } satisfies Record<string, Record<L, string>>;
 
-export function ContactButton({ className = "", label = "Contact" }: { className?: string; label?: string }) {
+type Preset = { role?: string; topic?: string; message?: string };
+
+export function ContactButton({ className = "", label = "Contact", preset }: { className?: string; label?: string; preset?: Preset }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={className}>{label}</button>
-      {open && <ContactDialog onClose={() => setOpen(false)} />}
+      {open && <ContactDialog onClose={() => setOpen(false)} preset={preset} />}
     </>
   );
 }
 
-export function ContactDialog({ onClose }: { onClose: () => void }) {
+export function ContactDialog({ onClose, preset }: { onClose: () => void; preset?: Preset }) {
   const { lang: rawLang } = useLang();
   const lang: L = rawLang === "fr" ? "fr" : "en";
-  const [role, setRole] = useState("");
-  const [topic, setTopic] = useState("");
+  const [role, setRole] = useState(preset?.role ?? "");
+  const [topic, setTopic] = useState(preset?.topic ?? "");
   const [details, setDetails] = useState<Record<string, string>>({});
-  const [f, setF] = useState({ name: "", email: "", phone: "", message: "", website2: "" });
+  const [f, setF] = useState({ name: "", email: "", phone: "", message: preset?.message ?? "", website2: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);

@@ -46,7 +46,7 @@ function toPerformer(r: any): Performer {
     initials: String(r.name).replace(/[^A-Za-zÀ-ÿ ]/g, "").split(" ").map((w: string) => w[0]).join("").slice(0, 2).toUpperCase() || "?",
     actType: r.act_type,
     genres: r.genres ?? [],
-    repertoire: r.repertoire ?? "Covers",
+    repertoire: (r.repertoire ?? "") as Performer["repertoire"],
     base: r.base_city ?? "",
     travelKm: r.travel_km ?? 50,
     distanceKm: Math.round(r.distance_km ?? 0),
@@ -71,7 +71,7 @@ function toPerformer(r: any): Performer {
     cover: r.cover_path ? mediaUrl(r.cover_path) : undefined,
     coverPosition: r.cover_position ?? undefined,
     logo: r.logo_path ? mediaUrl(r.logo_path) : undefined,
-    links: linkList([["Instagram", r.instagram], ["Facebook", r.facebook], ["TikTok", r.tiktok], ["Music", r.music_url], ["Website", r.website]]),
+    links: linkList([["Instagram", r.instagram], ["Facebook", r.facebook], ["TikTok", r.tiktok], [/youtube\.com|youtu\.be/.test(r.music_url ?? "") ? "YouTube" : "Music", r.music_url], ["Website", r.website]]),
   };
 }
 
