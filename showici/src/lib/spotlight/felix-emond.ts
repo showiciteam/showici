@@ -10,6 +10,7 @@ export const felixEmond: Story = {
   date: "Dec 5",
   read: "5 min read",
   photo: "/spotlight/felix-emond-theatre.webp",
+  published: "2026-12-05",
   tone: "ph-3",
   video: true,
   article: {

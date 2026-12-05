@@ -10,6 +10,7 @@ export const kbust: Story = {
   date: "Nov 24",
   read: "6 min read",
   photo: "/spotlight/kbust-whisky-a-go-go.webp",
+  published: "2026-11-24",
   tone: "ph-1",
   video: true,
   article: {

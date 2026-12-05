@@ -98,11 +98,8 @@ export const eventRequests: EventRequest[] = [
   { id: "r6", type: "Birthday", date: "Sun, Nov 15", city: "Terrebonne", guests: "25 – 75 guests", wants: "Band", budget: "$300 – $600", language: "Français", note: "[Planner note: surprise party, classic rock.]", postedAgo: "3 days ago", replies: "[N]", tone: "ph-2" },
 ];
 
-export const stories: Story[] = [
-  kbust,
-  albino,
-  felixEmond,
-];
+/** Spotlight stories, newest first: the newest published one is featured on the home, Artists and Spotlight pages. */
+export const stories: Story[] = [kbust, albino, felixEmond].sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
 
 export const news: NewsPost[] = [
   { id: "n1", category: "Platform updates", title: "Performers can now feature their best YouTube video", dek: "[What changed on profiles and how to set your featured video.]", date: "[Date]", tone: "ph-2" },

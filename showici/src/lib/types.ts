@@ -163,6 +163,8 @@ export interface Story {
   photo: string;
   tone: Tone;
   video: boolean;
+  /** ISO publication date. Stories are listed newest first, so the newest one is featured everywhere. */
+  published?: string;
   /** Real interview content. Stories without it are sample cards that render placeholders. */
   article?: StoryArticle;
   /** Waiting for the artist's approval: reachable by direct link only, not listed and not indexed. */

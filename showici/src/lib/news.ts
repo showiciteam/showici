@@ -245,4 +245,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   },
 ];
 
+// Keep the newest article first, so it is the featured one on the News page.
+NEWS_ARTICLES.sort((a, b) => b.published.localeCompare(a.published));
+
 export const getNewsArticle = (slug: string) => NEWS_ARTICLES.find((a) => a.slug === slug);

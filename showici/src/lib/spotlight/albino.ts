@@ -10,6 +10,7 @@ export const albino: Story = {
   date: "Nov 27",
   read: "5 min read",
   photo: "/spotlight/albino-cafe-ligne-verte.webp",
+  published: "2026-11-27",
   tone: "ph-2",
   video: false,
   draft: true,
