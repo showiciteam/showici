@@ -49,9 +49,9 @@ const copy = {
     style: "Style de musique", styleHint: "Ex. : latin, pop", language: "Langue de prestation", budget: "Budget", optional: "(optionnel)",
     note: "Détails supplémentaires", noteHint: "Ex. : groupe live pour la première heure, puis un DJ pour danser. Système de son requis.",
     privacyTitle: "Confidentialité et fonctionnement",
-    privacy: ["Votre adresse exacte reste privée.", "Votre demande n’apparaît jamais publiquement : seuls les artistes inscrits qui correspondent à vos critères la voient.", "Le paiement est convenu directement entre vous et l’artiste choisi."],
+    privacy: ["Votre adresse exacte reste privée.", "Votre demande n’apparaît jamais publiquement: seuls les artistes inscrits qui correspondent à vos critères la voient.", "Le paiement est convenu directement entre vous et l’artiste choisi."],
     posting: "Publication…", post: "Publier ma demande",
-    demo: "Mode démo : votre demande est valide. Connectez Supabase pour l’enregistrer pour vrai.",
+    demo: "Mode démo: votre demande est valide. Connectez Supabase pour l’enregistrer pour vrai.",
     nextTitle: "Et ensuite?",
     steps: [
       ["Votre demande est envoyée aux artistes correspondants", "Les artistes de votre région qui font ce genre d’événement la reçoivent."],

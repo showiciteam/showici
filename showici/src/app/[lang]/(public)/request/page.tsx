@@ -7,7 +7,7 @@ import { RequestForm } from "./RequestForm";
 const copy = {
   fr: {
     seoTitle: "Trouver un artiste pour un mariage, un anniversaire ou une fête · ShowIci",
-    seoDescription: "Décrivez votre événement privé une seule fois : les groupes, DJ, mariachis, humoristes et magiciens de votre région vous écrivent avec leurs vidéos et leurs prix. Sans commission.",
+    seoDescription: "Décrivez votre événement privé une seule fois: les groupes, DJ, mariachis, humoristes et magiciens de votre région vous écrivent avec leurs vidéos et leurs prix. Sans commission.",
     title: "Votre événement.",
     accent: "Leur talent.",
     lead: "Trouvez le divertissement parfait pour votre événement, parmi des artistes locaux du Québec.",
