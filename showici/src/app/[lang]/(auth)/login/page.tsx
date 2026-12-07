@@ -13,7 +13,7 @@ const copy = {
     welcome: "Bon retour", email: "Courriel", emailHint: "vous@exemple.com", password: "Mot de passe", keep: "Rester connecté",
     forgot: "Mot de passe oublié?", login: "Se connecter", loggingIn: "Connexion…", newHere: "Nouveau sur ShowIci?", create: "Créer un compte",
     resetTitle: "Réinitialiser le mot de passe", resetText: "Entrez votre courriel et nous vous enverrons un lien pour choisir un nouveau mot de passe.",
-    send: "Envoyer le lien", sent: "Vérifiez votre boîte de réception : si un compte existe pour ce courriel, un lien est en route.",
+    send: "Envoyer le lien", sent: "Vérifiez votre boîte de réception: si un compte existe pour ce courriel, un lien est en route.",
   },
   en: {
     expired: "That link has expired or was already used. Log in, or ask for a new link.",
