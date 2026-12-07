@@ -15,9 +15,11 @@ const selectClass = "min-h-12 w-full min-w-0 cursor-pointer rounded-xl border-0 
  * Region, city and distance pickers for the artists and venues searches.
  * Regions around Montréal list their cities; other regions use a distance from their centre.
  */
-export function RegionFilter({ region, city, radius, onRegion, onCity, onRadius }: {
+export function RegionFilter({ region, city, radius, onRegion, onCity, onRadius, regions = REGIONS }: {
   region: Region; city: City | null; radius: number;
   onRegion: (r: Region) => void; onCity: (c: City | null) => void; onRadius: (km: number) => void;
+  /** Regions to offer (the artists page adds "Hors Québec"). */
+  regions?: Region[];
 }) {
   const { lang } = useLang();
   const c = copy[lang];
@@ -30,8 +32,8 @@ export function RegionFilter({ region, city, radius, onRegion, onCity, onRadius 
     <>
       <label className="flex-[1_1_200px]">
         <span className="sr-only">{c.region}</span>
-        <select className={selectClass} value={region.key} onChange={(e) => onRegion(REGIONS.find((r) => r.key === e.target.value) ?? REGIONS[0])}>
-          {REGIONS.map((r) => <option key={r.key} value={r.key}>{r[lang]}</option>)}
+        <select className={selectClass} value={region.key} onChange={(e) => onRegion(regions.find((r) => r.key === e.target.value) ?? regions[0])}>
+          {regions.map((r) => <option key={r.key} value={r.key}>{r[lang]}</option>)}
         </select>
       </label>
       {cities.length > 0 && (
@@ -51,7 +53,7 @@ export function RegionFilter({ region, city, radius, onRegion, onCity, onRadius 
           </select>
         </label>
       )}
-      {region.key !== ALL_QUEBEC && !hasCityList(region) && (
+      {region.key !== ALL_QUEBEC && region.key !== "outside" && !hasCityList(region) && (
         <label className="flex-[0_1_130px]">
           <span className="sr-only">{c.within}</span>
           <select className={selectClass} value={radius} onChange={(e) => onRadius(Number(e.target.value))}>
@@ -68,6 +70,7 @@ export function regionLabel(region: Region, radius: number, city: City | null | 
   const name = region[lang];
   if (city) return `${city.name} · ${name}`;
   if (region.key === ALL_QUEBEC) return lang === "fr" ? "Partout au Québec" : "Anywhere in Québec";
+  if (region.key === "outside") return region[lang];
   if (hasCityList(region)) return name;
   return lang === "fr" ? `Dans un rayon de ${radius} km: ${name}` : `Within ${radius} km of ${name}`;
 }

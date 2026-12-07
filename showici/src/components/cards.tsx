@@ -28,6 +28,7 @@ const copy = {
     notClaimed: "Non revendiquée",
     open: "Ouverte aux nouveaux artistes",
     verified: "Vérifié",
+    outside: "Hors Québec",
     claim: "Revendiquer",
     viewProfile: "Voir le profil",
     viewVenue: "Voir la salle",
@@ -45,6 +46,7 @@ const copy = {
     notClaimed: "Not claimed yet",
     open: "Open to new acts",
     verified: "Verified",
+    outside: "Outside Québec",
     claim: "Claim",
     viewProfile: "View profile",
     viewVenue: "View venue",
@@ -196,6 +198,7 @@ export function PerformerTile({ p }: { p: Performer }) {
         </span>
         <span className="mt-0.5 block text-[13px] text-[#E0E0E5]">{p.base}</span>
         <span className="mt-2 flex flex-wrap gap-1.5">
+          {p.outsideQuebec && <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold">{copy[lang].outside}</span>}
           {[p.actType, ...p.genres.slice(0, 1)].map((t) => (
             <span key={t} className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold">{label(t, lang)}</span>
           ))}
