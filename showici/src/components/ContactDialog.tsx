@@ -42,7 +42,7 @@ const COMMON: [string, string][] = [["Report a problem or a user", "Signaler un 
 
 const T = {
   title: { en: "Contact ShowIci", fr: "Contacter ShowIci" },
-  intro: { en: "Questions, partnerships or a problem to report: tell us who you are and we'll get the right person to answer.", fr: "Questions, partenariats ou problème à signaler : dites-nous qui vous êtes et la bonne personne vous répondra." },
+  intro: { en: "Questions, partnerships or a problem to report: tell us who you are and we'll get the right person to answer.", fr: "Questions, partenariats ou problème à signaler: dites-nous qui vous êtes et la bonne personne vous répondra." },
   who: { en: "Who are you?", fr: "Vous êtes…" },
   topic: { en: "What is it about?", fr: "C'est à quel sujet?" },
   name: { en: "Your name", fr: "Votre nom" },

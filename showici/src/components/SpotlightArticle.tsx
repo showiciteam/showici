@@ -26,7 +26,7 @@ export function SpotlightArticleView({ s, more }: { s: Story; more: Story[] }) {
         <div className="my-6 flex flex-wrap items-center gap-3.5 border-y border-line py-4">
           <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ink font-display text-sm font-extrabold text-accent">SI</span>
           <span className="flex-1 text-[15px]"><strong>{fr ? "Entrevue par ShowIci" : "Interview by ShowIci"}</strong><br /><span className="text-muted">{a.date} · {a.read}</span></span>
-          <ShareMenu title={a.title} caption={fr ? `${art.artist} à l'affiche sur ShowIci : ${a.title}` : `${art.artist} in the ShowIci Spotlight: ${a.title}`} />
+          <ShareMenu title={a.title} caption={fr ? `${art.artist} à l'affiche sur ShowIci: ${a.title}` : `${art.artist} in the ShowIci Spotlight: ${a.title}`} />
         </div>
       </article>
       {art.videos[0] && (

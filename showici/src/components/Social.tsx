@@ -212,12 +212,12 @@ const KIT = {
     unpublished: "Publish your page first, then share it here.",
   },
   fr: {
-    title: "Plus de réservations : partagez votre page ShowIci",
+    title: "Plus de réservations: partagez votre page ShowIci",
     text: "Ajoutez le lien de votre page dans votre bio Instagram et Facebook, et le badge sur votre site Web.",
     linkLabel: "Votre page",
     copyLink: "Copier le lien",
     bioLabel: "Texte prêt pour votre bio",
-    bio: (url: string) => `Réservez-nous sur ShowIci : ${url}`,
+    bio: (url: string) => `Réservez-nous sur ShowIci: ${url}`,
     copyBio: "Copier le texte",
     badgeLabel: "Badge « Trouvez-nous sur ShowIci »",
     download: "Télécharger le badge",
@@ -284,7 +284,7 @@ export function TagUsTip() {
     <p className="flex flex-wrap items-center gap-2 rounded-xl bg-accent-tint px-4 py-3 text-[15px] text-graphite">
       <SocialIcon k="instagram" size={18} />
       {lang === "fr"
-        ? `Astuce : quand vous annoncez ce spectacle sur Instagram ou Facebook, identifiez ${SOCIAL_HANDLE} et nous le partagerons.`
+        ? `Astuce: quand vous annoncez ce spectacle sur Instagram ou Facebook, identifiez ${SOCIAL_HANDLE} et nous le partagerons.`
         : `Tip: when you announce this show on Instagram or Facebook, tag ${SOCIAL_HANDLE} and we'll share it.`}
     </p>
   );

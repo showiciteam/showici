@@ -5,7 +5,7 @@ import type { Lang } from "@/lib/lang";
 import { ALL_QUEBEC, GROUP_LABEL, REGIONS, citiesIn, hasCityList, type City, type Group, type Region } from "@/lib/regions";
 
 const copy = {
-  fr: { region: "Région", city: "Ville", all: (r: string) => `Tout le secteur : ${r}`, within: "Rayon" },
+  fr: { region: "Région", city: "Ville", all: (r: string) => `Tout le secteur: ${r}`, within: "Rayon" },
   en: { region: "Region", city: "City", all: (r: string) => `All of ${r}`, within: "Within" },
 };
 
@@ -63,11 +63,11 @@ export function RegionFilter({ region, city, radius, onRegion, onCity, onRadius 
   );
 }
 
-/** "Laval · Grand Montréal", "Grand Montréal", "Rayon de 50 km : Québec" or "Partout au Québec". */
+/** "Laval · Grand Montréal", "Grand Montréal", "Rayon de 50 km: Québec" or "Partout au Québec". */
 export function regionLabel(region: Region, radius: number, city: City | null | undefined, lang: Lang) {
   const name = region[lang];
   if (city) return `${city.name} · ${name}`;
   if (region.key === ALL_QUEBEC) return lang === "fr" ? "Partout au Québec" : "Anywhere in Québec";
   if (hasCityList(region)) return name;
-  return lang === "fr" ? `Dans un rayon de ${radius} km : ${name}` : `Within ${radius} km of ${name}`;
+  return lang === "fr" ? `Dans un rayon de ${radius} km: ${name}` : `Within ${radius} km of ${name}`;
 }
