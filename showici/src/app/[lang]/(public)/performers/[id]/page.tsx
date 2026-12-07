@@ -37,7 +37,7 @@ const copy = {
     contactMsg: (n: string) => `Bonjour, j’aimerais contacter ${n} pour `,
     sources: "Ces informations viennent de notre entrevue et des pages publiques de l’artiste, et peuvent ne plus être à jour. Une erreur, ou vous voulez retirer cette page? Écrivez-nous avec le lien Contact au bas de la page.",
     planning: "Vous organisez un spectacle ou une fête?", planningText: (n: string) => `Écrivez à ${n} sur ShowIci. Vos coordonnées restent privées et vous convenez du paiement directement.`,
-    caption: (n: string, t: string) => `${n} sur ShowIci : ${t}. Les artistes d’ici.`,
+    caption: (n: string, t: string) => `${n} sur ShowIci: ${t}. Les artistes d’ici.`,
   },
   en: {
     on: "on ShowIci", verified: "Verified", notTaking: "Not taking gigs right now", travels: (n: number) => `travels up to ${n} km`,
