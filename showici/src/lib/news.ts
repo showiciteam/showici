@@ -16,7 +16,10 @@ export interface NewsArticleText {
   keywords: string[];
   /** Description of the article picture, for screen readers. */
   imageAlt?: string;
-  sections: { heading?: string; paragraphs: string[] }[];
+  /** Caption under the article picture, with the photo credit. */
+  imageCaption?: string;
+  /** A section can end with a photo (alt text + caption with credit). */
+  sections: { heading?: string; paragraphs: string[]; photo?: { src: string; alt: string; caption: string } }[];
   tagline: string;
 }
 
@@ -31,6 +34,140 @@ export interface NewsArticle extends Record<Lang, NewsArticleText> {
 
 /** Published News articles, newest first. Each one lives at /news/<slug> (French) and /en/news/<slug> (English). */
 export const NEWS_ARTICLES: NewsArticle[] = [
+  {
+    slug: "soirees-fantastiques-4e-edition",
+    published: "2026-12-07",
+    tone: "ph-3",
+    image: "/images/soirees-fantastiques-salle.webp",
+    fr: {
+      category: "Magie",
+      title: "Les Soirées Fantastiques: huit artistes et deux représentations pour la 4e édition",
+      seoTitle: "Soirées Fantastiques 2027: spectacle de magie à Montréal",
+      description: "Le 7 février 2027, les Soirées Fantastiques présentent deux représentations d’un même spectacle de magie à l’Espace La Risée, à Montréal. Le producteur David Jomphe raconte les coulisses.",
+      dek: "Le dimanche 7 février 2027, l’Espace La Risée accueille deux représentations d’un même spectacle de magie, à 14 h et à 19 h 30, précédé d’une heure de magie de proximité dans la salle. Le producteur et magicien David Jomphe nous raconte les coulisses.",
+      date: "7 décembre 2026",
+      read: "4 min de lecture",
+      author: "L’équipe ShowIci",
+      imageAlt: "La salle de l’Espace La Risée, prête pour le spectacle",
+      imageCaption: "L’Espace La Risée, rue Bélanger. Photo: Marc Deschamps",
+      keywords: ["Soirées Fantastiques", "spectacle de magie Montréal", "David Jomphe", "Espace La Risée", "magiciens du Québec", "magie de proximité"],
+      sections: [
+        {
+          heading: "Né pendant la pandémie",
+          paragraphs: [
+            "Tout a commencé par un spectacle de magie virtuel, en pleine pandémie. L’année suivante, David Jomphe présente un spectacle solo en salle. Le projet grandit jusqu’à devenir les Soirées Fantastiques: cette 4e édition marque donc une sixième année de spectacles.",
+            "Le plus grand changement depuis le début, c’est le format. Les deux heures de magie, d’abord entièrement sur scène, sont maintenant précédées d’une heure de magie de proximité, où les artistes circulent parmi les spectateurs.",
+          ],
+        },
+        {
+          heading: "Une ambiance cabaret",
+          paragraphs: [
+            "Pour accueillir de 80 à 100 personnes avec un service de bar, David cherchait une ambiance « un peu moins concert classique et un peu plus cabaret ». Il l’a trouvée à l’Espace La Risée.",
+            "Le public? « Absolument tout le monde! » Il y aura des amateurs de magie, et même quelques magiciens dans la salle, mais pas besoin de s’y connaître pour passer un bon moment. « Attention au mal de tête si vous essayez de comprendre tous les tours! »",
+          ],
+        },
+        {
+          heading: "Huit artistes, des styles très différents",
+          paragraphs: [
+            "Pendant l’heure de proximité, David Jomphe fera des tours avec des pièces de monnaie et des objets du quotidien, Annick Dumais travaillera surtout avec des cartes, et Isabelle Stephen s’inspirera des séances de spiritisme.",
+            "Sur scène, animée par Patrick Tardif: Yannick Lacroix, expert de la manipulation, Michel Huot, « un créateur de tours extraordinaire », Alexandre Moreaux et sa magie poétique, et Sébastien Crête, qui revient avec le personnage qu’il joue chaque année.",
+          ],
+          photo: { src: "/images/soirees-fantastiques-salut-final.webp", alt: "Les magiciens saluent le public à la fin du spectacle", caption: "Le salut final d’une édition précédente. Photo: Georges Dutil" },
+        },
+        {
+          heading: "Du hautbois aux pièces de monnaie",
+          paragraphs: [
+            "Hautboïste de formation, diplômé du Conservatoire de musique de Montréal et de l’Université de Montréal, David Jomphe a eu son déclic devant une vidéo YouTube du magicien Jay Sankey. Le lendemain, il tente le tour dans une fête de famille… et le rate complètement. « Le musicien classique en moi s’est alors dit: plus jamais je ne présenterai un tour sans l’avoir répété maintes et maintes fois. »",
+            "Sa spécialité: les pièces de monnaie. Son style sur scène: « complètement loufoque ». Il aime rire de lui-même, exagérer et « mentir avec aplomb ». Devant une centaine de personnes, il passe plutôt au mentalisme: lecture de pensée et prédictions. Créer un nouveau tour peut lui prendre un an, parfois deux.",
+            "Ses influences: son mentor Yannick Lacroix et Michel Huot, tous deux sur scène le 7 février, ainsi que Gary Kurtz, David Roth et Juan Tamariz.",
+          ],
+          photo: { src: "/images/soirees-fantastiques-lacroix-trudel.webp", alt: "Yannick Lacroix et Marc Trudel tiennent des journaux sur scène", caption: "Yannick Lacroix (à gauche) et Marc Trudel. Photo: Georges Dutil" },
+        },
+        {
+          heading: "Le défi d’un spectacle indépendant",
+          paragraphs: [
+            "Le plus difficile, c’est le budget: payer le mieux possible des magiciens de haut calibre tout en gardant le prix du billet accessible. Et la magie québécoise, selon lui, « gagnerait à être mieux connue »: au-delà des grandes têtes d’affiche, de petits spectacles un peu partout méritent d’être découverts.",
+            "Son plus beau souvenir revient chaque année: la haie d’honneur des magiciens à la sortie, quand les spectateurs repartent « le sourire aux lèvres et l’émerveillement dans les yeux ».",
+          ],
+          photo: { src: "/images/soirees-fantastiques-numero.webp", alt: "Deux spectatrices participent à un numéro de magie sur scène", caption: "Des spectatrices participent à un numéro. Photo: Guy Charbonneau" },
+        },
+        {
+          heading: "En bref",
+          paragraphs: [
+            "Quand: dimanche 7 février 2027, à 14 h et à 19 h 30 (même spectacle). Portes et magie de proximité dès 13 h et 18 h 30.",
+            "Où: Espace La Risée, 1258, rue Bélanger, Montréal. Service de bar sur place.",
+            "Billets: 50 $, ou 25 $ pour les 17 ans et moins (taxes et frais en sus). Pas d’âge recommandé: la représentation de 14 h est pratique pour les familles. Billets en vente au: www.vitrinetsf.com",
+            "Engager un artiste: les magiciens des Soirées Fantastiques sont disponibles pour des événements privés et corporatifs. David Jomphe: djmagicien.com",
+          ],
+        },
+      ],
+      tagline: "« Pour moi, la magie fonctionne un peu comme l’humour. La tension monte, puis l’impossible se produit. »",
+    },
+    en: {
+      category: "Magic",
+      title: "Les Soirées Fantastiques: eight artists and two shows for the 4th edition",
+      seoTitle: "Soirées Fantastiques 2027: a magic show in Montréal",
+      description: "On February 7, 2027, the Soirées Fantastiques present two performances of the same magic show at Espace La Risée in Montréal. Producer David Jomphe takes us behind the scenes.",
+      dek: "On Sunday, February 7, 2027, Espace La Risée hosts two performances of the same magic show, at 2 p.m. and 7:30 p.m., each preceded by an hour of close-up magic in the room. Producer and magician David Jomphe takes us behind the scenes.",
+      date: "December 7, 2026",
+      read: "4 min read",
+      author: "The ShowIci team",
+      imageAlt: "The room at Espace La Risée, set up for the show",
+      imageCaption: "Espace La Risée, on rue Bélanger. Photo: Marc Deschamps",
+      keywords: ["Soirées Fantastiques", "magic show Montréal", "David Jomphe", "Espace La Risée", "Québec magicians", "close-up magic"],
+      sections: [
+        {
+          heading: "Born during the pandemic",
+          paragraphs: [
+            "It all started with a virtual magic show in the middle of the pandemic. The following year, David Jomphe staged a solo show in a theatre. The project kept growing until it became the Soirées Fantastiques: this 4th edition marks a sixth year of shows.",
+            "The biggest change since the beginning is the format. The two hours of magic, at first entirely on stage, are now preceded by an hour of close-up magic, with the artists moving among the audience.",
+          ],
+        },
+        {
+          heading: "A cabaret feel",
+          paragraphs: [
+            "To host 80 to 100 people with a bar, David was looking for a room that felt “a little less like a classical concert and a little more like a cabaret.” He found it at Espace La Risée.",
+            "Who is it for? “Absolutely everyone!” There will be magic fans, and even a few magicians in the room, but you don’t need to know anything about magic to have a great time. “Watch out for headaches if you try to figure out every trick!”",
+          ],
+        },
+        {
+          heading: "Eight artists, very different styles",
+          paragraphs: [
+            "During the close-up hour, David Jomphe will perform with coins and everyday objects, Annick Dumais will work mostly with cards, and Isabelle Stephen will draw on séances.",
+            "On stage, hosted by Patrick Tardif: Yannick Lacroix, an expert in manipulation, Michel Huot, “an extraordinary creator of tricks,” Alexandre Moreaux and his poetic magic, and Sébastien Crête, back with the character he plays every year.",
+          ],
+          photo: { src: "/images/soirees-fantastiques-salut-final.webp", alt: "The magicians take a bow at the end of the show", caption: "The final bow at a previous edition. Photo: Georges Dutil" },
+        },
+        {
+          heading: "From the oboe to coins",
+          paragraphs: [
+            "A classically trained oboist who studied at the Conservatoire de musique de Montréal and the Université de Montréal, David Jomphe got hooked after watching a YouTube video by magician Jay Sankey. The next day, he tried the trick at a family party… and botched it completely. “The classical musician in me said: never again will I perform a trick without rehearsing it over and over.”",
+            "His specialty: coins. His style on stage: “completely zany.” He likes to laugh at himself, exaggerate and “lie with a straight face.” In front of a hundred people, he switches to mentalism: mind reading and predictions. Creating a new trick can take him a year, sometimes two.",
+            "His influences: his mentor Yannick Lacroix and Michel Huot, both on stage on February 7, as well as Gary Kurtz, David Roth and Juan Tamariz.",
+          ],
+          photo: { src: "/images/soirees-fantastiques-lacroix-trudel.webp", alt: "Yannick Lacroix and Marc Trudel hold up newspapers on stage", caption: "Yannick Lacroix (left) and Marc Trudel. Photo: Georges Dutil" },
+        },
+        {
+          heading: "The challenge of an independent show",
+          paragraphs: [
+            "The hardest part is the budget: paying top-calibre magicians as well as possible while keeping ticket prices affordable. And magic in Québec, he says, “would benefit from being better known”: beyond the big headliners, small magic shows all over deserve to be discovered.",
+            "His favourite memory comes back every year: the magicians lining up at the exit to say goodbye, as people leave “with a smile on their face and wonder in their eyes.”",
+          ],
+          photo: { src: "/images/soirees-fantastiques-numero.webp", alt: "Two audience members take part in a magic act on stage", caption: "Audience members take part in an act. Photo: Guy Charbonneau" },
+        },
+        {
+          heading: "At a glance",
+          paragraphs: [
+            "When: Sunday, February 7, 2027, at 2 p.m. and 7:30 p.m. (same show). Doors and close-up magic from 1 p.m. and 6:30 p.m.",
+            "Where: Espace La Risée, 1258 rue Bélanger, Montréal. Bar on site.",
+            "Tickets: $50, or $25 for ages 17 and under (taxes and fees extra). No recommended age: the 2 p.m. show is handy for families. Tickets on sale at www.vitrinetsf.com",
+            "Book an artist: the Soirées Fantastiques magicians are available for private and corporate events. David Jomphe: djmagicien.com",
+          ],
+        },
+      ],
+      tagline: "“For me, magic works a bit like comedy. The tension builds, then the impossible happens.”",
+    },
+  },
   {
     slug: "the-story-behind-showici",
     published: "2026-11-27",

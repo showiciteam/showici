@@ -66,11 +66,19 @@ export default async function NewsArticlePage({ params }: { params: Params }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={article.image} alt={a.imageAlt ?? ""} width={1600} height={900} className="mb-4 aspect-[16/9] w-full rounded-[18px] object-cover" />
         )}
+        {article.image && a.imageCaption && <p className="-mt-2 mb-4 text-[14px] text-muted">{a.imageCaption}</p>}
         <div className="text-lg leading-[1.7] text-graphite">
           {a.sections.map((section, i) => (
             <section key={section.heading ?? i}>
               {section.heading && <h2 className="h-display mb-3 mt-10 text-[26px] leading-tight text-ink">{section.heading}</h2>}
               {section.paragraphs.map((p) => <p key={p} className="mt-4">{p}</p>)}
+              {section.photo && (
+                <figure className="mt-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={section.photo.src} alt={section.photo.alt} loading="lazy" className="w-full rounded-[18px] object-cover" />
+                  <figcaption className="mt-2 text-[14px] text-muted">{section.photo.caption}</figcaption>
+                </figure>
+              )}
             </section>
           ))}
           <p className="mt-10 font-display text-[26px] font-semibold leading-snug text-ink">{a.tagline}</p>
