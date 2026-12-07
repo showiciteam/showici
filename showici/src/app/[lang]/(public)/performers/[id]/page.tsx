@@ -110,7 +110,7 @@ export default async function PerformerProfile({ params }: { params: Params }) {
     url: absoluteUrl(localize(`/performers/${p.id}`, lang)),
     image: header ? absoluteUrl(header) : undefined,
     genre: p.genres.length ? p.genres : undefined,
-    foundingLocation: { "@type": "Place", name: `${p.base}, Québec` },
+    foundingLocation: { "@type": "Place", name: p.outsideQuebec ? p.base : `${p.base}, Québec` },
     sameAs: p.links?.map((l) => l.url),
   };
 
@@ -148,7 +148,7 @@ export default async function PerformerProfile({ params }: { params: Params }) {
               {p.verified && <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[13px] font-bold text-white">✓ {c.verified}</span>}
               {!p.available && <span className="rounded-full bg-line px-2.5 py-1 text-[13px] font-bold text-muted">{c.notTaking}</span>}
             </div>
-            <span className="text-[17px] text-slate">{label(p.actType, lang)} · {p.genres.map((g) => label(g, lang)).join(", ")} · {p.base}{unclaimed ? "" : ` · ${c.travels(p.travelKm)}`}</span>
+            <span className="text-[17px] text-slate">{label(p.actType, lang)} · {p.genres.map((g) => label(g, lang)).join(", ")} · {p.base}{p.outsideQuebec ? ` (${lang === "fr" ? "hors Québec" : "outside Québec"})` : ""}{unclaimed ? "" : ` · ${c.travels(p.travelKm)}`}</span>
             {unclaimed && <span className="w-fit rounded-full border border-line-strong bg-white px-3 py-1 text-[13px] font-bold text-slate">{c.listed}</span>}
             <span className="flex items-center gap-1.5">
               {unclaimed ? null : p.reviewCount > 0 ? <><Stars rating={p.rating} /><strong>{p.rating}</strong><a href="#reviews">{c.reviews(p.reviewCount)}</a></> : <span className="hint">{c.noReviews}</span>}
