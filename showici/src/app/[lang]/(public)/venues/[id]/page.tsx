@@ -31,7 +31,7 @@ const copy = {
     equipment: "Équipement", directions: "Itinéraire",
     sources: (osm: React.ReactNode) => <>Ces informations viennent de sources publiques{osm} et du site de la salle, et peuvent ne plus être à jour. Une erreur, ou vous voulez retirer cette page? Écrivez-nous avec le lien Contact au bas de la page.</>,
     osm: " dont les contributeurs d’OpenStreetMap",
-    caption: (n: string, city: string) => `${n} sur ShowIci : spectacles et artistes d’ici à ${city}.`,
+    caption: (n: string, city: string) => `${n} sur ShowIci: spectacles et artistes d’ici à ${city}.`,
   },
   en: {
     on: "on ShowIci", in: "in", listed: "Listed by ShowIci · Not claimed yet", fromPerformers: "from performers", noReviews: "No reviews yet",
