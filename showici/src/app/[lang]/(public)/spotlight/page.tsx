@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const copy = {
   fr: {
-    seoTitle: "ShowIci Spotlight : entrevues avec les artistes et les salles d’ici",
+    seoTitle: "ShowIci Spotlight: entrevues avec les artistes et les salles d’ici",
     seoDescription: "Entrevues avec les artistes, les propriétaires de salles et les gens qui font vivre le spectacle au Québec. De nouvelles histoires en français et en anglais.",
     eyebrow: "ShowIci Spotlight / À l’affiche",
     title: "Les gens derrière",
