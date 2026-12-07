@@ -248,7 +248,11 @@ export default function RegisterPerformer() {
                 value={f.base}
                 placeholder={tr("Montréal, QC")}
                 onChange={(v) => { set("base", v); setGeo(null); }}
-                onPick={(p) => { set("base", [p.city, p.province].filter(Boolean).join(", ")); setGeo({ lat: p.lat, lng: p.lng }); }}
+                onPick={(p) => {
+                  // Registration is for Québec artists; ShowIci adds the odd act from just across the border itself.
+                  if (p.province && p.province !== "QC") { set("base", ""); setGeo(null); return setStatus({ kind: "error", msg: "ShowIci is for artists based in Québec. Pick a city in Québec." }); }
+                  set("base", [p.city, p.province].filter(Boolean).join(", ")); setGeo({ lat: p.lat, lng: p.lng });
+                }}
               />
               <span className="hint">{tr("Start typing your city and pick it from the list. Only your city is shown publicly.")}</span>
             </label>
