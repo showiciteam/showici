@@ -38,8 +38,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     image: "/images/the-story-behind-showici.jpg",
     fr: {
       category: "Communauté",
-      title: "ShowIci : parce que le talent d’ici mérite d’être vu",
-      seoTitle: "ShowIci : une scène pour le talent d’ici",
+      title: "ShowIci: parce que le talent d’ici mérite d’être vu",
+      seoTitle: "ShowIci: une scène pour le talent d’ici",
       description: "Découvrez l’histoire de ShowIci, une plateforme québécoise qui relie artistes, salles et organisateurs pour faire rayonner le talent d’ici.",
       dek: "ShowIci est né d’un amour de la musique et de l’envie de rendre le talent d’ici plus facile à découvrir. Voici l’histoire du projet, pourquoi il existe et ce que nous espérons bâtir avec la communauté artistique du Québec.",
       date: "27 novembre 2026",
@@ -58,7 +58,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         {
           paragraphs: [
             "Derrière chaque spectacle, il y a une histoire. Derrière chaque artiste, il y a une personne qui mérite qu’on lui donne sa chance.",
-            "ShowIci est né d’un amour de la musique, d’une admiration pour les gens créatifs et d’une question qui me trottait dans la tête depuis un bon moment : pourquoi est-ce encore si difficile pour les artistes d’ici de trouver des occasions de se produire?",
+            "ShowIci est né d’un amour de la musique, d’une admiration pour les gens créatifs et d’une question qui me trottait dans la tête depuis un bon moment: pourquoi est-ce encore si difficile pour les artistes d’ici de trouver des occasions de se produire?",
             "Le Québec compte une communauté artistique incroyable. Des musiciens qui jouent dans les petits bars de quartier aux humoristes qui peaufinent leur prochain numéro, il y a du talent partout. Pourtant, beaucoup d’entre eux restent peu connus en dehors de leur entourage.",
             "En même temps, des salles cherchent des artistes, des gens organisent des événements privés et des communautés ont envie de vivre quelque chose de différent.",
             "Malgré toute la technologie à notre disposition, mettre ces gens en contact n’est pas toujours simple.",

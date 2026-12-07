@@ -75,10 +75,10 @@ export const about: Record<"en" | "fr", AboutCopy> = {
     eyebrow: "À propos de ShowIci",
     title: "Qu'est-ce que ShowIci?",
     lede: "ShowIci est une plateforme bilingue qui met en relation les artistes d'ici avec les salles et les organisateurs d'événements partout au Québec, à commencer par le Grand Montréal. Musiciens, groupes, DJ, magiciens, humoristes et autres artistes de scène y trouvent une vitrine. Les pubs, bars, restaurants et organisateurs y trouvent facilement le bon numéro pour leur scène.",
-    missionTitle: "Notre mission : donner une scène aux talents d'ici",
+    missionTitle: "Notre mission: donner une scène aux talents d'ici",
     mission: [
       "Le Québec regorge d'artistes talentueux qu'on a du mal à trouver. De bons groupes jouent toujours dans les deux mêmes bars, des humoristes attendent les soirées d'humour de la relève et des magiciens sont engagés de bouche à oreille. Pendant ce temps, les salles et les familles qui veulent du divertissement en direct ne savent pas où chercher.",
-      "ShowIci les réunit. Nous offrons aux artistes d'ici un profil professionnel, une vraie visibilité et un moyen simple de rencontrer les salles et les gens qui veulent les engager, pour qu'ils jouent plus, gagnent plus et élargissent leur public. Nous ne prenons aucune commission sur les réservations : ce qu'un artiste gagne lui revient.",
+      "ShowIci les réunit. Nous offrons aux artistes d'ici un profil professionnel, une vraie visibilité et un moyen simple de rencontrer les salles et les gens qui veulent les engager, pour qu'ils jouent plus, gagnent plus et élargissent leur public. Nous ne prenons aucune commission sur les réservations: ce qu'un artiste gagne lui revient.",
     ],
     whoTitle: "À qui s'adresse ShowIci",
     who: [
@@ -96,7 +96,7 @@ export const about: Record<"en" | "fr", AboutCopy> = {
     values: [
       { h: "L'achat local d'abord", p: "Tous les artistes et toutes les salles de ShowIci sont d'ici. Engager local garde l'argent, la culture et les occasions dans nos communautés." },
       { h: "Aucune commission", p: "Le cachet se négocie directement entre l'artiste et la salle ou l'organisateur. ShowIci ne prend jamais de pourcentage sur une réservation." },
-      { h: "Tous les genres de numéros", p: "Groupes rock et trios jazz, DJ et mariachis, magiciens et humoristes : ShowIci est conçu pour toute la gamme du divertissement en direct." },
+      { h: "Tous les genres de numéros", p: "Groupes rock et trios jazz, DJ et mariachis, magiciens et humoristes: ShowIci est conçu pour toute la gamme du divertissement en direct." },
       { h: "En français et en anglais", p: "ShowIci fonctionne dans les deux langues, pour que tout le monde au Québec puisse l'utiliser facilement." },
       { h: "Respect et confidentialité", p: "Les numéros de téléphone et les courriels restent masqués dans les messages jusqu'à ce que les deux parties soient prêtes, et les artistes choisissent les demandes qu'ils acceptent." },
     ],

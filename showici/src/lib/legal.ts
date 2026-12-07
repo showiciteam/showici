@@ -7,7 +7,7 @@
 export type LegalDoc = { title: string; updated: string; intro: string; sections: { h: string; p: string[] }[] };
 
 const UPDATED_EN = "Last updated: October 25, 2026";
-const UPDATED_FR = "Dernière mise à jour : 25 octobre 2026";
+const UPDATED_FR = "Dernière mise à jour: 25 octobre 2026";
 const PRIVACY_EMAIL = "privacy@showici.com";
 
 export const terms: Record<"en" | "fr", LegalDoc> = {
@@ -97,7 +97,7 @@ export const terms: Record<"en" | "fr", LegalDoc> = {
       ] },
       { h: "5. Artistes", p: [
         "- Votre profil doit présenter votre propre numéro. Ne publiez que des photos, vidéos et pièces musicales que vous avez le droit de partager, et ne répondez qu'aux demandes que vous pouvez réellement honorer.",
-        "- Votre numéro de téléphone reste privé : il n'est jamais affiché sur votre profil. Seule votre ville est publique; nous vous plaçons près de celle-ci sur la carte, jamais à une adresse exacte.",
+        "- Votre numéro de téléphone reste privé: il n'est jamais affiché sur votre profil. Seule votre ville est publique; nous vous plaçons près de celle-ci sur la carte, jamais à une adresse exacte.",
         "- Lorsque nous interviewons un artiste (par exemple pour Spotlight), ShowIci peut lui créer une page d'artiste à partir de l'entrevue et de ses propres pages publiques (nom, biographie, ville, photos et vidéos qu'il nous a transmises, liens officiels). Ces pages sont indiquées comme non revendiquées. L'artiste peut revendiquer la page pour la gérer, ou nous demander de la corriger ou de la retirer par la page Contact. Une revendication n'est approuvée qu'une fois que nous avons confirmé que la personne est l'artiste ou agit en son nom.",
       ] },
       { h: "6. Messages et contacts", p: [
@@ -128,7 +128,7 @@ export const terms: Record<"en" | "fr", LegalDoc> = {
         "Ces conditions sont régies par les lois du Québec et les lois fédérales du Canada qui s'y appliquent. Tout litige sera entendu dans le district judiciaire de Montréal, sous réserve de vos droits à titre de consommateur.",
         "Ces conditions sont offertes en français et en anglais. En cas de divergence, la version française prévaut.",
       ] },
-      { h: "16. Nous joindre", p: [`Questions sur ces conditions : utilisez le lien Contact au bas de chaque page. Pour toute question de confidentialité, écrivez à ${PRIVACY_EMAIL}.`] },
+      { h: "16. Nous joindre", p: [`Questions sur ces conditions: utilisez le lien Contact au bas de chaque page. Pour toute question de confidentialité, écrivez à ${PRIVACY_EMAIL}.`] },
     ],
   },
 };
@@ -207,19 +207,19 @@ export const privacy: Record<"en" | "fr", LegalDoc> = {
     updated: UPDATED_FR,
     intro: "Cette politique explique quels renseignements personnels ShowIci recueille, pourquoi, avec qui ils sont communiqués, combien de temps nous les conservons et comment exercer vos droits. Elle respecte la Loi sur la protection des renseignements personnels dans le secteur privé du Québec (Loi 25) et la LPRPDE fédérale.",
     sections: [
-      { h: "1. Personne responsable", p: [`Le responsable de la protection des renseignements personnels de ShowIci veille à la façon dont nous traitons vos renseignements. Pour le joindre : ${PRIVACY_EMAIL}. ShowIci est basé à Montréal (Québec).`] },
+      { h: "1. Personne responsable", p: [`Le responsable de la protection des renseignements personnels de ShowIci veille à la façon dont nous traitons vos renseignements. Pour le joindre: ${PRIVACY_EMAIL}. ShowIci est basé à Montréal (Québec).`] },
       { h: "2. Ce que nous recueillons", p: [
-        "- Compte : votre nom, votre adresse courriel, votre mot de passe (conservé chiffré par notre fournisseur d'authentification; nous ne le voyons jamais), le type de compte choisi et votre langue.",
-        "- Profil ou fiche publique : nom de l'artiste ou de la salle, description, styles, photos, logo, liens vidéo, réseaux sociaux et site web, ville, et pour les salles, l'adresse et les détails de réservation. Ces renseignements sont destinés à être publics.",
-        "- Renseignements privés : votre numéro de téléphone. Il n'est jamais affiché sur votre profil.",
-        "- Localisation : pour les salles, l'adresse saisie; pour les artistes, leur ville. Les artistes apparaissent sur la carte près de leur ville, jamais à une adresse exacte.",
-        "- Activité : spectacles publiés, demandes de réservation et réponses, demandes d'événement (type, date, ville, nombre d'invités, budget, notes), profils sauvegardés, avis et signalements.",
-        "- Messages : les conversations entre membres, que nous conservons pour qu'elles s'affichent dans votre boîte de réception. Les numéros et courriels écrits dans les messages peuvent être masqués automatiquement.",
-        "- Formulaire de contact : ce que vous nous écrivez et les détails que vous choisissez d'ajouter (nom, courriel, téléphone, entreprise, etc.).",
-        "- Réclamation d'une salle : lorsque vous réclamez la page d'une salle, votre nom, votre rôle à la salle, votre courriel et votre numéro de téléphone, utilisés seulement pour confirmer la réclamation.",
-        "- Salles affichées avant l'inscription de leur propriétaire : des renseignements d'entreprise publics sur la salle (nom, adresse, numéro de téléphone public, site web), tirés d'OpenStreetMap et des pages de la salle. Ils concernent l'entreprise, pas une personne.",
-        "- Données techniques : un témoin (cookie) de session nécessaire pour rester connecté, votre choix de langue enregistré dans votre navigateur, et les journaux de connexion de base (adresse IP, navigateur, heure) conservés par nos hébergeurs pour la sécurité.",
-        "- Statistiques du site (Google Analytics) : l'utilisation du site (pages consultées, emplacement approximatif selon votre adresse IP, appareil et navigateur, provenance de la visite). Nous nous en servons pour savoir quelles pages sont utiles et améliorer ShowIci, jamais pour la publicité. Les témoins Google Analytics ne sont activés que si vous les acceptez. Sinon, Google ne reçoit que des mesures anonymes sans témoins, qui ne permettent pas de vous reconnaître d'une visite à l'autre. Vous pouvez changer votre choix en tout temps avec « Témoins » au bas de chaque page.",
+        "- Compte: votre nom, votre adresse courriel, votre mot de passe (conservé chiffré par notre fournisseur d'authentification; nous ne le voyons jamais), le type de compte choisi et votre langue.",
+        "- Profil ou fiche publique: nom de l'artiste ou de la salle, description, styles, photos, logo, liens vidéo, réseaux sociaux et site web, ville, et pour les salles, l'adresse et les détails de réservation. Ces renseignements sont destinés à être publics.",
+        "- Renseignements privés: votre numéro de téléphone. Il n'est jamais affiché sur votre profil.",
+        "- Localisation: pour les salles, l'adresse saisie; pour les artistes, leur ville. Les artistes apparaissent sur la carte près de leur ville, jamais à une adresse exacte.",
+        "- Activité: spectacles publiés, demandes de réservation et réponses, demandes d'événement (type, date, ville, nombre d'invités, budget, notes), profils sauvegardés, avis et signalements.",
+        "- Messages: les conversations entre membres, que nous conservons pour qu'elles s'affichent dans votre boîte de réception. Les numéros et courriels écrits dans les messages peuvent être masqués automatiquement.",
+        "- Formulaire de contact: ce que vous nous écrivez et les détails que vous choisissez d'ajouter (nom, courriel, téléphone, entreprise, etc.).",
+        "- Réclamation d'une salle: lorsque vous réclamez la page d'une salle, votre nom, votre rôle à la salle, votre courriel et votre numéro de téléphone, utilisés seulement pour confirmer la réclamation.",
+        "- Salles affichées avant l'inscription de leur propriétaire: des renseignements d'entreprise publics sur la salle (nom, adresse, numéro de téléphone public, site web), tirés d'OpenStreetMap et des pages de la salle. Ils concernent l'entreprise, pas une personne.",
+        "- Données techniques: un témoin (cookie) de session nécessaire pour rester connecté, votre choix de langue enregistré dans votre navigateur, et les journaux de connexion de base (adresse IP, navigateur, heure) conservés par nos hébergeurs pour la sécurité.",
+        "- Statistiques du site (Google Analytics): l'utilisation du site (pages consultées, emplacement approximatif selon votre adresse IP, appareil et navigateur, provenance de la visite). Nous nous en servons pour savoir quelles pages sont utiles et améliorer ShowIci, jamais pour la publicité. Les témoins Google Analytics ne sont activés que si vous les acceptez. Sinon, Google ne reçoit que des mesures anonymes sans témoins, qui ne permettent pas de vous reconnaître d'une visite à l'autre. Vous pouvez changer votre choix en tout temps avec « Témoins » au bas de chaque page.",
         "Sauf pour ces fiches de salles publiques, nous recueillons ces renseignements directement auprès de vous lorsque vous remplissez un formulaire ou utilisez le site. Nous n'achetons pas de renseignements sur vous et n'utilisons pas de témoins publicitaires. Les témoins Google Analytics ne sont utilisés que si vous les acceptez.",
       ] },
       { h: "3. Pourquoi nous les utilisons", p: [
@@ -231,31 +231,31 @@ export const privacy: Record<"en" | "fr", LegalDoc> = {
         "Nous n'utilisons vos renseignements qu'à ces fins ou à d'autres fins auxquelles vous consentez. Nous ne vendons ni ne louons aucun renseignement personnel.",
       ] },
       { h: "4. Qui y a accès", p: [
-        "- Le public : tout ce qui figure dans votre profil ou votre fiche publique, vos spectacles et les avis que vous rédigez (avec votre nom affiché).",
-        "- Les autres membres : vos messages, vos demandes de réservation et réponses, et les détails des demandes d'événement pour les artistes qui cherchent des contrats.",
-        "- Les administrateurs de ShowIci : seulement au besoin pour exploiter le site, vous répondre, modérer et examiner les signalements.",
+        "- Le public: tout ce qui figure dans votre profil ou votre fiche publique, vos spectacles et les avis que vous rédigez (avec votre nom affiché).",
+        "- Les autres membres: vos messages, vos demandes de réservation et réponses, et les détails des demandes d'événement pour les artistes qui cherchent des contrats.",
+        "- Les administrateurs de ShowIci: seulement au besoin pour exploiter le site, vous répondre, modérer et examiner les signalements.",
         "- Les fournisseurs de services qui hébergent ou traitent des renseignements pour nous, par contrat et seulement à cette fin (voir la section 5).",
         "- Les autorités, si la loi l'exige.",
       ] },
       { h: "5. Fournisseurs et conservation hors du Québec", p: [
-        "Nous faisons appel à des fournisseurs de confiance pour exploiter ShowIci. Certains conservent ou traitent des renseignements à l'extérieur du Québec, principalement aux États-Unis :",
-        "- Supabase : base de données, connexion et stockage de fichiers (photos, logos).",
-        "- Vercel : hébergement du site.",
-        "- Resend : envoi des courriels (confirmation d'inscription, réinitialisation du mot de passe, avis de nouveau message).",
-        "- Google (Google Analytics) : statistiques du site (témoins seulement pour les visiteurs qui les acceptent). Google conserve ces données pendant la durée réglée dans notre compte, au plus 14 mois.",
-        "- OpenStreetMap et komoot (Photon) : images de carte et suggestions d'adresses. Ce que vous tapez dans un champ d'adresse est transmis pour proposer des résultats.",
-        "- YouTube (Google) : les vidéos se chargent depuis YouTube lorsque vous appuyez sur lecture.",
-        "- Cloudflare (cdnjs) et Noembed : code de la carte et titres des vidéos.",
+        "Nous faisons appel à des fournisseurs de confiance pour exploiter ShowIci. Certains conservent ou traitent des renseignements à l'extérieur du Québec, principalement aux États-Unis:",
+        "- Supabase: base de données, connexion et stockage de fichiers (photos, logos).",
+        "- Vercel: hébergement du site.",
+        "- Resend: envoi des courriels (confirmation d'inscription, réinitialisation du mot de passe, avis de nouveau message).",
+        "- Google (Google Analytics): statistiques du site (témoins seulement pour les visiteurs qui les acceptent). Google conserve ces données pendant la durée réglée dans notre compte, au plus 14 mois.",
+        "- OpenStreetMap et komoot (Photon): images de carte et suggestions d'adresses. Ce que vous tapez dans un champ d'adresse est transmis pour proposer des résultats.",
+        "- YouTube (Google): les vidéos se chargent depuis YouTube lorsque vous appuyez sur lecture.",
+        "- Cloudflare (cdnjs) et Noembed: code de la carte et titres des vidéos.",
         "Avant de recourir à un fournisseur, nous évaluons s'il protège adéquatement les renseignements, et nous ne lui communiquons que ce dont il a besoin. Les renseignements conservés hors du Québec peuvent être accessibles aux autorités de ce pays selon ses lois.",
       ] },
       { h: "6. Durée de conservation", p: [
-        "- Compte, profil, fiche et messages : tant que votre compte est ouvert. À sa fermeture, nous les supprimons ou les anonymisons dans les 30 jours, sauf les avis et signalements, qui peuvent être conservés jusqu'à un an pour régler les litiges et les abus.",
-        "- Messages du formulaire de contact : jusqu'à deux ans après le dernier échange.",
-        "- Sauvegardes et journaux d'hébergement : supprimés automatiquement selon le calendrier des fournisseurs, habituellement en 30 à 90 jours.",
+        "- Compte, profil, fiche et messages: tant que votre compte est ouvert. À sa fermeture, nous les supprimons ou les anonymisons dans les 30 jours, sauf les avis et signalements, qui peuvent être conservés jusqu'à un an pour régler les litiges et les abus.",
+        "- Messages du formulaire de contact: jusqu'à deux ans après le dernier échange.",
+        "- Sauvegardes et journaux d'hébergement: supprimés automatiquement selon le calendrier des fournisseurs, habituellement en 30 à 90 jours.",
       ] },
       { h: "7. Sécurité", p: ["Nous utilisons des connexions chiffrées (HTTPS), un stockage chiffré des mots de passe, des règles d'accès à la base de données pour que chaque membre ne voie que ce qui lui est permis, et un accès administrateur limité. Aucun système n'est parfaitement sûr; si un incident de confidentialité présente un risque de préjudice sérieux, nous aviserons la Commission d'accès à l'information et les personnes concernées, comme l'exige la loi, et tiendrons un registre des incidents."] },
       { h: "8. Vos droits", p: [
-        "Vous pouvez :",
+        "Vous pouvez:",
         "- consulter et modifier vous-même la plupart de vos renseignements dans votre profil ou tableau de bord;",
         "- demander l'accès aux renseignements personnels que nous détenons sur vous et à la façon dont ils sont utilisés;",
         "- demander leur rectification, ou leur suppression et la fermeture de votre compte;",
