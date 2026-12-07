@@ -1,18 +1,23 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "@/components/Link";
 import { PerformerTile, performerPicture } from "@/components/cards";
 import { RegionFilter, regionLabel } from "@/components/RegionFilter";
 import { PageHero, PillLink, RedBand } from "@/components/sections";
 import { useLang } from "@/lib/i18n";
 import { label } from "@/lib/labels";
-import { ALL_QUEBEC, cityFor, inArea, kmFrom, regionFor } from "@/lib/regions";
+import { ALL_QUEBEC, OUTSIDE_QUEBEC, REGIONS, cityFor, distanceKm, inArea, kmFrom, regionFor } from "@/lib/regions";
 import type { Performer } from "@/lib/types";
 
 const ACT_TYPES = ["Band", "Solo musician", "Duo", "DJ", "Stand-up comedy", "Magician", "Dancer", "Mariachi"];
 const GENRES = ["Rock", "Pop", "Latin", "Folk", "Jazz", "Electronic", "Country", "Hip-hop", "Comedy"];
 const PAGE_SIZE = 24;
+// "Hors Québec" sits right after "Tout le Québec" in the region list.
+const ARTIST_REGIONS = REGIONS.flatMap((r) => (r.key === ALL_QUEBEC ? [r, OUTSIDE_QUEBEC] : [r]));
+const MONTREAL = { lat: 45.5019, lng: -73.5674 };
+/** Opening region: the one in the link, otherwise all of Québec so no artist is hidden by default. */
+const startRegion = (key?: string) => (key === OUTSIDE_QUEBEC.key ? OUTSIDE_QUEBEC : regionFor(key ?? ALL_QUEBEC));
 
 const copy = {
   fr: {
@@ -77,9 +82,19 @@ export function PerformerSearch({ performers, featured, initialType, initialRadi
   const c = copy[lang];
   const [query, setQuery] = useState("");
   const [type, setType] = useState(initialType ?? "");
-  const [region, setRegion] = useState(() => regionFor(initialRegion));
-  const [city, setCity] = useState(() => cityFor(regionFor(initialRegion), initialArea));
-  const [radius, setRadius] = useState(initialRadius ?? regionFor(initialRegion).radiusKm);
+  const [region, setRegion] = useState(() => startRegion(initialRegion));
+  const [city, setCity] = useState(() => cityFor(startRegion(initialRegion), initialArea));
+  const [radius, setRadius] = useState(initialRadius ?? startRegion(initialRegion).radiusKm);
+  // The visitor's approximate position (city level), to list the closest artists first. Falls back to Montréal.
+  const [visitor, setVisitor] = useState<{ lat: number; lng: number } | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/geo").then((r) => r.json()).then((g) => {
+      // Visitors far away (another country) keep the Montréal order.
+      if (live && Number.isFinite(g?.lat) && Number.isFinite(g?.lng) && distanceKm(MONTREAL, g) < 1500) setVisitor({ lat: g.lat, lng: g.lng });
+    }).catch(() => {});
+    return () => { live = false; };
+  }, []);
   const [rep, setRep] = useState<"" | "Covers" | "Originals" | "Both">("");
   const [genre, setGenre] = useState("");
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -87,8 +102,13 @@ export function PerformerSearch({ performers, featured, initialType, initialRadi
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return performers
-      .filter((p) => inArea(region, city, radius, { ...p, city: p.base }))
-      .map((p) => (region.key === ALL_QUEBEC ? p : { ...p, distanceKm: kmFrom(city ?? region, p) }))
+      .filter((p) => (region.key === OUTSIDE_QUEBEC.key ? p.outsideQuebec : inArea(region, city, radius, { ...p, city: p.base })))
+      .map((p) => {
+        // All of Québec / Hors Québec: closest to the visitor first. A region or city: closest to its centre.
+        if (region.key !== ALL_QUEBEC && region.key !== OUTSIDE_QUEBEC.key) return { ...p, distanceKm: kmFrom(city ?? region, p) };
+        if (visitor && p.lat != null && p.lng != null) return { ...p, distanceKm: Math.round(distanceKm(visitor, { lat: p.lat, lng: p.lng })) };
+        return p; // stored distance from Montréal
+      })
       .filter(
         (p) =>
           (!q || p.name.toLowerCase().includes(q)) &&
@@ -97,7 +117,7 @@ export function PerformerSearch({ performers, featured, initialType, initialRadi
           (!genre || p.genres.some((g) => g.toLowerCase().includes(genre.toLowerCase()))),
       )
       .sort((a, b) => a.distanceKm - b.distanceKm);
-  }, [performers, query, type, region, city, radius, rep, genre]);
+  }, [performers, query, type, region, city, radius, rep, genre, visitor]);
 
   const f = featured?.performer;
   const featuredPicture = f ? performerPicture(f) : undefined;
@@ -111,7 +131,7 @@ export function PerformerSearch({ performers, featured, initialType, initialRadi
             <span className="sr-only">{c.search}</span>
             <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={c.search} className="w-full min-w-0 border-0 bg-transparent py-3 text-ink outline-none" />
           </label>
-          <RegionFilter region={region} city={city} radius={radius} onRegion={(r) => { setRegion(r); setCity(null); setRadius(r.radiusKm); }} onCity={setCity} onRadius={setRadius} />
+          <RegionFilter regions={ARTIST_REGIONS} region={region} city={city} radius={radius} onRegion={(r) => { setRegion(r); setCity(null); setRadius(r.radiusKm); }} onCity={setCity} onRadius={setRadius} />
           <label className="flex-[1_1_170px]">
             <span className="sr-only">{c.type}</span>
             <select className={field} value={type} onChange={(e) => setType(e.target.value)}>
