@@ -67,16 +67,16 @@ const COPY: Record<L, Copy> = {
     faqTitle: "Questions",
     groups: [
       { h: "Prix", items: [
-        ["ShowIci est-il vraiment gratuit?", "Oui. Pendant notre lancement au Québec, toutes les fonctions sont gratuites pour tout le monde : aucun abonnement, aucune carte de crédit et aucune limite de contacts."],
+        ["ShowIci est-il vraiment gratuit?", "Oui. Pendant notre lancement au Québec, toutes les fonctions sont gratuites pour tout le monde: aucun abonnement, aucune carte de crédit et aucune limite de contacts."],
         ["Est-ce que ça restera gratuit?", "Les organisateurs d'événements utiliseront toujours ShowIci gratuitement. Nous pourrions ajouter plus tard des forfaits payants facultatifs pour les salles et les artistes. Le cas échéant, nous publierons les prix et leur contenu au moins 30 jours à l'avance, et vous ne serez jamais facturé sans avoir choisi vous-même un forfait payant."],
         ["ShowIci prend-il une commission sur les réservations?", "Non. Vous convenez du cachet et du paiement directement entre vous. ShowIci ne fait que vous mettre en contact et ne prend jamais de pourcentage."],
         ["Faut-il une carte de crédit pour s'inscrire?", "Non. Une adresse courriel suffit."],
       ] },
       { h: "Réservations et paiement", items: [
-        ["Comment payer un artiste?", "Directement, comme vous l'aurez convenu : virement Interac, comptant, chèque ou facture. Le cachet, le dépôt et les annulations se règlent entre vous et l'artiste. Mettez les détails importants par écrit."],
+        ["Comment payer un artiste?", "Directement, comme vous l'aurez convenu: virement Interac, comptant, chèque ou facture. Le cachet, le dépôt et les annulations se règlent entre vous et l'artiste. Mettez les détails importants par écrit."],
         ["Comment fonctionne une demande de réservation?", "Une salle ou un organisateur envoie une demande pour une date. L'artiste l'accepte ou la refuse dans son tableau de bord, et vous recevez tous deux un message pour finaliser les détails."],
         ["Qu'est-ce qu'un contact?", "Le fait d'entamer une nouvelle conversation avec quelqu'un. Pendant le lancement, les contacts sont illimités, et répondre dans une conversation existante est toujours gratuit."],
-        ["Pourquoi les numéros de téléphone sont-ils masqués?", "Pour protéger la vie privée de chacun jusqu'à ce que les deux parties soient prêtes. Les numéros et courriels écrits dans les messages sont masqués automatiquement : gardez la conversation dans ShowIci jusqu'à ce que vous soyez d'accord pour travailler ensemble."],
+        ["Pourquoi les numéros de téléphone sont-ils masqués?", "Pour protéger la vie privée de chacun jusqu'à ce que les deux parties soient prêtes. Les numéros et courriels écrits dans les messages sont masqués automatiquement: gardez la conversation dans ShowIci jusqu'à ce que vous soyez d'accord pour travailler ensemble."],
       ] },
       { h: "Comptes", items: [
         ["Qui peut s'inscrire?", "Les salles, artistes et organisateurs d'événements de partout au Québec, âgés de 18 ans ou plus. Nous commençons par le Grand Montréal, et vous pouvez aussi chercher à Québec, Gatineau, Sherbrooke et dans toutes les autres régions."],
