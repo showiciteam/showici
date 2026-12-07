@@ -6,6 +6,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource/permanent-marker";
 import "../globals.css";
 import { Analytics } from "@/components/Analytics";
+import { PageViews } from "@/components/PageViews";
 import { GA_HEAD_SCRIPT, GA_ID } from "@/lib/analytics";
 import { DemoBanner } from "@/components/DemoBanner";
 import { LanguageProvider } from "@/lib/i18n";
@@ -46,6 +47,7 @@ export default async function RootLayout({ children, params }: { children: React
           <DemoBanner />
           {children}
           <Analytics />
+          <PageViews />
         </LanguageProvider>
       </body>
     </html>
