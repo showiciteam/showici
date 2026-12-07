@@ -9,7 +9,7 @@ export const revalidate = 300;
 
 const copy = {
   fr: {
-    title: "Artistes au Québec : groupes, DJ, humoristes, magiciens · ShowIci",
+    title: "Artistes au Québec: groupes, DJ, humoristes, magiciens · ShowIci",
     description: "Trouvez des groupes, DJ, humoristes, magiciens et autres artistes partout au Québec, à commencer par le Grand Montréal. Sans commission.",
   },
   en: {

@@ -24,7 +24,7 @@ const copy = {
     allTypes: "Tous les types",
     repertoire: "Répertoire",
     anyRepertoire: "Tout répertoire",
-    genres: "Genres :",
+    genres: "Genres:",
     featured: "Artiste à l’honneur",
     profile: "Voir son profil",
     interview: "Lire l’entrevue",
