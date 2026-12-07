@@ -519,3 +519,23 @@ export async function getAdminClaims(status: "pending" | "approved" | "rejected"
     },
   }));
 }
+
+export type VisitStats = {
+  weeks: { week: string; views: number; visitors: number; artist_views: number; venue_views: number }[];
+  today: { views: number; visitors: number };
+  pages: { path: string; views: number }[];
+  performers: { id: string; name: string; views: number; visitors: number }[];
+  venues: { id: string; name: string; city: string | null; views: number; visitors: number }[];
+  referrers: { referrer: string; views: number }[];
+  countries: { country: string; views: number }[];
+  devices: { device: string; views: number }[];
+};
+
+/** ShowIci's own visit counter (no cookies), for the admin Visits page. */
+export async function getVisitStats(weeks = 12): Promise<VisitStats | null> {
+  const sb = await getServerSupabase();
+  if (!sb) return null;
+  const { data, error } = await sb.rpc("view_stats", { p_weeks: weeks });
+  if (error || !data) return null;
+  return data as VisitStats;
+}
