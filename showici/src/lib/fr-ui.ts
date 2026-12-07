@@ -202,6 +202,7 @@ export const FR_UI: Record<string, string> = {
   "I already have an account": "J'ai déjà un compte",
   "I booked someone": "J'ai réservé quelqu'un",
   "I confirm I have the rights to the photos and videos, and I allow ShowIci to use them to promote my profile and ShowIci (website, social media, newsletters and ads). I agree to the": "Je confirme détenir les droits sur les photos et les vidéos, et j'autorise ShowIci à les utiliser pour promouvoir mon profil et ShowIci (site web, réseaux sociaux, infolettres et publicités). J'accepte les",
+  "ShowIci is for artists based in Québec. Pick a city in Québec.": "ShowIci s'adresse aux artistes établis au Québec. Choisissez une ville au Québec.",
   "Photos you upload may be shared by ShowIci to promote your profile, with credit to you.": "Les photos que vous téléversez peuvent être partagées par ShowIci pour promouvoir votre profil, en vous créditant.",
   "If you are {name} and didn’t claim it, use Contact at the bottom of the page and we’ll look into it.": "Si vous êtes {name} et que vous ne l'avez pas revendiqué, écrivez-nous avec Contact au bas de la page et nous vérifierons.",
   "if you have one: we can then confirm the claim instantly.": "si vous en avez un: nous pourrons alors confirmer la demande sur-le-champ.",

@@ -21,6 +21,8 @@ export type City = { key: string; name: string; lat: number; lng: number; admin:
 
 export const ALL_QUEBEC = "all";
 export const DEFAULT_REGION = "montreal";
+/** Artists ShowIci lists from just outside Québec (e.g. Ottawa). Offered on the artists page only. */
+export const OUTSIDE_QUEBEC: Region = { key: "outside", en: "Outside Québec", fr: "Hors Québec", lat: 45.4215, lng: -75.6972, zoom: 7, radiusKm: 2000 };
 
 export const REGIONS: Region[] = [
   { key: "montreal", en: "Greater Montréal", fr: "Grand Montréal", lat: 45.5019, lng: -73.5674, zoom: 10, radiusKm: 50 },

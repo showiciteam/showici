@@ -36,6 +36,8 @@ export interface Performer {
   cover?: string;
   /** Vertical framing of the banner photo: 0 = top, 50 = centre, 100 = bottom. */
   coverPosition?: number;
+  /** Listed by ShowIci from just outside Québec (e.g. Ottawa). */
+  outsideQuebec?: boolean;
   logo?: string;
 }
 

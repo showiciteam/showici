@@ -69,6 +69,7 @@ function toPerformer(r: any): Performer {
     claimed: Boolean(r.owner),
     photos: photoUrls(r.performer_photos),
     cover: r.cover_path ? mediaUrl(r.cover_path) : undefined,
+    outsideQuebec: r.outside_quebec === true,
     coverPosition: r.cover_position ?? undefined,
     logo: r.logo_path ? mediaUrl(r.logo_path) : undefined,
     links: linkList([["Instagram", r.instagram], ["Facebook", r.facebook], ["TikTok", r.tiktok], [/youtube\.com|youtu\.be/.test(r.music_url ?? "") ? "YouTube" : "Music", r.music_url], ["Website", r.website]]),

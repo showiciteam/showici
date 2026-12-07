@@ -131,6 +131,10 @@ function locationFor(place: string, geo: Geo | null | undefined, isNew: boolean)
 
 export type Geo = { lat: number; lng: number };
 
+/** A home base in another province ("Ottawa, ON"). Artists register from Québec only; ShowIci lists border acts itself. */
+const outsideQuebec = (place?: string | null) =>
+  /,\s*(ON|NB|NS|PE|NL|MB|SK|AB|BC|YT|NT|NU|Ontario|New Brunswick|Nouveau-Brunswick)\b/i.test(place ?? "");
+
 /** Creates the performer profile, or updates it when `existingId` is given (no duplicates). */
 export async function savePerformer(input: PerformerInput, existingId?: string): Promise<Result> {
   const sb = getBrowserSupabase();
@@ -138,6 +142,7 @@ export async function savePerformer(input: PerformerInput, existingId?: string):
   if (!sb) return { ok: true, demo: true };
   if (!uid) return { ok: false, error: "Please create an account or log in first." };
   const { videos, photos, removedPhotos = [], phone, publish, geo, cover, logo, ...fields } = input;
+  if (outsideQuebec(fields.base_city)) return { ok: false, error: "ShowIci is for artists based in Québec. Pick a city in Québec." };
   const [cover_path, logo_path] = await Promise.all([imageSlot(cover), imageSlot(logo)]);
   const row = {
     ...fields,
