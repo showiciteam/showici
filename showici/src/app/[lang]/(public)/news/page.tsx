@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "@/components/Link";
 import { Placeholder } from "@/components/ui";
-import { getNews } from "@/lib/data";
 import { NEWS_ARTICLES } from "@/lib/news";
 import { NewsSidebar } from "./NewsSidebar";
 
@@ -24,7 +23,7 @@ export default async function NewsPage({ params }: { params: Promise<{ lang: str
   const lang = isLang(raw) ? raw : DEFAULT_LANG;
   const tr = translator(lang);
   const featured = NEWS_ARTICLES[0];
-  const posts = await getNews();
+  const others = NEWS_ARTICLES.slice(1);
   return (
     <div className="wrap flex flex-col gap-7 pb-[72px] pt-11">
       <div className="flex flex-col gap-2.5">
@@ -51,16 +50,21 @@ export default async function NewsPage({ params }: { params: Promise<{ lang: str
 
       <div className="flex flex-wrap items-start gap-8">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col">
-          {posts.map((p) => (
-            <article key={p.id} className="flex flex-wrap items-center gap-5 border-t border-line py-5">
-              <Placeholder tone={p.tone} className="aspect-[16/10] w-[200px] flex-none rounded-xl" />
+          {others.map((a) => (
+            <Link key={a.slug} href={`/news/${a.slug}`} className="flex flex-wrap items-center gap-5 border-t border-line py-5 text-ink no-underline hover:text-ink">
+              {a.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={a.image} alt={a[lang].imageAlt ?? ""} loading="lazy" className="aspect-[16/10] w-[200px] flex-none rounded-xl object-cover" />
+              ) : (
+                <Placeholder tone={a.tone} className="aspect-[16/10] w-[200px] flex-none rounded-xl" />
+              )}
               <div className="flex flex-[1_1_260px] flex-col gap-1.5">
-                <span className="eyebrow">{p.category}</span>
-                <span className="h-display text-[22px] leading-tight">{p.title}</span>
-                <span className="leading-relaxed text-slate">{p.dek}</span>
-                <span className="text-[13px] text-muted">{p.date}</span>
+                <span className="eyebrow">{a[lang].category}</span>
+                <span className="h-display text-[22px] leading-tight">{a[lang].title}</span>
+                <span className="leading-relaxed text-slate">{a[lang].dek}</span>
+                <span className="text-[13px] text-muted">{a[lang].date} · {a[lang].read}</span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
         <aside className="flex max-w-[360px] flex-[1_1_280px] flex-col gap-4">
