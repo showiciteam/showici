@@ -17,3 +17,9 @@ from (values
   ('/spotlight/faf-scene.webp', false, 1)
 ) as v(path, cover, pos)
 where not exists (select 1 from public.performer_photos where performer_id = 'c41ef800-163c-4676-b7c7-ea491f92cb61');
+
+-- Dec 9, 2026: full-size stage photo (Ulysse Lachance-Landreville) becomes the cover.
+update public.performers set cover_path = '/spotlight/faf-scene.webp' where id = 'c41ef800-163c-4676-b7c7-ea491f92cb61';
+update public.performer_photos set is_cover = (storage_path = '/spotlight/faf-scene.webp'),
+  position = case when storage_path = '/spotlight/faf-scene.webp' then 0 else 1 end
+where performer_id = 'c41ef800-163c-4676-b7c7-ea491f92cb61';
