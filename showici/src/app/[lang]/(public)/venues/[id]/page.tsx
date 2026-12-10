@@ -20,6 +20,14 @@ import { translator } from "@/lib/tr";
 
 type Params = Promise<{ lang: string; id: string }>;
 
+/** Show nights are saved as English day codes ("Thu, Fri, Sat" or "Thu – Sat"). */
+const nightsText = (nights: string, lang: Lang) =>
+  lang === "fr" ? nights.replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g, (d) => label(d, "fr")) : nights;
+
+/** The fee as the owner chose it in the venue form; "Prefer not to say" reads as "on request" to visitors. */
+const feeText = (fee: string, lang: Lang) =>
+  !fee ? "" : fee === "Prefer not to say" ? (lang === "fr" ? "Sur demande" : "On request") : translator(lang)(fee);
+
 const copy = {
   fr: {
     on: "sur ShowIci", in: "à", listed: "Ajoutée par ShowIci · Non revendiquée", fromPerformers: "selon les artistes", noReviews: "Aucun avis pour l’instant",
@@ -198,7 +206,7 @@ export default async function VenueProfile({ params }: { params: Params }) {
             <h3 className="h-display text-xl">{c.books}</h3>
             <div className="flex flex-wrap gap-1.5">{v.books.map((b) => <Tag key={b}>{label(b, lang)}</Tag>)}</div>
             <div className="flex flex-wrap gap-1.5">{v.genres.map((g) => <Tag key={g}>{label(g, lang)}</Tag>)}</div>
-            {[[c.facts.nights, v.nights], [c.facts.lead, v.leadTime ? translator(lang)(v.leadTime) : ""], [c.facts.fee, v.feeRange], [c.facts.newActs, unclaimed ? "" : v.openToNewActs ? c.facts.welcome : c.facts.established]].filter(([, val]) => val).map(([k, val]) => (
+            {[[c.facts.nights, nightsText(v.nights, lang)], [c.facts.lead, v.leadTime ? translator(lang)(v.leadTime) : ""], [c.facts.fee, feeText(v.feeRange, lang)], [c.facts.newActs, unclaimed ? "" : v.openToNewActs ? c.facts.welcome : c.facts.established]].filter(([, val]) => val).map(([k, val]) => (
               <div key={k} className="flex justify-between gap-3 border-t border-line pt-3"><span className="text-muted">{k}</span><strong className="text-right">{val}</strong></div>
             ))}
           </div>}
