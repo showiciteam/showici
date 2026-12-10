@@ -1,6 +1,6 @@
 -- Bixi Boys: performer page created by ShowIci from the Spotlight interview kit (Dec 2026). Consent signed by Alexandre Boccardi.
 -- Unclaimed (no owner): the band can claim it from its profile page. Run after migration 011. Safe to run more than once.
--- Photo credits to add once the band sends them.
+-- Photos: Rose-Anne Farley. EP launch confirmed for Jan 22, 2027 (Casa del Popolo).
 insert into public.performers (id, owner, source, name, act_type, genres, repertoire, base_city, location, members, languages, bio,
   website, instagram, facebook, tiktok, music_url, cover_path, published, available)
 values ('6785f1ff-fa05-437b-ad31-c67679b0aa84', null, 'showici', 'Bixi Boys', 'Duo',
