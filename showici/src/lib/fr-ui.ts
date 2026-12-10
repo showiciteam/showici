@@ -293,6 +293,8 @@ export const FR_UI: Record<string, string> = {
   "Owner": "Propriétaire",
   "Paid on time": "Payé à temps",
   "Parking for load-in": "Stationnement pour le déchargement",
+  "PA / sound system": "Système de son (PA)",
+  "Piano / keyboard": "Piano / clavier",
   "Past": "Passé",
   "Paste YouTube links of your live performances. Bookers decide mostly from videos, so show them your best 3 to 5.": "Collez les liens YouTube de vos prestations. Les programmateurs décident surtout à partir des vidéos: montrez vos 3 à 5 meilleures.",
   "Paste YouTube links that show your room: a night with a band, the stage, the crowd. Performers love seeing where they'd play.": "Collez des liens YouTube qui montrent votre salle: une soirée avec un groupe, la scène, le public. Les artistes aiment voir où ils joueraient.",
