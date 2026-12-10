@@ -21,8 +21,11 @@ import { translator } from "@/lib/tr";
 type Params = Promise<{ lang: string; id: string }>;
 
 /** Show nights are saved as English day codes ("Thu, Fri, Sat" or "Thu – Sat"). */
-const nightsText = (nights: string, lang: Lang) =>
-  lang === "fr" ? nights.replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g, (d) => label(d, "fr")) : nights;
+const nightsText = (nights: string, lang: Lang) => {
+  if (!nights || lang === "en") return nights;
+  const tr = translator(lang);
+  return nights.split(/\s*,\s*/).map((d) => tr(d).toLocaleLowerCase("fr-CA")).join(", ");
+};
 
 /** The fee as the owner chose it in the venue form; "Prefer not to say" reads as "on request" to visitors. */
 const feeText = (fee: string, lang: Lang) =>
@@ -213,7 +216,7 @@ export default async function VenueProfile({ params }: { params: Params }) {
           {v.equipment.length > 0 && (
             <div className="card flex flex-col gap-2.5 p-[22px]">
               <h3 className="h-display text-xl">{c.equipment}</h3>
-              {v.equipment.map((e) => <span key={e}>✓ {e}</span>)}
+              {v.equipment.map((e) => <span key={e}>✓ {translator(lang)(e)}</span>)}
             </div>
           )}
           <div className="card overflow-hidden">
