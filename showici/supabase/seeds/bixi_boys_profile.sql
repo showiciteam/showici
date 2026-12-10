@@ -20,3 +20,6 @@ from (values
   ('/spotlight/bixi-boys-groupe.webp', false, 2)
 ) as v(path, cover, pos)
 where not exists (select 1 from public.performer_photos where performer_id = '6785f1ff-fa05-437b-ad31-c67679b0aa84');
+
+-- Band logo in the round profile image.
+update public.performers set logo_path = '/spotlight/bixi-boys-logo.webp' where id = '6785f1ff-fa05-437b-ad31-c67679b0aa84';
