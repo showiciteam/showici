@@ -7,13 +7,12 @@ export const albino: Story = {
   city: "Montréal",
   title: "Albino: ten years later, the band is back and ready to play",
   dek: "After a ten-year break, Montréal rock band Albino signed with Rexius Records. Their album Project 909 comes out February 26.",
-  date: "Nov 27",
+  date: "Dec 10",
   read: "5 min read",
   photo: "/spotlight/albino-cafe-ligne-verte.webp",
-  published: "2026-11-27",
+  published: "2026-12-10",
   tone: "ph-2",
   video: false,
-  draft: true,
   article: {
     artist: "Albino",
     performerId: "5bc3d12d-1a48-483b-bdc7-1caf57cb5ba8",
@@ -37,7 +36,7 @@ export const albino: Story = {
       category: "Performer",
       title: "Albino: ten years later, the band is back and ready to play",
       dek: "After a ten-year break, Montréal rock band Albino signed with Rexius Records, has an album, Project 909, out February 26 and is launching it at Turbo Haus the next night. Founder Stone Steiner tells us about chemistry, Sundays in the jam space and a packed night at Piranha Bar.",
-      date: "Nov 27, 2026",
+      date: "Dec 10, 2026",
       read: "5 min read",
       quote: "When we get together on Sundays, nothing else exists.",
       qa: [
@@ -57,7 +56,7 @@ export const albino: Story = {
       category: "Artiste",
       title: "Albino: dix ans plus tard, le groupe est de retour et prêt à jouer",
       dek: "Après dix ans de pause, le groupe rock montréalais Albino a signé chez Rexius Records. Leur album Project 909 sort le 26 février. Le fondateur Stone Steiner nous parle de chimie, de dimanches au local de jam et d'une soirée inoubliable au Piranha Bar.",
-      date: "27 nov. 2026",
+      date: "10 déc. 2026",
       read: "Lecture de 5 min",
       quote: "Quand on se retrouve le dimanche, plus rien d'autre n'existe.",
       qa: [
