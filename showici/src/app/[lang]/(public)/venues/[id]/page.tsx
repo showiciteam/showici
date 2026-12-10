@@ -16,6 +16,7 @@ import { isLang, localize, type Lang } from "@/lib/lang";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import type { Venue } from "@/lib/types";
 import { textInLanguage } from "@/lib/bilingual";
+import { translator } from "@/lib/tr";
 
 type Params = Promise<{ lang: string; id: string }>;
 
@@ -197,7 +198,7 @@ export default async function VenueProfile({ params }: { params: Params }) {
             <h3 className="h-display text-xl">{c.books}</h3>
             <div className="flex flex-wrap gap-1.5">{v.books.map((b) => <Tag key={b}>{label(b, lang)}</Tag>)}</div>
             <div className="flex flex-wrap gap-1.5">{v.genres.map((g) => <Tag key={g}>{label(g, lang)}</Tag>)}</div>
-            {[[c.facts.nights, v.nights], [c.facts.lead, v.leadTime], [c.facts.fee, v.feeRange], [c.facts.newActs, unclaimed ? "" : v.openToNewActs ? c.facts.welcome : c.facts.established]].filter(([, val]) => val).map(([k, val]) => (
+            {[[c.facts.nights, v.nights], [c.facts.lead, v.leadTime ? translator(lang)(v.leadTime) : ""], [c.facts.fee, v.feeRange], [c.facts.newActs, unclaimed ? "" : v.openToNewActs ? c.facts.welcome : c.facts.established]].filter(([, val]) => val).map(([k, val]) => (
               <div key={k} className="flex justify-between gap-3 border-t border-line pt-3"><span className="text-muted">{k}</span><strong className="text-right">{val}</strong></div>
             ))}
           </div>}
