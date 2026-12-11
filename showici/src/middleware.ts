@@ -91,5 +91,6 @@ function toLogin(request: NextRequest, lang: Lang) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  // Files (images, robots.txt, sitemap, icons) and API routes skip the middleware entirely.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/|images/|.*\\.(?:png|jpe?g|webp|gif|svg|ico|txt|xml|json|webmanifest|woff2?)$).*)"],
 };
