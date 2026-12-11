@@ -1,10 +1,8 @@
 import Link from "@/components/Link";
 import { placeLabel } from "@/lib/regions";
 import { notFound } from "next/navigation";
-import { SaveButton } from "@/components/ProfileActions";
+import { NotOwner, OwnerOrSave } from "@/components/ProfileActions";
 import { getReviewsFor, getShows, getVenue } from "@/lib/data";
-import { isSaved } from "@/lib/dashboard";
-import { getSessionUser } from "@/lib/session";
 import { supabaseEnabled } from "@/lib/supabase/client";
 import { Button, Placeholder, Stars, Tag } from "@/components/ui";
 import { PhotoGallery, VideoPreview } from "@/components/Media";
@@ -19,6 +17,11 @@ import { textInLanguage } from "@/lib/bilingual";
 import { translator } from "@/lib/tr";
 
 type Params = Promise<{ lang: string; id: string }>;
+
+/** Served from cache and rebuilt at most every 5 minutes (saving the venue form refreshes it right away). */
+export const revalidate = 300;
+/** No pages are built ahead of time: each one is built on its first visit, then cached. */
+export const generateStaticParams = async () => [];
 
 /** Show nights are saved as English day codes ("Thu, Fri, Sat" or "Thu – Sat"). */
 const nightsText = (nights: string, lang: Lang) => {
@@ -77,11 +80,9 @@ export default async function VenueProfile({ params }: { params: Params }) {
   const c = copy[lang];
   const v = await getVenue(id);
   if (!v) notFound();
-  const user = await getSessionUser();
-  const [allShows, reviews, following] = await Promise.all([getShows(), getReviewsFor(v.ownerId), isSaved(user?.id, "venue", v.id)]);
+  const [allShows, reviews] = await Promise.all([getShows(), getReviewsFor(v.ownerId)]);
   const shows = allShows.filter((s) => s.venueId === v.id);
   const photos = v.photos ?? [];
-  const isMe = Boolean(user && v.ownerId && user.id === v.ownerId);
   const unclaimed = v.claimed === false;
   const address = [v.street, v.city].filter(Boolean).join(", ");
   // Videos added on the form; venues saved before that may only have one YouTube link.
@@ -141,9 +142,9 @@ export default async function VenueProfile({ params }: { params: Params }) {
         </div>
         </div>
         <div className="flex flex-wrap gap-2.5">
-          {isMe ? <Button href="/register/venue" variant="secondary">{c.edit}</Button> : <SaveButton kind="venue" id={v.id} initial={following} signedIn={Boolean(user)} />}
+          <OwnerOrSave kind="venue" id={v.id} ownerId={v.ownerId} editHref="/register/venue" editLabel={c.edit} />
           <ShareMenu title={`${v.name} · ShowIci`} caption={c.caption(v.name, v.city)} />
-          {unclaimed ? <Button href={`/venues/${v.id}/claim`} variant="accent">{c.claim}</Button> : !isMe && <Button href={`/messages?to=${v.id}`} variant="accent">{c.message}</Button>}
+          {unclaimed ? <Button href={`/venues/${v.id}/claim`} variant="accent" rel="nofollow">{c.claim}</Button> : <NotOwner ownerId={v.ownerId}><Button href={`/messages?to=${v.id}`} variant="accent">{c.message}</Button></NotOwner>}
         </div>
       </div>
 
