@@ -1,10 +1,8 @@
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
-import { SaveButton } from "@/components/ProfileActions";
+import { NotOwner, OwnerOrSave, SignedInSwitch } from "@/components/ProfileActions";
 import { ContactButton } from "@/components/ContactDialog";
 import { getPerformer, getReviewsFor, getShows, getVenues } from "@/lib/data";
-import { isSaved } from "@/lib/dashboard";
-import { getSessionUser } from "@/lib/session";
 import { supabaseEnabled } from "@/lib/supabase/client";
 import { Button, Placeholder, Stars, Tag } from "@/components/ui";
 import { PhotoGallery, VideoPreview } from "@/components/Media";
@@ -17,6 +15,11 @@ import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import type { Performer } from "@/lib/types";
 
 type Params = Promise<{ lang: string; id: string }>;
+
+/** Served from cache and rebuilt at most every 5 minutes (saving the artist form refreshes it right away). */
+export const revalidate = 300;
+/** No pages are built ahead of time: each one is built on its first visit, then cached. */
+export const generateStaticParams = async () => [];
 
 const copy = {
   fr: {
@@ -79,14 +82,12 @@ export default async function PerformerProfile({ params }: { params: Params }) {
   const c = copy[lang];
   const p = await getPerformer(id);
   if (!p) notFound();
-  const user = await getSessionUser();
-  const [shows, venues, reviews, saved] = await Promise.all([getShows(), getVenues(), getReviewsFor(p.ownerId), isSaved(user?.id, "performer", p.id)]);
+  const [shows, venues, reviews] = await Promise.all([getShows(), getVenues(), getReviewsFor(p.ownerId)]);
   const upcoming = shows.filter((s) => s.performerId === p.id);
   const venueById = Object.fromEntries(venues.map((v) => [v.id, v]));
   const featured = p.videos.find((v) => v.featured) ?? p.videos[0];
   const others = p.videos.filter((v) => v !== featured);
   const photos = p.photos ?? [];
-  const isMe = Boolean(user && p.ownerId && user.id === p.ownerId);
   const unclaimed = p.claimed === false;
   const header = p.cover ?? photos[0];
   const family = actFamily(p.actType);
@@ -155,13 +156,9 @@ export default async function PerformerProfile({ params }: { params: Params }) {
             </span>
           </div>
           <div className="flex flex-wrap gap-2.5 pb-1.5">
-            {isMe ? (
-              <Button href="/register/performer" variant="secondary">{c.edit}</Button>
-            ) : (
-              <SaveButton kind="performer" id={p.id} initial={saved} signedIn={Boolean(user)} />
-            )}
+            <OwnerOrSave kind="performer" id={p.id} ownerId={p.ownerId} editHref="/register/performer" editLabel={c.edit} />
             <ShareMenu title={`${p.name} · ShowIci`} caption={c.caption(p.name, [label(p.actType, lang), ...p.genres.slice(0, 2).map((g) => label(g, lang))].join(", "))} />
-            {unclaimed ? <Button href={`/performers/${p.id}/claim`} variant="accent" className="px-6">{c.claimIt}</Button> : !isMe && <Button href={`/messages?to=${p.id}`} variant="accent" className="px-6">{c.message}</Button>}
+            {unclaimed ? <Button href={`/performers/${p.id}/claim`} variant="accent" className="px-6" rel="nofollow">{c.claimIt}</Button> : <NotOwner ownerId={p.ownerId}><Button href={`/messages?to=${p.id}`} variant="accent" className="px-6">{c.message}</Button></NotOwner>}
           </div>
         </div>
 
@@ -262,25 +259,29 @@ export default async function PerformerProfile({ params }: { params: Params }) {
             {unclaimed && (
               <div className="flex flex-col gap-3 rounded-2xl bg-sand p-[22px]">
                 <strong className="text-[17px]">{c.book(p.name)}</strong>
-                <span className="text-[15px] text-slate">{user ? c.notHereIn(p.name) : c.notHere(p.name)}</span>
-                {user ? (
-                  <ContactButton label={c.contactIt(p.name)} preset={{ role: "planner", topic: "Help finding an act", message: c.contactMsg(p.name) }}
-                    className="min-h-11 rounded-[10px] bg-accent px-[18px] py-3 text-[15px] font-bold text-white" />
-                ) : (
-                  <>
+                <SignedInSwitch
+                  signedIn={<>
+                    <span className="text-[15px] text-slate">{c.notHereIn(p.name)}</span>
+                    <ContactButton label={c.contactIt(p.name)} preset={{ role: "planner", topic: "Help finding an act", message: c.contactMsg(p.name) }}
+                      className="min-h-11 rounded-[10px] bg-accent px-[18px] py-3 text-[15px] font-bold text-white" />
+                  </>}
+                  signedOut={<>
+                    <span className="text-[15px] text-slate">{c.notHere(p.name)}</span>
                     <Button href={`/signup?role=planner&next=${encodeURIComponent(`/performers/${p.id}`)}`} variant="accent">{c.signupToContact(p.name)}</Button>
                     <Link href={`/login?next=${encodeURIComponent(`/performers/${p.id}`)}`} className="text-center text-[14px] font-bold text-graphite">{c.haveAccount}</Link>
-                  </>
-                )}
+                  </>}
+                />
                 <p className="text-[13px] leading-relaxed text-muted">{c.sources}</p>
               </div>
             )}
-            {!isMe && !unclaimed && (
-              <div className="flex flex-col gap-3 rounded-2xl bg-sand p-[22px]">
-                <strong className="text-[17px]">{c.planning}</strong>
-                <span className="text-[15px] text-slate">{c.planningText(p.name)}</span>
-                <Button href={`/messages?to=${p.id}`} variant="accent">{c.message}</Button>
-              </div>
+            {!unclaimed && (
+              <NotOwner ownerId={p.ownerId}>
+                <div className="flex flex-col gap-3 rounded-2xl bg-sand p-[22px]">
+                  <strong className="text-[17px]">{c.planning}</strong>
+                  <span className="text-[15px] text-slate">{c.planningText(p.name)}</span>
+                  <Button href={`/messages?to=${p.id}`} variant="accent">{c.message}</Button>
+                </div>
+              </NotOwner>
             )}
           </aside>
         </div>
