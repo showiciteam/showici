@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-const PRIVATE = ["/admin", "/dashboard", "/messages", "/requests", "/review", "/register", "/login", "/signup", "/reset-password"];
+const PRIVATE = ["/admin", "/dashboard", "/messages", "/requests", "/review", "/register", "/login", "/signup", "/reset-password", "/venues/*/claim", "/performers/*/claim"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
