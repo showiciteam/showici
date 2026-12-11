@@ -2,6 +2,7 @@
 import { kbust } from "./spotlight/kbust";
 import { albino } from "./spotlight/albino";
 import { felixEmond } from "./spotlight/felix-emond";
+import { bixiBoys } from "./spotlight/bixi-boys";
 import type { BigEvent, EventRequest, NewsPost, Performer, Show, Story, Thread, Venue } from "./types";
 
 export const performers: Performer[] = [
@@ -99,7 +100,7 @@ export const eventRequests: EventRequest[] = [
 ];
 
 /** Spotlight stories, newest first: the newest published one is featured on the home, Artists and Spotlight pages. */
-export const stories: Story[] = [kbust, albino, felixEmond].sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
+export const stories: Story[] = [kbust, albino, felixEmond, bixiBoys].sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
 
 export const news: NewsPost[] = [
   { id: "n1", category: "Platform updates", title: "Performers can now feature their best YouTube video", dek: "[What changed on profiles and how to set your featured video.]", date: "[Date]", tone: "ph-2" },
