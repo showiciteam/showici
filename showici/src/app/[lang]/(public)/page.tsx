@@ -13,7 +13,7 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { SOCIAL_URLS } from "@/lib/social";
 
 /** Served from cache and rebuilt in the background every minute, so new listings show up without a deploy. */
-export const revalidate = 60;
+export const revalidate = 300;
 
 const copy = {
   fr: {
