@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ShowsBrowser } from "./ShowsBrowser";
 
 /** Served from cache and rebuilt in the background every minute, so new listings show up without a deploy. */
-export const revalidate = 60;
+export const revalidate = 300;
 
 const copy = {
   fr: {
