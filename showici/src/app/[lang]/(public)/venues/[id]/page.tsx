@@ -230,7 +230,7 @@ export default async function VenueProfile({ params }: { params: Params }) {
           </div>
           {otherLinks.length > 0 && (
             <div className="card flex flex-wrap gap-2 p-[22px]">
-              {otherLinks.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line-strong bg-white px-3 py-1 text-[13px] text-graphite no-underline">{l.label} ↗</a>)}
+              {otherLinks.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line-strong bg-white px-3 py-1 text-[13px] text-graphite no-underline">{translator(lang)(l.label)} ↗</a>)}
             </div>
           )}
           {unclaimed && (
