@@ -5,13 +5,16 @@ import { useEffect, useState } from "react";
 import { toggleSaved } from "@/lib/actions";
 import { Button } from "./ui";
 import { getBrowserSupabase } from "@/lib/supabase/client";
+import { useLang } from "@/lib/i18n";
+import { translator } from "@/lib/tr";
 
 /** ♡ Save (performers) or Follow (venues). Sends signed-out visitors to log in. */
 export function SaveButton({ kind, id, initial, signedIn }: { kind: "performer" | "venue"; id: string; initial: boolean; signedIn: boolean }) {
   const router = useRouter();
   const [saved, setSaved] = useState(initial);
   const [busy, setBusy] = useState(false);
-  const labels = kind === "performer" ? ["♡ Save", "♥ Saved"] : ["Follow", "✓ Following"];
+  const tr = translator(useLang().lang);
+  const labels = (kind === "performer" ? ["♡ Save", "♥ Saved"] : ["Follow", "✓ Following"]).map(tr);
 
   async function click() {
     if (!signedIn) return router.push(`/login?next=${encodeURIComponent(window.location.pathname)}`);
@@ -29,6 +32,7 @@ export function SaveButton({ kind, id, initial, signedIn }: { kind: "performer" 
 /** Uses the phone's share sheet when available, otherwise copies the link. */
 export function ShareButton({ title, label = "Share" }: { title: string; label?: string }) {
   const [copied, setCopied] = useState(false);
+  const tr = translator(useLang().lang);
   async function share() {
     const url = window.location.href;
     if (navigator.share) {
@@ -43,7 +47,7 @@ export function ShareButton({ title, label = "Share" }: { title: string; label?:
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
-  return <Button variant="secondary" onClick={share}>{copied ? "Link copied ✓" : label}</Button>;
+  return <Button variant="secondary" onClick={share}>{copied ? tr("Link copied ✓") : label}</Button>;
 }
 
 /* ---- Viewer-specific bits for cached public pages --------------------------------------------
