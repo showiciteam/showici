@@ -8,6 +8,11 @@ import { ShareMenu } from "@/components/Social";
 import type { Metadata } from "next";
 import { isLang } from "@/lib/lang";
 import { translator } from "@/lib/tr";
+
+/** Served from cache and rebuilt at most every 5 minutes. */
+export const revalidate = 300;
+/** No pages are built ahead of time: each one is built on its first visit, then cached. */
+export const generateStaticParams = async () => [];
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; id: string }> }): Promise<Metadata> {
