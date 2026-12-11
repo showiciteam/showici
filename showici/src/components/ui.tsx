@@ -10,6 +10,8 @@ type BtnProps = {
   onClick?: () => void;
   disabled?: boolean;
   external?: boolean;
+  /** e.g. "nofollow" so search engines don't crawl the link. */
+  rel?: string;
 };
 
 const variants = {
@@ -19,11 +21,11 @@ const variants = {
   "ghost-dark": "bg-transparent text-white border border-ink-line hover:bg-ink-soft hover:text-white",
 };
 
-export function Button({ href, children, variant = "primary", className = "", type = "button", onClick, disabled, external }: BtnProps) {
+export function Button({ href, children, variant = "primary", className = "", type = "button", onClick, disabled, external, rel }: BtnProps) {
   const cls = `inline-flex items-center justify-center gap-2 min-h-11 rounded-[10px] px-[18px] py-3 text-[15px] font-bold no-underline transition-colors disabled:opacity-50 ${variants[variant]} ${className}`;
   if (href) {
     if (external) return <a href={href} target="_blank" rel="noopener noreferrer sponsored" className={cls}>{children}</a>;
-    return <Link href={href} className={cls}>{children}</Link>;
+    return <Link href={href} className={cls} rel={rel} prefetch={rel === "nofollow" ? false : undefined}>{children}</Link>;
   }
   return <button type={type} onClick={onClick} disabled={disabled} className={cls}>{children}</button>;
 }
