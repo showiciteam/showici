@@ -136,6 +136,11 @@ const outsideQuebec = (place?: string | null) =>
   /,\s*(ON|NB|NS|PE|NL|MB|SK|AB|BC|YT|NT|NU|Ontario|New Brunswick|Nouveau-Brunswick)\b/i.test(place ?? "");
 
 /** Creates the performer profile, or updates it when `existingId` is given (no duplicates). */
+/** Public artist, venue and show pages are cached: ask for a fresh copy after a save (fire and forget). */
+function refreshPage(kind: "performer" | "venue" | "show", id: string) {
+  fetch("/api/refresh", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, id }), keepalive: true }).catch(() => {});
+}
+
 export async function savePerformer(input: PerformerInput, existingId?: string): Promise<Result> {
   const sb = getBrowserSupabase();
   const uid = await currentUserId();
@@ -174,6 +179,7 @@ export async function savePerformer(input: PerformerInput, existingId?: string):
     await sb.from("performer_photos").insert(paths.map((p, i) => ({ performer_id: id, storage_path: p, is_cover: start + i === 0, position: start + i })));
   }
   await savePhone(phone);
+  refreshPage("performer", id);
   return { ok: true, id };
 }
 
@@ -254,6 +260,7 @@ export async function saveVenue(input: VenueInput, existingId?: string): Promise
     await sb.from("venue_photos").insert(paths.map((p, i) => ({ venue_id: id, storage_path: p, is_cover: start + i === 0, position: start + i })));
   }
   await savePhone(phone);
+  refreshPage("venue", id);
   return { ok: true, id };
 }
 
@@ -278,9 +285,11 @@ export async function saveShow(input: ShowInput, existingId?: string): Promise<R
   if (!sb) return { ok: true, demo: true };
   if (existingId) {
     const { error } = await sb.from("shows").update(input).eq("id", existingId);
+    if (!error) refreshPage("show", existingId);
     return error ? { ok: false, error: error.message } : { ok: true, id: existingId };
   }
   const { data, error } = await sb.from("shows").insert(input).select("id").single();
+  if (!error) refreshPage("show", data.id);
   return error ? { ok: false, error: error.message } : { ok: true, id: data.id };
 }
 

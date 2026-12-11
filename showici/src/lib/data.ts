@@ -172,7 +172,7 @@ export async function getPerformers(opts: NearOpts = {}): Promise<Performer[]> {
 }
 
 export async function getPerformer(id: string): Promise<Performer | undefined> {
-  const sb = await getServerSupabase();
+  const sb = getPublicSupabase(); // no cookies: the page can be cached
   if (!sb) return mock.performers.find((p) => p.id === id) ?? mock.performers[0];
   const { data } = await sb.from("performers_view").select("*, performer_videos(*), performer_photos(*)").eq("id", id).maybeSingle();
   return data ? toPerformer(data) : undefined;
@@ -220,7 +220,7 @@ export async function getVenues(opts: NearOpts = {}): Promise<Venue[]> {
 }
 
 export async function getVenue(id: string): Promise<Venue | undefined> {
-  const sb = await getServerSupabase();
+  const sb = getPublicSupabase(); // no cookies: the page can be cached
   if (!sb) return mock.venues.find((v) => v.id === id) ?? mock.venues[0];
   const { data } = await sb.from("venues_view").select("*, venue_photos(*), venue_videos(*)").eq("id", id).maybeSingle();
   return data ? toVenue(data) : undefined;
@@ -258,7 +258,7 @@ function toShow(r: any): Show {
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
-/** Upcoming published shows, shared by all visitors and refreshed every minute so new posts appear quickly. */
+/** Upcoming published shows, shared by all visitors and refreshed every 5 minutes. */
 export const getShows = unstable_cache(
   async (): Promise<Show[]> => {
     const sb = getPublicSupabase();
@@ -274,11 +274,11 @@ export const getShows = unstable_cache(
     return (data ?? []).map(toShow);
   },
   ["shows-upcoming"],
-  { revalidate: 60, tags: ["shows"] },
+  { revalidate: 300, tags: ["shows"] },
 );
 
 export async function getShow(id: string): Promise<Show | undefined> {
-  const sb = await getServerSupabase();
+  const sb = getPublicSupabase(); // no cookies: the page can be cached
   if (!sb) return mock.shows.find((s) => s.id === id) ?? mock.shows[0];
   const { data } = await sb.from("shows").select("*").eq("id", id).eq("status", "live").maybeSingle();
   return data ? toShow(data) : undefined;
@@ -310,7 +310,7 @@ export async function getEventRequest(id: string): Promise<EventRequest | undefi
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** Reviews written about a profile (performer or venue owner), newest first. */
 export async function getReviewsFor(profileId?: string): Promise<Review[]> {
-  const sb = await getServerSupabase();
+  const sb = getPublicSupabase(); // no cookies: the page can be cached
   if (!sb || !profileId) return [];
   const { data } = await sb
     .from("reviews")
