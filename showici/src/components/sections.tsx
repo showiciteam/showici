@@ -4,8 +4,8 @@ import Link from "@/components/Link";
 /** Hand-drawn red stroke under hero headlines. */
 export function Brush({ width = 320, className = "" }: { width?: number; className?: string }) {
   return (
-    <svg width={width} height="16" viewBox={`0 0 ${width} 16`} aria-hidden="true" className={`brush ${className}`}>
-      <path d={`M4 11 C${width * 0.3} 3, ${width * 0.65} 3, ${width - 4} 7`} stroke="#E3262F" strokeWidth="6" fill="none" strokeLinecap="round" />
+    <svg width={width} height="16" viewBox={`0 0 ${width} 16`} preserveAspectRatio="none" aria-hidden="true" className={`brush ${className}`}>
+      <path d={`M4 11 C${width * 0.3} 3, ${width * 0.65} 3, ${width - 4} 7`} stroke="#E3262F" strokeWidth="6" fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
@@ -44,10 +44,15 @@ export function PageHero({
           }
         >
           <span className="block">{title}</span>
-          <span className="block text-accent-bright">{accent}</span>
+          {/* The stroke sits inside the headline so it tilts and stretches with the red line. */}
+          <span className="block text-accent-bright">
+            <span className="relative inline-block pb-3">
+              {accent}
+              <Brush className="absolute bottom-0 left-0 w-full" />
+            </span>
+          </span>
         </h1>
-        <Brush className="ml-6 mt-2.5" />
-        {lead && <p className="mt-5 max-w-[500px] text-lg leading-relaxed text-[#E4E4E8] sm:text-[19px]">{lead}</p>}
+        {lead && <p className={`${hand ? "mt-8" : "mt-5"} max-w-[500px] text-lg leading-relaxed text-[#E4E4E8] sm:text-[19px]`}>{lead}</p>}
         {children}
       </div>
     </section>
