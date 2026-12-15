@@ -2,12 +2,13 @@ import { serverTr } from "@/lib/lang-server";
 import { fill } from "@/lib/tr";
 import { AppHeader } from "@/components/Header";
 import Link from "@/components/Link";
-import { Button, DateBadge, toneClass } from "@/components/ui";
+import { Button, toneClass } from "@/components/ui";
 import { getEventRequests } from "@/lib/data";
 import { countConversations, getBookingRequests, getMyPerformer } from "@/lib/dashboard";
 import { requireUser } from "@/lib/session";
 import { AvailabilityToggle } from "./AvailabilityToggle";
 import { BookingRequests } from "./BookingRequests";
+import { MyShows } from "./MyShows";
 import { PromoteKit } from "@/components/Social";
 import { SITE_URL } from "@/lib/site";
 
@@ -91,13 +92,7 @@ export default async function PerformerDashboard() {
               ))}
             </section>
             <div className="flex max-w-[400px] flex-[1_1_300px] flex-col gap-6">
-              <section className="card flex flex-col gap-3 p-[22px]">
-                <h2 className="h-display text-[22px]">{tr("Upcoming gigs")}</h2>
-                {gigs.length === 0 && <p className="text-slate">{tr("No gigs booked yet.")}</p>}
-                {gigs.map((g) => (
-                  <div key={g.id} className="flex items-center gap-3"><DateBadge day={tr(g.day)} date={g.date} /><span><strong>{tr(g.title)}</strong><br /><span className="text-sm text-muted">{tr(g.sub)}</span></span></div>
-                ))}
-              </section>
+              <MyShows gigs={gigs} performerId={me?.id} />
               <AvailabilityToggle performerId={me?.id} initial={me?.available ?? true} blocked={me?.blockedDates ?? []} />
             </div>
           </div>
