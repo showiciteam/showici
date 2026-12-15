@@ -27,3 +27,8 @@ from (values
   ('https://www.youtube.com/watch?v=Z0YE3YawoKI', 'HOPELΛND – HUMΛN', false, 1)
 ) as v(url, title, featured, pos)
 where not exists (select 1 from public.performer_videos where performer_id = 'a63304e2-dbf7-476e-8e09-980fc3e2ce20');
+
+-- Contact we corresponded with during the interview: a claim from this email is approved automatically.
+insert into public.performer_contacts (performer_id, email, note)
+values ('a63304e2-dbf7-476e-8e09-980fc3e2ce20', 'tomarchambault44@gmail.com', 'Thomas Archambault, Spotlight interview')
+on conflict (performer_id) do nothing;
