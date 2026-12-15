@@ -1,4 +1,5 @@
-import { serverTr } from "@/lib/lang-server";
+import { requestLang, serverTr } from "@/lib/lang-server";
+import { dayLabel } from "@/lib/labels";
 import Link from "@/components/Link";
 import { AppHeader } from "@/components/Header";
 import { Button, Placeholder } from "@/components/ui";
@@ -16,6 +17,7 @@ const statusStyle = { live: "bg-success text-success-ink", draft: "bg-line", can
 
 export default async function VenueDashboard() {
   const tr = await serverTr();
+  const lang = await requestLang();
   const user = await requireUser(["venue"]);
   const [venue, saved] = await Promise.all([user ? getMyVenue(user.id) : null, user ? getSavedPerformers(user.id) : []]);
   // Suggestions are sorted by distance from this venue (anywhere in Québec), or from Montréal until it has an address.
@@ -87,7 +89,7 @@ export default async function VenueDashboard() {
                     <tbody>
                       {rows.map((s) => (
                         <tr key={s.id} className="border-t border-line">
-                          <td className="px-2 py-3 font-bold">{s.day} {s.date}</td>
+                          <td className="px-2 py-3 font-bold">{dayLabel(s.day, lang)} {s.date}</td>
                           <td className="px-2 py-3">{s.title}{s.booking && s.booking !== "none" && <span className={`block text-[13px] font-bold ${bookingLabel[s.booking][1]}`}>{tr(bookingLabel[s.booking][0])}</span>}</td>
                           <td className="px-2 py-3">{s.entry}</td>
                           <td className="px-2 py-3"><span className={`rounded-full px-2.5 py-0.5 text-[13px] font-bold capitalize ${statusStyle[s.status]}`}>{s.status}</span></td>
