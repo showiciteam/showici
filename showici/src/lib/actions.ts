@@ -1,7 +1,7 @@
 "use client";
 // Client-side writes. In demo mode (no Supabase keys) they resolve successfully without saving anything.
 import { getBrowserSupabase } from "./supabase/client";
-import { pointFor } from "./geo";
+import { knownPlace, pointFor } from "./geo";
 
 export type Result = { ok: true; demo?: boolean; id?: string; needsConfirm?: boolean } | { ok: false; error: string };
 
@@ -291,6 +291,65 @@ export async function saveShow(input: ShowInput, existingId?: string): Promise<R
   const { data, error } = await sb.from("shows").insert(input).select("id").single();
   if (!error) refreshPage("show", data.id);
   return error ? { ok: false, error: error.message } : { ok: true, id: data.id };
+}
+
+export interface ArtistShowInput {
+  performerId: string;
+  venueId: string | null; // picked from ShowIci's venues
+  venueName: string; // typed in when the venue isn't on ShowIci
+  venueCity: string;
+  title: string;
+  genre: string;
+  startsAt: string;
+  doorsAt: string | null;
+  entry: string;
+  ticketUrl: string;
+  descriptionFr: string;
+  descriptionEn: string;
+}
+
+/** An act lists one of its own upcoming shows. It's public right away, with no booking request. */
+export async function addPerformerShow(input: ArtistShowInput): Promise<Result> {
+  const sb = getBrowserSupabase();
+  if (!sb) return { ok: true, demo: true };
+  const point = input.venueId ? null : knownPlace(input.venueCity);
+  const { data, error } = await sb.rpc("add_performer_show", {
+    p_performer: input.performerId,
+    p_venue: input.venueId,
+    p_venue_name: input.venueName,
+    p_venue_city: input.venueCity,
+    p_lat: point?.[0] ?? null,
+    p_lng: point?.[1] ?? null,
+    p_title: input.title,
+    p_genre: input.genre,
+    p_starts_at: input.startsAt,
+    p_doors_at: input.doorsAt,
+    p_entry: input.entry,
+    p_ticket_url: input.ticketUrl,
+    p_description_fr: input.descriptionFr,
+    p_description_en: input.descriptionEn,
+  });
+  if (error) return { ok: false, error: error.message };
+  await refreshAfterShowChange(data as string, input.performerId);
+  return { ok: true, id: data as string };
+}
+
+/** Takes one of the act's own shows off the listings. */
+export async function removePerformerShow(showId: string, performerId: string): Promise<Result> {
+  const sb = getBrowserSupabase();
+  if (!sb) return { ok: true, demo: true };
+  const { error } = await sb.rpc("remove_performer_show", { p_show: showId });
+  if (error) return { ok: false, error: error.message };
+  await refreshAfterShowChange(showId, performerId);
+  return { ok: true };
+}
+
+/** Refreshes the show lists first, then the act's page, so the page is rebuilt with the new list. */
+async function refreshAfterShowChange(showId: string, performerId: string) {
+  const post = (kind: string, id: string) =>
+    fetch("/api/refresh", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, id }) }).catch(() => {});
+  await post("show", showId);
+  await post("performer", performerId);
 }
 
 export async function insertRow(table: "venues" | "event_requests" | "shows" | "reviews", row: Record<string, unknown>): Promise<Result> {

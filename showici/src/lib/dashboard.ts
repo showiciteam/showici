@@ -205,12 +205,13 @@ export async function getMyPerformer(userId: string) {
 
   const { data: gigs } = await sb
     .from("shows")
-    .select("id, starts_at, title, venues(name, area, city)")
+    .select("id, starts_at, title, added_by, venues(name, area, city, owner)")
     .eq("performer_id", p.id)
     .eq("performer_status", "accepted")
+    .eq("status", "live")
     .gte("starts_at", new Date().toISOString())
     .order("starts_at")
-    .limit(5);
+    .limit(20);
 
   return {
     id: p.id as string,
@@ -224,7 +225,9 @@ export async function getMyPerformer(userId: string) {
     gigs: (gigs ?? []).map((g: any) => {
       const v = one<any>(g.venues);
       const d = dayParts(g.starts_at);
-      return { id: g.id as string, day: d.day, date: d.date, title: v?.name ?? g.title ?? "Show", sub: [v?.area || v?.city, d.time].filter(Boolean).join(" · ") };
+      // The act can remove shows it added itself, or ones at a venue nobody manages on ShowIci.
+      const removable = g.added_by === userId || !v?.owner;
+      return { id: g.id as string, day: d.day, date: d.date, title: v?.name ?? g.title ?? "Show", sub: [v?.area || v?.city, d.time].filter(Boolean).join(" · "), removable };
     }),
   };
 }

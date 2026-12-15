@@ -253,6 +253,8 @@ function toShow(r: any): Show {
     tone: toneFor(r.id),
     ticketUrl: r.ticket_url ?? undefined,
     description: r.description_en || r.description_fr || "",
+    descriptionFr: r.description_fr || "",
+    descriptionEn: r.description_en || "",
     startsAt: r.starts_at,
   };
 }

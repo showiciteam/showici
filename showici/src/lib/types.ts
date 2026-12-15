@@ -98,6 +98,8 @@ export interface Show {
   ticketUrl?: string;
   /** Live data only. */
   description?: string;
+  descriptionFr?: string;
+  descriptionEn?: string;
   startsAt?: string;
   durationMin?: number;
   /** True while the act a venue picked hasn't accepted the booking yet (shown publicly as "Artist TBA"). */

@@ -49,6 +49,11 @@ const PLACES: Record<string, [number, number]> = {
   ottawa: [45.4215, -75.6972],
 };
 
+/** [lat, lng] for a known Québec place, or null when the name isn't in the list. */
+export function knownPlace(place: string): [number, number] | null {
+  return PLACES[place.toLowerCase().split(",")[0].trim()] ?? null;
+}
+
 /** Returns a PostGIS point string for a city name, defaulting to Montréal. */
 export function pointFor(place: string) {
   const key = place.toLowerCase().split(",")[0].trim();
