@@ -35,6 +35,8 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
   if (!show) notFound();
   const [venue, performer, all] = await Promise.all([getVenue(show.venueId), show.performerId ? getPerformer(show.performerId) : undefined, getShows()]);
   const more = all.filter((s) => s.venueId === show.venueId && s.id !== show.id);
+  // The description in the page language, falling back to the other one.
+  const about = (lang === "en" ? show.descriptionEn || show.descriptionFr : show.descriptionFr || show.descriptionEn) || show.description || "";
   const featured = performer?.videos.find((v) => v.featured) ?? performer?.videos[0];
   const cover = performer?.photos?.[0] ?? venue?.photos?.[0];
   const address = venue ? [venue.street, venue.city].filter(Boolean).join(", ") : "";
@@ -46,7 +48,7 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
     name: show.title,
     url: absoluteUrl(`/shows/${show.id}`),
     ...(show.startsAt && { startDate: show.startsAt }),
-    ...(show.description && { description: show.description }),
+    ...(about && { description: about }),
     ...(cover && { image: absoluteUrl(cover) }),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -84,10 +86,10 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
     <div className="wrap pb-[72px] pt-10">
       <div className="flex flex-wrap items-start gap-8">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
-          {show.description && (
+          {about && (
             <section className="flex flex-col gap-3">
               <h2 className="h-display text-2xl">{tr("About this show")}</h2>
-              <p className="whitespace-pre-line text-[17px] leading-relaxed text-graphite">{show.description}</p>
+              <p className="whitespace-pre-line text-[17px] leading-relaxed text-graphite">{about}</p>
             </section>
           )}
           {featured && (
