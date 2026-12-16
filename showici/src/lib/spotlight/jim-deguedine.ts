@@ -1,0 +1,73 @@
+import type { Story } from "../types";
+
+/** ShowIci Spotlight: Jim Déguédine. Consent signed Dec 5, 2026; approved by the artist on 2026-12-16, published 2026-12-18. */
+export const jimDeguedine: Story = {
+  slug: "jim-deguedine-one-man-slap-band",
+  category: "Performer",
+  city: "Estrie · Montérégie",
+  title: "Jim Déguédine, a four-piece band all by himself",
+  dek: "Drums with his feet, bass and guitar in his hands, vocals at the mic: meet Québec’s folk-funk “one man slap band”, somewhere between Primus and Québec chanson.",
+  date: "Dec 18",
+  read: "5 min read",
+  photo: "/spotlight/jim-deguedine-scene.webp",
+  published: "2026-12-18",
+  tone: "ph-3",
+  video: true,
+  article: {
+    artist: "Jim Déguédine",
+    tagline: { en: "One man slap band · Folk funk · Estrie and Montérégie", fr: "One man slap band · Folk funky · Estrie et Montérégie" },
+    performerId: "397b6dea-4655-465e-9192-015efacdacf6",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=HSslF4NZeBc", en: "Gertrand Gingras", fr: "Gertrand Gingras" },
+    ],
+    photos: [
+      { src: "/spotlight/jim-deguedine-scene.webp", en: "Jim Déguédine on stage", fr: "Jim Déguédine sur scène", credit: "Marc-André Giguère, FestiVoix" },
+      { src: "/spotlight/jim-deguedine-portrait.webp", en: "Jim Déguédine", fr: "Jim Déguédine", credit: "Courtesy of Jim Déguédine" },
+    ],
+    links: [
+      { label: "Website", url: "https://jimdeguedine.wixsite.com/jimdeguedine" },
+      { label: "Facebook", url: "https://www.facebook.com/jimdeguedine/" },
+      { label: "Bandcamp", url: "https://jimdeguedine.bandcamp.com/" },
+    ],
+    en: {
+      category: "Performer",
+      title: "Jim Déguédine, a four-piece band all by himself",
+      dek: "Drums with his feet, bass and guitar in his hands, vocals at the mic: Jim Déguédine is Québec’s folk-funk “one man slap band”, somewhere between Primus and Québec chanson. Meet a musician who “eats music from morning to night.”",
+      date: "Dec 18, 2026",
+      read: "5 min read",
+      quote: "So I’m a four-piece band all by myself.",
+      qa: [
+        { q: "How did it start?", a: "Jim has played music since he was 8 and has touched almost every instrument. Bass became his hook at 16, when he discovered Les Claypool and Primus, “which is why I have a whammy bar on my bass.” He started singing two years later, then took up drums in 2014, for lack of steady bandmates." },
+        { q: "You’ve been around the stage for a long time.", a: "From the school band on trumpet to, at 18, organizing shows for 2,000 to 3,000 people at the Cégep de Saint-Hyacinthe, with Mononc’ Serge among others. From 2012 to 2017 he ran Les Locaux Jim&Seb in Longueuil: 24-hour rehearsal rooms, a studio and a room where he put on free shows for underground bands from across the province and even the United States. He’s also a luthier: he plays drums and basses he built himself. “So I’m a four-piece band all by myself.”" },
+        { q: "What is a one man slap band?", a: "The project brings together his solo work and his bands of the last twenty years, as a one-man band since 2018. He modified a drum kit to play it with his feet only, with seven pedals, while his hands handle the bass and he sings. His bass signal also runs through an octaver, which adds a guitar sound to the mix." },
+        { q: "Who do people compare you to?", a: "Critics compare him to Fred Fortin, Les Colocs, Charlebois, RBO and Mononc’ Serge, but also to Tom Waits and Primus. He has shared the stage with Mononc’ Serge, Pépé et sa guitare, Anonymus, Capitaine Révolte, Bloodshot Bill, Orloge Simard and Séba, among others." },
+        { q: "Which song should we hear first?", a: "Gertrand Gingras, from his promo video: “a song that shows my style well.” His writing is very random: “I can pick up my bass and practise for three weeks doing only what I know, and one night, two new riffs come out of my fingers on their own.” The story behind it? Reckless drivers on the road that he started calling “Gertrand.” A few months later, in the middle of a lutherie session, the first verse and chorus came naturally." },
+        { q: "What should the crowd expect?", a: "“The audience shouldn’t have expectations! It’s the best way to be open to discovery!” His show is lively and festive, and many people find references to artists they love, “all styles, not just music.”" },
+        { q: "Your best stage moments?", a: "The Sea Shack, “with the river in the background,” in front of a small, lively crowd, and the Amphithéâtre Cogeco, a venue of rare scale. His ritual: warming up like before a game. “We thought you were intense before your show, but now we get it, you give it everything!” his backstage neighbours often tell him." },
+        { q: "What does the local scene need?", a: "Visibility. “Incredible things are happening in Québec, but people only get served what the big industry puts out.” To discover: the band Tempête and Santosh Lalonde. And a heartfelt thank you “to everyone who has the courage to keep these venues alive.”" },
+        { q: "What’s next?", a: "After a summer of shows for his album J’capab’, Jim is spending the winter writing and working on music videos shot last summer, with an EP planned in two years. Based with one foot in Estrie and the other in Montérégie, he’s back on tour in the spring: April 23 at the Vieux palais de L’Assomption (a double bill: a Primus tribute and Jim), May 13 at the Bal du Lézard (Québec City), June 19 at the Café du clocher (Alma) and August 6 at Les Balcons (Baie-Saint-Paul). More dates to come." },
+        { q: "A final word?", a: "“I’m back on the road in the spring. On the road again! And thank you!”" },
+      ],
+    },
+    fr: {
+      category: "Artiste",
+      title: "Jim Déguédine, un quatuor à lui tout seul",
+      dek: "Batterie aux pieds, basse et guitare aux mains, voix au micro: Jim Déguédine est le « one man slap band de folk funky » du Québec, quelque part entre Primus et la chanson québécoise. Rencontre avec un musicien qui « mange de la musique du matin au soir ».",
+      date: "18 déc. 2026",
+      read: "Lecture de 5 min",
+      quote: "Je suis donc un quatuor à moi seul.",
+      qa: [
+        { q: "Comment tout a commencé?", a: "Jim joue de la musique depuis l’âge de 8 ans et touche à presque tous les instruments. La basse est devenue son accroche à 16 ans, quand il a découvert Les Claypool et Primus, « raison pour laquelle j’ai une whammy bar sur ma basse ». Il se met au chant deux ans plus tard, puis à la batterie en 2014, faute de trouver des musiciens stables." },
+        { q: "La scène, tu la connais depuis longtemps.", a: "De la fanfare de l’école à la trompette jusqu’à, dès 18 ans, l’organisation de spectacles de 2000 à 3000 personnes au cégep de Saint-Hyacinthe, avec Mononc’ Serge entre autres. De 2012 à 2017, il tient les Locaux Jim&Seb à Longueuil: des locaux de pratique ouverts 24 heures sur 24, un studio et une salle où il organise des spectacles gratuits pour les groupes underground, venus de partout dans la province et même des États-Unis. Il est aussi luthier: il joue sur des batteries et des basses qu’il a fabriquées lui-même. « Je suis donc un quatuor à moi seul. »" },
+        { q: "C’est quoi, un one man slap band?", a: "Le projet réunit son travail solo et ses groupes des vingt dernières années, en formule one man band depuis 2018. Il a modifié une batterie pour en jouer exclusivement avec les pieds, avec sept pédales, pendant que ses mains s’occupent de la basse et qu’il chante. Son signal de basse passe aussi dans un octaver, qui ajoute un son de guitare au mix." },
+        { q: "À qui te compare-t-on?", a: "La critique le compare à Fred Fortin, aux Colocs, à Charlebois, à RBO et à Mononc’ Serge, mais aussi à Tom Waits et à Primus. Il a partagé la scène avec Mononc’ Serge, Pépé et sa guitare, Anonymus, Capitaine Révolte, Bloodshot Bill, Orloge Simard et Séba, entre autres." },
+        { q: "La chanson à écouter en premier?", a: "Gertrand Gingras, celle de sa vidéo promo, « une composition qui présente bien mon style ». Sa création est très aléatoire: « Je peux prendre ma basse pour pratiquer pendant trois semaines et ne faire que ce que je connais, et un soir, deux nouveaux riffs sortent de mes doigts par eux-mêmes. » L’histoire de la chanson? Des « tatas » qui conduisaient dangereusement sur la route, qu’il s’est mis à appeler « Gertrand ». Quelques mois plus tard, en pleine séance de lutherie, le premier couplet et le refrain lui sont venus naturellement." },
+        { q: "À quoi le public doit-il s’attendre?", a: "« Le public ne doit pas avoir d’attentes! C’est le meilleur moyen d’être ouvert à la découverte! » Son show est dynamique et festif, et bien des spectateurs y trouvent des références à des artistes qu’ils aiment, « tous styles confondus, pas juste la musique »." },
+        { q: "Tes meilleurs moments de scène?", a: "Le Sea Shack, « avec le fleuve en arrière-plan », devant une petite foule participante, et l’Amphithéâtre Cogeco, un lieu d’une rare envergure. Son rituel: s’échauffer comme avant un match. « On te trouvait intense avant ton show, mais on comprend asteur, tu te donnes en esti! », lui disent souvent ses voisins de backstage." },
+        { q: "De quoi la scène locale a-t-elle besoin?", a: "De visibilité. « Il se fait des choses incroyables au Québec, mais la population ne se fait servir que les produits de la grosse industrie. » À découvrir: le groupe Tempête et Santosh Lalonde. Et un merci sincère « à chaque personne qui a le courage de tenir ces lieux en vie »." },
+        { q: "La suite?", a: "Après un été de spectacles pour son album J’capab’, Jim passe l’hiver en mode composition et travaille sur des vidéoclips tournés l’été dernier, en vue d’un EP dans deux ans. Avec un pied en Estrie et l’autre en Montérégie, il repart en tournée au printemps: le 23 avril au Vieux palais de L’Assomption (un plateau double: un hommage à Primus et Jim), le 13 mai au Bal du Lézard (Québec), le 19 juin au Café du clocher (Alma) et le 6 août aux Balcons (Baie-Saint-Paul). D’autres dates suivront." },
+        { q: "Le mot de la fin?", a: "« Je repars sur les routes au printemps. On the road again! Et merci à vous! »" },
+      ],
+    },
+  },
+};
