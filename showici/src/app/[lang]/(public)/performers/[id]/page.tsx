@@ -1,4 +1,5 @@
 import Link from "@/components/Link";
+import { ReportLink } from "@/components/ReportLink";
 import { notFound } from "next/navigation";
 import { NotOwner, OwnerOrSave, SignedInSwitch } from "@/components/ProfileActions";
 import { ContactButton } from "@/components/ContactDialog";
@@ -283,6 +284,7 @@ export default async function PerformerProfile({ params }: { params: Params }) {
                 </div>
               </NotOwner>
             )}
+            <ReportLink what="performer" />
           </aside>
         </div>
       </div>
