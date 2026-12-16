@@ -38,6 +38,18 @@ export async function signIn(email: string, password: string): Promise<Result & 
   return { ok: true, role: profile?.role };
 }
 
+/** Sends a fresh sign-up confirmation link (the first one expires after a day). */
+export async function resendConfirmation(email: string): Promise<Result> {
+  const sb = getBrowserSupabase();
+  if (!sb) return { ok: true, demo: true };
+  const { error } = await sb.auth.resend({
+    type: "signup",
+    email,
+    options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/")}` },
+  });
+  return error ? { ok: false, error: error.message } : { ok: true };
+}
+
 export async function resetPassword(email: string): Promise<Result> {
   const sb = getBrowserSupabase();
   if (!sb) return { ok: true, demo: true };
