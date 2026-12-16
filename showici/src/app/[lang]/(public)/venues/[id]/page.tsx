@@ -1,4 +1,5 @@
 import Link from "@/components/Link";
+import { ReportLink } from "@/components/ReportLink";
 import { placeLabel } from "@/lib/regions";
 import { notFound } from "next/navigation";
 import { NotOwner, OwnerOrSave } from "@/components/ProfileActions";
@@ -238,6 +239,7 @@ export default async function VenueProfile({ params }: { params: Params }) {
               {c.sources(v.sourceRef?.startsWith("osm:") ? <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">{c.osm}</a> : null)}
             </p>
           )}
+          <ReportLink what="venue" />
         </aside>
       </div>
     </div>
