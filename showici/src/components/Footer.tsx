@@ -40,6 +40,7 @@ export function Footer() {
             <button type="button" onClick={openCookieSettings} className="text-on-dark hover:text-white hover:underline">{t("footer.cookies")}</button>
           </div>
         </div>
+        <p className="wrap pb-6 text-[12px] text-on-dark">🔒 {t("footer.safety")}</p>
       </div>
     </footer>
   );
