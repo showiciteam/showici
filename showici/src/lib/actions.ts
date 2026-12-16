@@ -53,15 +53,46 @@ export async function updatePassword(password: string): Promise<Result> {
   return error ? { ok: false, error: error.message } : { ok: true };
 }
 
+const ALLOWED_IMAGES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // the media bucket refuses anything bigger
+const MAX_EDGE = 2400; // px, plenty for a full-width photo on a large screen
+
+/**
+ * Shrinks a photo in the browser before upload: long edge at most 2400 px, re-encoded (JPEG 85%, or PNG
+ * when the original is a PNG so logos keep their transparency). Re-encoding also drops hidden data such as
+ * GPS location and camera details. Returns the original file if the browser can't decode it.
+ */
+async function preparePhoto(f: File): Promise<File> {
+  try {
+    const bitmap = await createImageBitmap(f);
+    const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const png = f.type === "image/png";
+    const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, png ? "image/png" : "image/jpeg", 0.85));
+    if (!blob) return f;
+    const base = f.name.replace(/\.[^.]+$/, "") || "photo";
+    return new File([blob], `${base}.${png ? "png" : "jpg"}`, { type: png ? "image/png" : "image/jpeg" });
+  } catch {
+    return f;
+  }
+}
+
 /** Uploads photos to the "media" bucket under the user's folder and returns their storage paths. */
 export async function uploadPhotos(files: File[]): Promise<string[]> {
   const sb = getBrowserSupabase();
   const uid = await currentUserId();
   if (!sb || !uid) return [];
   const paths: string[] = [];
-  for (const f of files) {
+  for (const original of files) {
+    if (!original.type.startsWith("image/")) continue; // photos only
+    const f = await preparePhoto(original);
+    if (!ALLOWED_IMAGES.includes(f.type) || f.size > MAX_UPLOAD_BYTES) continue;
     const path = `${uid}/${crypto.randomUUID()}-${f.name.replace(/[^\w.-]/g, "_")}`;
-    const { error } = await sb.storage.from("media").upload(path, f);
+    const { error } = await sb.storage.from("media").upload(path, f, { contentType: f.type });
     if (!error) paths.push(path);
   }
   return paths;
