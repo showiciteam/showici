@@ -1,4 +1,5 @@
 import { fill } from "@/lib/tr";
+import { ReportLink } from "@/components/ReportLink";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { getPerformer, getShow, getShows, getVenue } from "@/lib/data";
@@ -141,6 +142,7 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
               ))}
             </div>
           )}
+          <ReportLink what="show" />
         </aside>
       </div>
     </div>
