@@ -97,6 +97,10 @@ export function ShowRow({ show, venue }: { show: Show; venue?: Venue }) {
   return (
     <Link href={`/shows/${show.id}`} className="flex items-center gap-4 border-t border-white/10 py-3.5 text-white no-underline first:border-t-0 hover:text-white">
       <DateStack day={show.day} date={show.date} />
+      {show.poster && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={show.poster} alt="" loading="lazy" className="hidden h-[60px] w-24 flex-none rounded-lg bg-black object-contain sm:block" />
+      )}
       <span className="min-w-0 flex-1">
         <span className="block truncate font-display font-bold">{show.title}</span>
         <span className="block truncate text-sm text-on-dark">{venue ? `${venue.name}, ${venue.city}` : ""}</span>
@@ -131,7 +135,10 @@ export function ShowCard({ show, venue }: { show: Show; venue?: Venue }) {
   return (
     <Link href={`/shows/${show.id}`} className="card flex flex-col overflow-hidden text-ink no-underline hover:text-ink hover:shadow-md">
       <span className="relative block">
-        {venue?.logo ? (
+        {show.poster ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={show.poster} alt={`${show.title}`} loading="lazy" className="h-[150px] w-full border-b border-line bg-ink object-contain" />
+        ) : venue?.logo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={venue.logo} alt={`${venue.name} logo`} loading="lazy" className="h-[150px] w-full border-b border-line bg-white object-contain p-5" />
         ) : (
