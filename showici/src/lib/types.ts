@@ -100,6 +100,8 @@ export interface Show {
   entry: string;
   tone: Tone;
   ticketUrl?: string;
+  /** The event poster, when the venue or act uploaded one. */
+  poster?: string;
   /** Live data only. */
   description?: string;
   descriptionFr?: string;

@@ -256,6 +256,7 @@ function toShow(r: any): Show {
     ticketUrl: r.ticket_url ?? undefined,
     description: r.description_en || r.description_fr || "",
     descriptionFr: r.description_fr || "",
+    poster: r.poster_path ? mediaUrl(r.poster_path, 1080) : undefined,
     descriptionEn: r.description_en || "",
     startsAt: r.starts_at,
   };

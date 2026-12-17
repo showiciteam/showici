@@ -561,4 +561,5 @@ export const FR_UI: Record<string, string> = {
   "This show is managed by the venue. Ask them to change it.": "Ce spectacle est géré par la salle. Demandez-lui de le modifier.",
   "You can add up to 10 shows a day. Try again tomorrow.": "Vous pouvez ajouter jusqu'à 10 spectacles par jour. Réessayez demain.",
   "You can add up to 3 new venues a day. Pick one from the list, or try again tomorrow.": "Vous pouvez ajouter jusqu'à 3 nouvelles salles par jour. Choisissez-en une dans la liste ou réessayez demain.",
+  "Event poster": "Affiche de l'événement",
 };
