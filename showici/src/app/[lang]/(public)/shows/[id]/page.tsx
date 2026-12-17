@@ -126,7 +126,7 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
             <div className="flex items-center gap-3.5">
               <span className="flex flex-col gap-1"><strong className="text-lg">{tr(show.longDate)}</strong><span className="text-slate">{show.doors ? `${tr("Doors")} ${tr(show.doors)} · ` : ""}{tr("Show")} {tr(show.time)}</span></span>
             </div>
-            <div className="flex justify-between border-t border-line pt-3.5"><span className="text-muted">{tr("Entry")}</span><strong>{tr(show.entry)}</strong></div>
+            <div className="flex justify-between gap-4 border-t border-line pt-3.5"><span className="text-muted">{tr("Entry")}</span><strong className="text-right">{tr(show.entry)}</strong></div>
             {show.ticketUrl && <Button href={show.ticketUrl} external variant="accent">{tr("Get tickets ↗")}</Button>}
             {show.startsAt && <Button href={`/shows/${show.id}/calendar`} external>{tr("Add to calendar")}</Button>}
             <ShareMenu title={show.title} label={tr("Share this show")} caption={[show.title, tr(show.longDate), venue?.name].filter(Boolean).join(" · ")} />
