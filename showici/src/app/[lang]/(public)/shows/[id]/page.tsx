@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const venue = await getVenue(show.venueId);
   const tr = translator(lang);
   const description = [tr(show.longDate), tr(show.time), venue?.name, tr(show.entry)].filter(Boolean).join(" · ");
-  const image = show.performerId ? (await getPerformer(show.performerId))?.photos?.[0] : venue?.photos?.[0];
+  const image = show.poster ?? (show.performerId ? (await getPerformer(show.performerId))?.photos?.[0] : venue?.photos?.[0]);
   return pageMetadata({ lang, path: `/shows/${id}`, title: `${show.title} · ShowIci`, description, image });
 }
 
@@ -39,7 +39,8 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
   // The description in the page language, falling back to the other one.
   const about = (lang === "en" ? show.descriptionEn || show.descriptionFr : show.descriptionFr || show.descriptionEn) || show.description || "";
   const featured = performer?.videos.find((v) => v.featured) ?? performer?.videos[0];
-  const cover = performer?.photos?.[0] ?? venue?.photos?.[0];
+  const cover = performer?.photos?.[0] ?? venue?.photos?.[0] ?? show.poster;
+  const shareImage = show.poster ?? cover; // the poster is the best picture to share an event
   const address = venue ? [venue.street, venue.city].filter(Boolean).join(", ") : "";
   const mapsUrl = venue ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name}, ${address}`)}` : "#";
 
@@ -50,7 +51,7 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
     url: absoluteUrl(`/shows/${show.id}`),
     ...(show.startsAt && { startDate: show.startsAt }),
     ...(about && { description: about }),
-    ...(cover && { image: absoluteUrl(cover) }),
+    ...(shareImage && { image: absoluteUrl(shareImage) }),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     ...(venue && {
@@ -115,6 +116,12 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
         </div>
 
         <aside className="flex max-w-[380px] flex-[1_1_300px] flex-col gap-4">
+          {show.poster && (
+            <a href={show.poster} target="_blank" rel="noopener" className="card block overflow-hidden" aria-label={tr("Event poster")}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={show.poster} alt={`${tr("Event poster")}: ${show.title}`} className="block h-auto w-full" />
+            </a>
+          )}
           <div className="card flex flex-col gap-4 border-t-4 border-t-accent p-[22px]">
             <div className="flex items-center gap-3.5">
               <span className="flex flex-col gap-1"><strong className="text-lg">{tr(show.longDate)}</strong><span className="text-slate">{show.doors ? `${tr("Doors")} ${tr(show.doors)} · ` : ""}{tr("Show")} {tr(show.time)}</span></span>
