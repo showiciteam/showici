@@ -79,16 +79,21 @@ function spread(id: string, [lat, lng]: [number, number]): [number, number] {
 const VENUE_ICON = `<span style="display:flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;border:2px solid #fff;background:#0B0B0D;box-shadow:0 2px 6px rgba(0,0,0,.3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E3262F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/></svg></span>`;
 const PERFORMER_ICON = `<span style="display:flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:999px;border:2px solid #fff;background:#D7141F;box-shadow:0 2px 6px rgba(0,0,0,.3)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span>`;
 
+/** Most recently added first (items without a date keep their order, after the dated ones). */
+const newest = <T extends { createdAt?: string }>(items: T[]) =>
+  [...items].sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
+
 export function HomeMap({ venues, performers }: { venues: Venue[]; performers: Performer[] }) {
   const { lang } = useLang();
   const c = copy[lang];
   const [filter, setFilter] = useState<Filter>("all");
   const [selected, setSelected] = useState<Pick | null>(null);
-  const [region, setRegion] = useState<Region>(REGIONS[0]); // Greater Montréal is the landing view
+  const [region, setRegion] = useState<Region>(regionFor(ALL_QUEBEC)); // the whole province is the landing view
   const [city, setCity] = useState<City | null>(null); // optional drill-down, e.g. Greater Montréal → Laval
   const [failed, setFailed] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
+  const provinceView = useRef<any>(QUEBEC_BOX);
   const layers = useRef<{ venues?: any; performers?: any }>({});
 
   const venuePts = useMemo(() => venues.map((v) => ({ v, at: coords(v) })), [venues]);
@@ -104,8 +109,12 @@ export function HomeMap({ venues, performers }: { venues: Venue[]; performers: P
     loadLeaflet()
       .then((L) => {
         if (cancelled || !box.current || mapRef.current) return;
-        const start = regionFor("montreal");
+        const start = regionFor(ALL_QUEBEC);
         const map = L.map(box.current, { center: [start.lat, start.lng], zoom: start.zoom, scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+        // Start on the whole province, framed around the pins (falls back to the Québec box).
+        const pts = [...venuePts.map((x) => x.at), ...perfPts.map((x) => x.at)];
+        provinceView.current = pts.length ? L.latLngBounds(pts).pad(0.05) : QUEBEC_BOX;
+        map.fitBounds(provinceView.current);
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 18,
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -138,7 +147,7 @@ export function HomeMap({ venues, performers }: { venues: Venue[]; performers: P
     const map = mapRef.current;
     if (!map) return;
     if (city) map.flyTo([city.lat, city.lng], city.zoom ?? 12, { duration: 0.8 });
-    else if (region.key === ALL_QUEBEC) map.fitBounds(QUEBEC_BOX);
+    else if (region.key === ALL_QUEBEC) map.fitBounds(provinceView.current);
     else map.flyTo([region.lat, region.lng], region.zoom, { duration: 0.8 });
   }, [region, city]);
 
@@ -249,7 +258,7 @@ export function HomeMap({ venues, performers }: { venues: Venue[]; performers: P
           </div>
           <div className="card flex flex-col gap-2.5 p-4">
             <strong className="text-[15px]">{c.newest}</strong>
-            {performers.slice(0, 2).map((p) => (
+            {newest(performers).slice(0, 2).map((p) => (
               <Link key={p.id} href={`/performers/${p.id}`} className="flex items-center gap-2.5 text-ink no-underline">
                 {p.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -258,7 +267,7 @@ export function HomeMap({ venues, performers }: { venues: Venue[]; performers: P
                 <span><strong className="text-sm">{p.name}</strong><br /><span className="text-[13px] text-muted">{c.artist} · {p.base}</span></span>
               </Link>
             ))}
-            {venues.slice(0, 1).map((v) => (
+            {newest(venues).slice(0, 1).map((v) => (
               <Link key={v.id} href={`/venues/${v.id}`} className="flex items-center gap-2.5 text-ink no-underline">
                 <span className="h-8 w-8 flex-none rounded-lg bg-ink" />
                 <span><strong className="text-sm">{v.name}</strong><br /><span className="text-[13px] text-muted">{c.venue} · {v.area || v.city}</span></span>
