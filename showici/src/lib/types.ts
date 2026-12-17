@@ -3,6 +3,8 @@ export type Tone = "ph-1" | "ph-2" | "ph-3" | "ph-4" | "ph-5";
 export interface Performer {
   id: string;
   name: string;
+  /** When the profile was created (live data only). */
+  createdAt?: string;
   initials: string;
   actType: string;
   genres: string[];
@@ -44,6 +46,8 @@ export interface Performer {
 export interface Venue {
   id: string;
   name: string;
+  /** When the venue was added or claimed (live data only). */
+  createdAt?: string;
   type: string;
   area: string;
   city: string;

@@ -43,6 +43,7 @@ function toPerformer(r: any): Performer {
   return {
     id: r.id,
     name: r.name,
+    createdAt: r.created_at ?? undefined,
     initials: String(r.name).replace(/[^A-Za-zÀ-ÿ ]/g, "").split(" ").map((w: string) => w[0]).join("").slice(0, 2).toUpperCase() || "?",
     actType: r.act_type,
     genres: r.genres ?? [],
@@ -80,6 +81,7 @@ function toVenue(r: any): Venue {
   return {
     id: r.id,
     name: r.name,
+    createdAt: r.claimed_at ?? r.created_at ?? undefined,
     type: r.type,
     area: r.area ?? "",
     city: r.city ?? "",
