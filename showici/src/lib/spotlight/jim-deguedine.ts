@@ -21,7 +21,7 @@ export const jimDeguedine: Story = {
       { url: "https://www.youtube.com/watch?v=HSslF4NZeBc", en: "Gertrand Gingras", fr: "Gertrand Gingras" },
     ],
     photos: [
-      { src: "/spotlight/jim-deguedine-scene.webp", en: "Jim Déguédine on stage", fr: "Jim Déguédine sur scène", credit: "Marc-André Giguère, FestiVoix" },
+      { src: "/spotlight/jim-deguedine-scene.webp", en: "Jim Déguédine on stage", fr: "Jim Déguédine sur scène" },
       { src: "/spotlight/jim-deguedine-portrait.webp", en: "Jim Déguédine", fr: "Jim Déguédine", credit: "Courtesy of Jim Déguédine" },
     ],
     links: [
