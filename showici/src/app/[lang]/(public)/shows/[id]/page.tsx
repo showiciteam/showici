@@ -44,14 +44,22 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
   const address = venue ? [venue.street, venue.city].filter(Boolean).join(", ") : "";
   const mapsUrl = venue ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name}, ${address}`)}` : "#";
 
+  // Structured data for Google's event results. Shows have no end time, so we assume 3 hours.
+  const endDate = show.startsAt ? new Date(new Date(show.startsAt).getTime() + (show.durationMin ?? 180) * 60_000).toISOString() : undefined;
+  const isFree = /free|gratuit/i.test(show.entry);
+  const priceMatch = show.entry.match(/(\d+(?:[.,]\d{1,2})?)/);
+  const price = isFree ? "0" : priceMatch ? priceMatch[1].replace(",", ".") : undefined;
+  const performerName = show.artistTba ? undefined : performer?.name ?? show.performerName;
+  const showUrl = absoluteUrl(`/shows/${show.id}`);
   const eventLd = {
     "@context": "https://schema.org",
     "@type": "MusicEvent",
     name: show.title,
-    url: absoluteUrl(`/shows/${show.id}`),
+    url: showUrl,
     ...(show.startsAt && { startDate: show.startsAt }),
+    ...(endDate && { endDate }),
     ...(about && { description: about }),
-    ...(shareImage && { image: absoluteUrl(shareImage) }),
+    image: shareImage ? absoluteUrl(shareImage) : absoluteUrl("/logo.png"),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     ...(venue && {
@@ -61,8 +69,22 @@ export default async function ShowDetail({ params }: { params: Promise<{ lang: s
         address: { "@type": "PostalAddress", streetAddress: venue.street, addressLocality: venue.city, addressRegion: "QC", addressCountry: "CA" },
       },
     }),
-    ...(performer && !show.artistTba && { performer: { "@type": "PerformingGroup", name: performer.name, url: absoluteUrl(`/performers/${performer.id}`) } }),
-    ...(show.ticketUrl && { offers: { "@type": "Offer", url: show.ticketUrl, availability: "https://schema.org/InStock" } }),
+    ...(performerName && {
+      performer: performer
+        ? { "@type": "PerformingGroup", name: performer.name, url: absoluteUrl(`/performers/${performer.id}`) }
+        : { "@type": "PerformingGroup", name: performerName },
+    }),
+    organizer: venue
+      ? { "@type": "Organization", name: venue.name, url: absoluteUrl(`/venues/${venue.id}`) }
+      : { "@type": "Organization", name: "ShowIci", url: absoluteUrl("/") },
+    offers: {
+      "@type": "Offer",
+      url: show.ticketUrl ?? showUrl,
+      ...(price !== undefined && { price }),
+      priceCurrency: "CAD",
+      availability: "https://schema.org/InStock",
+      ...(show.createdAt && { validFrom: new Date(show.createdAt).toISOString() }),
+    },
   };
   const heroStyle = cover ? ({ "--hero-image": `url(${cover})` } as CSSProperties) : undefined;
 
