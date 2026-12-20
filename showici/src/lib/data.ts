@@ -259,6 +259,8 @@ function toShow(r: any): Show {
     poster: r.poster_path ? mediaUrl(r.poster_path, 1080) : undefined,
     descriptionEn: r.description_en || "",
     startsAt: r.starts_at,
+    createdAt: r.created_at ?? undefined,
+    performerName: r.performer_name ?? undefined,
   };
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */

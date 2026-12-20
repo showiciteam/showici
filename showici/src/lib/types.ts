@@ -107,6 +107,10 @@ export interface Show {
   descriptionFr?: string;
   descriptionEn?: string;
   startsAt?: string;
+  /** When the show was posted (used as the ticket offer's validFrom date). */
+  createdAt?: string;
+  /** The act's name as typed by the venue, when it isn't linked to a ShowIci profile. */
+  performerName?: string;
   durationMin?: number;
   /** True while the act a venue picked hasn't accepted the booking yet (shown publicly as "Artist TBA"). */
   artistTba?: boolean;
