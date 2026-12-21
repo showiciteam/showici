@@ -35,6 +35,174 @@ export interface NewsArticle extends Record<Lang, NewsArticleText> {
 /** Published News articles, newest first. Each one lives at /news/<slug> (French) and /en/news/<slug> (English). */
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    slug: "igloofest-2027-vedettes-talents-locaux",
+    published: "2026-12-21",
+    tone: "ph-2",
+    image: "/images/igloofest-2027.webp",
+    fr: {
+      category: "Festivals",
+      title: "Igloofest 2027: les grosses vedettes, les talents d’ici et pourquoi arriver tôt",
+      seoTitle: "Igloofest 2027: programmation, artistes d’ici et infos pratiques",
+      description: "Igloofest revient au Vieux-Port de Montréal du 14 janvier au 6 février 2027: KAYTRANADA, Fatboy Slim, Tiga, deadmau5, Marie Davidson et plein de talents d’ici. Programmation, horaires et conseils.",
+      dek: "Imaginez. C’est janvier, vos cils sont givrés et vous dansez trop pour vous en rendre compte. À côté de vous, quelqu’un porte un habit de neige fluo. KAYTRANADA est sur scène, juste de l’autre côté du fleuve d’où il a grandi, à Saint-Hubert. C’est le soir d’ouverture d’Igloofest, et ça n’arrive qu’une fois.",
+      date: "21 décembre 2026",
+      read: "5 min de lecture",
+      author: "L’équipe ShowIci",
+      imageAlt: "Affiche ShowIci pour Igloofest 2027: dates, lieu et quelques artistes de la programmation",
+      keywords: ["Igloofest 2027", "Igloofest programmation", "festival hiver Montréal", "Vieux-Port de Montréal", "KAYTRANADA", "DJ montréalais", "musique électronique Montréal", "Igloofête"],
+      sections: [
+        {
+          paragraphs: [
+            "Le festival s’installe au Vieux-Port de Montréal du 14 janvier au 6 février 2027: quatre fins de semaine, 12 soirées et une foule immense et très chaleureuse. Né en 2007, Igloofest en est à sa 19e édition. L’hiver dernier, plus de 95 000 festivaliers ont participé à ses événements et activités, avec des vedettes comme DJ Snake et la favorite locale Misstress Barbara. Le thème de cette année: « Face the Beast ». La bête, c’est le froid, et le froid n’a jamais gagné.",
+          ],
+        },
+        {
+          heading: "Fin de semaine 1 (14 au 16 janvier): KAYTRANADA rentre à la maison",
+          paragraphs: [
+            "Le jeudi a des airs de fête de famille. Taima lance la soirée, Lou Phelps suit avec un DJ set, puis son frère KAYTRANADA arrive avec son mélange de house, de funk et de hip-hop. Sur la scène Vidéotron, le collectif montréalais Ferias reçoit silktits, DJ, animatrice radio et organisatrice communautaire d’ici, et le duo britannique Make A Dance.",
+            "Le vendredi commence avec The Holy, de Montréal, et son son house et rave plein d’humour, avant Tini Gessler et James Hype. Juste à côté, les trois fondateurs du collectif montréalais AMPER, Prïa, Zac Martel et NAB, se partagent les platines. Ils ont lancé le collectif en 2025. Regardez où ils sont rendus.",
+            "Le samedi, Anna Wilder et SAPIAN, 22 ans, ouvrent pour Chris Lorenzo. À ne pas manquer: No Police, de Montréal, qui transforme la trance en pure émotion, et Xia, cofondatrice du collectif local T.I.T.S. SALOME termine la soirée sur leur scène.",
+          ],
+        },
+        {
+          heading: "Fin de semaine 2 (21 au 23 janvier): surprise, c’est Tiga!",
+          paragraphs: [
+            "Le secret est dévoilé: l’invité mystère du jeudi, c’est Tiga! Le fondateur de Turbo Recordings, né à Montréal, joue entre Lia Plutonic, reine locale du disco et de la house soul, et le légendaire Fatboy Slim.",
+            "Le vendredi affiche déjà complet. Si vous avez un billet, gardez-le précieusement. syd woz, DJ montréalaise depuis plus de dix ans, ouvre pour Elvis Guetta, Robbie Doherty et KETTAMA. Pep Rally, de Toronto, présente Chippy Nonstop, Nino Brown et Young Teesh.",
+            "Le samedi s’ouvre avec un DJ set d’Isla Den, deux amis montréalais qui se sont rencontrés aux études et ont sorti leur premier album en septembre. C’est rêveur, lumineux et fait pour la neige. Les DJ sets de MGNA CRRRTA et du groupe new-yorkais Frost Children, suivis de l’Australienne Ninajirachi, gardent la lumière allumée, avec Beamskii, swedm® (Varg²™ et jamesjamesjames) et Mowie B2B the bald girl sur la deuxième scène.",
+          ],
+        },
+        {
+          heading: "Fin de semaine 3 (28 au 30 janvier): trance, bass et deadmau5",
+          paragraphs: [
+            "V!A, Tony Romera et Mosimann se partagent le jeudi. Le vendredi voit grand avec PØPTRT, MUST DIE!, Trivecta et Seven Lions, pendant que DUZA, Moti (CR) et Chris Luno font danser la scène Vidéotron.",
+            "Le samedi, c’est à encercler. Claireyy a créé son propre party montréalais, Cheap Thrill, et elle ouvre maintenant la grande scène. TDJ, l’artiste montréalais qui aide à ramener la trance, joue ensuite. Puis arrive deadmau5. Sun & Earth reçoit aussi Hicky & Kalo et un DJ set de Rodriguez Jr.",
+          ],
+        },
+        {
+          heading: "Fin de semaine 4 (4 au 6 février): une dernière danse",
+          paragraphs: [
+            "Field Note, habitué des pistes de danse montréalaises, ouvre le jeudi. Marie Davidson, une des artistes électroniques les plus originales de la ville, suit avec un DJ set, avant un DJ set du groupe new-yorkais Fcukers.",
+            "Le vendredi, Kolophane, établi à Montréal, apporte son cœur de violoncelliste à la house mélodique. DREYA V et Boris Brejcha suivent, pendant que le collectif KNTC présente Dimitry, Lara Bee et tINI.",
+            "Puis, la dernière danse. NAË, le Britannique Taiki Nulight et Subtronics ferment la grande scène. Le collectif montréalais Hauterageous, qui fait rayonner les artistes underground et marginalisés, dit au revoir avec HŸDRA, Siren Mars et Miss Bashful.",
+          ],
+        },
+        {
+          heading: "Pourquoi les artistes d’ici comptent",
+          paragraphs: [
+            "Chaque grande vedette a déjà joué devant une petite salle. À Igloofest, les artistes d’ici jouent devant une foule venue pour les vedettes, qui repart avec un nouveau coup de cœur du coin de la rue. Plusieurs commencent à 19 h 30. Arrivez tôt, et un jour vous pourrez dire que vous les avez vus en premier.",
+          ],
+        },
+        {
+          heading: "Avant de partir de la maison",
+          paragraphs: [
+            "Portez un manteau coupe-vent, des pantalons de neige, des bottes, des mitaines et une tuque. Apportez une pièce d’identité avec photo et une carte bancaire: il n’y a pas d’argent comptant sur le site. Les petits sacs d’au plus 35 × 35 × 15,25 cm sont permis. Les sacs à dos de toutes tailles sont interdits, et il n’y a ni vestiaire ni casiers. Entre deux sets, explorez l’Igloovillage et encouragez les habits de neige les plus fous au concours Iglooswag.",
+            "Plutôt du genre à sortir le jour? Igloofête est gratuit les 16, 23 et 30 janvier et le 6 février, de 13 h à 17 h, avec des DJ, des bagels chauds et des jeux géants.",
+          ],
+        },
+        {
+          heading: "En bref",
+          paragraphs: [
+            "Dates: du 14 janvier au 6 février 2027, du jeudi au samedi.",
+            "Lieu: quai Jacques-Cartier, Vieux-Port de Montréal.",
+            "Heures: jeudi, de 19 h 30 à 23 h; vendredi et samedi, de 19 h 30 à 0 h 30.",
+            "Âge: 18 ans et plus, sauf le 4 février (16 ans et plus).",
+            "Programmation: KAYTRANADA, Fatboy Slim, Tiga, deadmau5, Marie Davidson, TDJ et bien d’autres.",
+            "Billets: à partir de 49 $ plus taxes sur igloofest.ca. Le 22 janvier et le passeport 12 soirées affichent complet.",
+          ],
+        },
+        {
+          heading: "On se voit dans la neige?",
+          paragraphs: [
+            "Douze soirées, puis le Vieux-Port retombe dans le silence jusqu’à l’hiver prochain. Choisissez votre soirée, appelez vos amis et sortez vos bas les plus chauds. Quel artiste montréalais allez-vous voir en premier?",
+          ],
+        },
+      ],
+      tagline: "Chaque grande vedette a déjà joué devant une petite salle. Arrivez tôt.",
+    },
+    en: {
+      category: "Festivals",
+      title: "Igloofest 2027: The Big Stars, the Local Gems and Why You Should Come Early",
+      seoTitle: "Igloofest 2027: lineup, local artists and what to know",
+      description: "Igloofest returns to the Old Port of Montréal from January 14 to February 6, 2027: KAYTRANADA, Fatboy Slim, Tiga, deadmau5, Marie Davidson and plenty of local talent. Lineup, hours and tips.",
+      dek: "Picture this. It is January, your eyelashes are frosty, and you are too busy dancing to notice. Someone beside you is dressed in a neon snowsuit. KAYTRANADA is on stage, just across the river from where he grew up in Saint-Hubert. That is opening night at Igloofest, and it only happens once.",
+      date: "December 21, 2026",
+      read: "5 min read",
+      author: "The ShowIci team",
+      imageAlt: "ShowIci graphic for Igloofest 2027: dates, location and some of the artists on the lineup",
+      keywords: ["Igloofest 2027", "Igloofest lineup", "Montréal winter festival", "Old Port of Montréal", "KAYTRANADA", "Montréal DJs", "electronic music Montréal", "Igloofête"],
+      sections: [
+        {
+          paragraphs: [
+            "The festival takes over the Old Port of Montréal from January 14 to February 6, 2027: four weekends, 12 nights, one very big, very warm crowd. It began in 2007 and is now in its 19th edition. Last winter, Igloofest welcomed more than 95,000 festivalgoers across its events and activities, with stars like DJ Snake and hometown favourite Misstress Barbara. This year’s theme is “Face the Beast”. The beast is the cold, and the cold has never won.",
+          ],
+        },
+        {
+          heading: "Weekend 1 (January 14 to 16): KAYTRANADA Comes Home",
+          paragraphs: [
+            "Thursday feels like a family party. Taima gets things moving, Lou Phelps follows with a DJ set, and then his brother KAYTRANADA brings his mix of house, funk and hip-hop. On the Videotron Stage, Montréal collective Ferias welcomes silktits, a local DJ, radio host and community organizer, and British duo Make A Dance.",
+            "Friday starts with Montréal’s own The Holy and his playful house and rave sound, before Tini Gessler and James Hype. Next door, the three founders of Montréal’s AMPER, Prïa, Zac Martel and NAB, share the decks. They only started the collective in 2025. Look where they are now.",
+            "On Saturday, Anna Wilder and 22-year-old SAPIAN lead into Chris Lorenzo. Do not miss Montréal’s No Police, who turns trance into pure emotion, or Xia, co-founder of the local T.I.T.S. collective. SALOME finishes the night on their stage.",
+          ],
+        },
+        {
+          heading: "Weekend 2 (January 21 to 23): Surprise, It’s Tiga!",
+          paragraphs: [
+            "The secret is out: Thursday’s mystery guest is Tiga! The Montréal-born founder of Turbo Recordings plays between Lia Plutonic, a local queen of disco and soulful house, and the legendary Fatboy Slim.",
+            "Friday is already sold out. If you have a ticket, hold on to it. Montréal-based syd woz, a DJ for over ten years, opens for Elvis Guetta, Robbie Doherty and KETTAMA. Toronto’s Pep Rally brings Chippy Nonstop, Nino Brown and Young Teesh.",
+            "Saturday opens with a DJ set by Isla Den, two Montréal friends who met as students and released their first album in September. It is dreamy, bright and made for snow. DJ sets by MGNA CRRRTA and New York’s Frost Children, followed by Australia’s Ninajirachi, keep the glow going, with Beamskii, swedm® (Varg²™ and jamesjamesjames), and Mowie B2B the bald girl on the second stage.",
+          ],
+        },
+        {
+          heading: "Weekend 3 (January 28 to 30): Trance, Bass and deadmau5",
+          paragraphs: [
+            "V!A, Tony Romera and Mosimann share Thursday. Friday goes big with PØPTRT, MUST DIE!, Trivecta and Seven Lions, while DUZA, Moti (CR) and Chris Luno keep the Videotron Stage dancing.",
+            "Saturday is one to circle. Claireyy built her own Montréal party, Cheap Thrill, and now she opens the main stage. TDJ, the Montréal artist helping to bring trance back, plays next. Then comes deadmau5. Sun & Earth also hosts Hicky & Kalo and a DJ set by Rodriguez Jr.",
+          ],
+        },
+        {
+          heading: "Weekend 4 (February 4 to 6): One Last Dance",
+          paragraphs: [
+            "Field Note, a regular on Montréal’s dance floors, opens Thursday. Marie Davidson, one of the city’s most original electronic artists, follows with a DJ set before a DJ set by New York’s Fcukers.",
+            "On Friday, Montréal-based Kolophane brings the heart of a cellist to melodic house. DREYA V and Boris Brejcha are up next, while the KNTC collective presents Dimitry, Lara Bee and tINI.",
+            "Then, the last dance. NAË, Britain’s Taiki Nulight and Subtronics close the main stage. Montréal’s Hauterageous, a collective that lifts up underground and marginalized artists, says goodbye with HŸDRA, Siren Mars and Miss Bashful.",
+          ],
+        },
+        {
+          heading: "Why the Local Artists Matter",
+          paragraphs: [
+            "Every big name once played to a small room. At Igloofest, local artists play to a crowd that came for the stars and leaves with a new favourite from down the street. Many of them start at 7:30 p.m. Come early, and one day you can say you saw them first.",
+          ],
+        },
+        {
+          heading: "Before You Leave the House",
+          paragraphs: [
+            "Wear a windproof coat, snow pants, boots, mittens and a hat. Bring photo ID and a bank card, since there is no cash on site. Small bags measuring no more than 35 × 35 × 15.25 cm are permitted. Backpacks of any size are prohibited, and there is no coat check or locker storage. Between sets, explore the Igloovillage and cheer for the wildest snowsuits in the Iglooswag contest.",
+            "More of a daytime person? Igloofête is free on January 16, 23 and 30, and February 6, from 1 p.m. to 5 p.m., with DJs, warm bagels and giant games.",
+          ],
+        },
+        {
+          heading: "Key details",
+          paragraphs: [
+            "Dates: January 14 to February 6, 2027, Thursday to Saturday.",
+            "Place: Quai Jacques-Cartier, Old Port of Montréal.",
+            "Hours: Thursday, 7:30 p.m. to 11 p.m.; Friday and Saturday, 7:30 p.m. to 12:30 a.m.",
+            "Age: 18+, except February 4 (16+).",
+            "Lineup: KAYTRANADA, Fatboy Slim, Tiga, deadmau5, Marie Davidson, TDJ and many more.",
+            "Tickets: from $49 plus tax at igloofest.ca. January 22 and the 12-night pass are sold out.",
+          ],
+        },
+        {
+          heading: "See you in the snow?",
+          paragraphs: [
+            "Twelve nights, and then the Old Port goes quiet until next winter. Pick your night, call your friends and find your warmest socks. Which Montréal artist will you be dancing to first?",
+          ],
+        },
+      ],
+      tagline: "Every big name once played to a small room. Come early.",
+    },
+  },
+  {
     slug: "soirees-fantastiques-4e-edition",
     published: "2026-12-07",
     tone: "ph-3",
