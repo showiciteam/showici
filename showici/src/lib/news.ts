@@ -69,14 +69,14 @@ export const NEWS_ARTICLES: NewsArticle[] = [
           paragraphs: [
             "Le secret est dévoilé: l’invité mystère du jeudi, c’est Tiga! Le fondateur de Turbo Recordings, né à Montréal, joue entre Lia Plutonic, reine locale du disco et de la house soul, et le légendaire Fatboy Slim.",
             "Le vendredi affiche déjà complet. Si vous avez un billet, gardez-le précieusement. syd woz, DJ montréalaise depuis plus de dix ans, ouvre pour Elvis Guetta, Robbie Doherty et KETTAMA. Pep Rally, de Toronto, présente Chippy Nonstop, Nino Brown et Young Teesh.",
-            "Le samedi s’ouvre avec un DJ set d’Isla Den, deux amis montréalais qui se sont rencontrés aux études et ont sorti leur premier album en septembre. C’est rêveur, lumineux et fait pour la neige. Les DJ sets de MGNA CRRRTA et du groupe new-yorkais Frost Children, suivis de l’Australienne Ninajirachi, gardent la lumière allumée, avec Beamskii, swedm® (Varg²™ et jamesjamesjames) et Mowie B2B the bald girl sur la deuxième scène.",
+            "Le samedi s’ouvre avec un DJ set d’Isla Den, deux amis montréalais qui se sont rencontrés aux études et ont sorti leur premier album en septembre. C’est rêveur, lumineux et fait pour la neige. Les DJ sets de MGNA CRRRTA et du groupe new-yorkais Frost Children, suivis de l’Australienne Ninajirachi, font durer la magie, avec Beamskii, swedm® (Varg²™ et jamesjamesjames) et Mowie B2B the bald girl sur la deuxième scène.",
           ],
         },
         {
           heading: "Fin de semaine 3 (28 au 30 janvier): trance, bass et deadmau5",
           paragraphs: [
             "V!A, Tony Romera et Mosimann se partagent le jeudi. Le vendredi voit grand avec PØPTRT, MUST DIE!, Trivecta et Seven Lions, pendant que DUZA, Moti (CR) et Chris Luno font danser la scène Vidéotron.",
-            "Le samedi, c’est à encercler. Claireyy a créé son propre party montréalais, Cheap Thrill, et elle ouvre maintenant la grande scène. TDJ, l’artiste montréalais qui aide à ramener la trance, joue ensuite. Puis arrive deadmau5. Sun & Earth reçoit aussi Hicky & Kalo et un DJ set de Rodriguez Jr.",
+            "Le samedi, c’est la soirée à ne pas manquer. Claireyy a créé son propre party montréalais, Cheap Thrill, et elle ouvre maintenant la grande scène. TDJ, l’artiste montréalais qui aide à ramener la trance, joue ensuite. Puis arrive deadmau5. Sun & Earth reçoit aussi Hicky & Kalo et un DJ set de Rodriguez Jr.",
           ],
         },
         {
@@ -96,7 +96,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         {
           heading: "Avant de partir de la maison",
           paragraphs: [
-            "Portez un manteau coupe-vent, des pantalons de neige, des bottes, des mitaines et une tuque. Apportez une pièce d’identité avec photo et une carte bancaire: il n’y a pas d’argent comptant sur le site. Les petits sacs d’au plus 35 × 35 × 15,25 cm sont permis. Les sacs à dos de toutes tailles sont interdits, et il n’y a ni vestiaire ni casiers. Entre deux sets, explorez l’Igloovillage et encouragez les habits de neige les plus fous au concours Iglooswag.",
+            "Portez un manteau coupe-vent, des pantalons de neige, des bottes, des mitaines et une tuque. Apportez une pièce d’identité avec photo et une carte de débit ou de crédit: il n’y a pas d’argent comptant sur le site. Les petits sacs d’au plus 35 × 35 × 15,25 cm sont permis. Les sacs à dos de toutes tailles sont interdits, et il n’y a ni vestiaire ni casiers. Entre deux sets, explorez l’Igloovillage et encouragez les habits de neige les plus fous au concours Iglooswag.",
             "Plutôt du genre à sortir le jour? Igloofête est gratuit les 16, 23 et 30 janvier et le 6 février, de 13 h à 17 h, avec des DJ, des bagels chauds et des jeux géants.",
           ],
         },
