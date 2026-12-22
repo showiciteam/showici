@@ -35,6 +35,218 @@ export interface NewsArticle extends Record<Lang, NewsArticleText> {
 /** Published News articles, newest first. Each one lives at /news/<slug> (French) and /en/news/<slug> (English). */
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    slug: "spectacles-quebec-janvier-2027",
+    published: "2026-12-22",
+    tone: "ph-1",
+    image: "/images/spectacles-quebec-janvier-2027.webp",
+    fr: {
+      category: "Agenda",
+      title: "De Montréal à Gaspé: musique et spectacles partout au Québec en janvier 2027",
+      seoTitle: "Spectacles au Québec en janvier 2027: de Montréal à Gaspé",
+      description: "Igloofest, Nuits Blanches à Bromont, YétiFest, Voïvod avec l’OSSLSJ, Fred Pellerin, Koriass, Matt Lang et plus: les spectacles à voir partout au Québec en janvier 2027, région par région.",
+      dek: "En janvier, au Québec, il fait froid. Tout le monde le sait. Ce qu’on sait moins, c’est à quel point ça bouge. Des DJ jouent sur les quais gelés et au pied des pentes, les violons remplissent les salles communautaires et les groupes du coin prennent d’assaut les parcs. Du Vieux-Port de Montréal à Gaspé, en passant par Baie-Comeau et Rouyn-Noranda, voici qui monte sur scène ce mois-ci, des grosses pointures aux perles de nos régions.",
+      date: "22 décembre 2026",
+      read: "7 min de lecture",
+      author: "L’équipe ShowIci",
+      imageAlt: "Affiche ShowIci: spectacles au Québec en janvier 2027, de Montréal à Gaspé",
+      keywords: ["spectacles janvier 2027", "sorties Québec janvier", "Igloofest 2027", "Nuits Blanches Bromont", "YétiFest Valleyfield", "Voïvod OSSLSJ", "spectacles en région", "musique au Québec"],
+      sections: [
+        {
+          heading: "Montréal: danser sur la glace",
+          paragraphs: [
+            "Igloofest (14 janvier au 6 février). Pendant 12 soirées, des milliers de personnes dansent dehors au quai Jacques-Cartier, dans le Vieux-Port. KAYTRANADA ouvre le festival dans sa ville natale, et des noms montréalais comme Tiga, Lia Plutonic, Isla Den, TDJ et Lou Phelps partagent l’affiche avec Fatboy Slim et deadmau5. Le 21 janvier, arrivez de bonne heure: Lia Plutonic joue à 19 h 30 et Tiga à 20 h 30, avant que Fatboy Slim prenne le relais à 21 h 30.",
+            "Igloofête (16, 23 et 30 janvier). Pas trop couche-tard? Ces samedis, de 13 h à 17 h, le Vieux-Port se transforme en party gratuit en plein après-midi, avec des DJ aux platines, des bagels chauds et des jeux géants. La programmation des DJ reste à confirmer.",
+          ],
+        },
+        {
+          heading: "Cantons-de-l’Est: des DJ sur les pentes",
+          paragraphs: [
+            "Nuits Blanches à Bromont (2, 9 et 23 janvier). Ces soirs-là, on skie à Bromont jusqu’à 1 h du matin, et le party vous suit jusqu’en bas. Un DJ fait danser le bas des pentes de 18 h à 23 h, et un chanteur réchauffe l’ambiance au Bistro-bar La Débarque. Le 16 janvier, comment debord ouvre pour Les Louanges lors d’un spectacle après-ski extérieur, dès 19 h 30. Les jeudis, les Jeudis Shows donnent la scène à des artistes de la relève: Arnaud Emar (14 janvier), Thomas Ariell (21 janvier) et William Gravel (28 janvier).",
+          ],
+        },
+        {
+          heading: "Laurentides: l’après-ski à Tremblant",
+          paragraphs: [
+            "BLK WinterFest: Afro Ski + Après (31 janvier). Le plus grand festival d’hiver afro au Québec lance sa 5e édition à Tremblant. Organisée par le collectif montréalais Routes to Rootz, la journée commence par du ski et de la planche à neige, et se termine par un party après-ski avec des DJ en direct. C’est réservé aux adultes: une belle sortie entre amis.",
+          ],
+        },
+        {
+          heading: "Montérégie: un yéti et du bon vieux rock",
+          paragraphs: [
+            "YétiFest (30 et 31 janvier). Le festival d’hiver gratuit de Salaberry-de-Valleyfield s’installe au parc Delpha-Sauvé pour sa 8e édition. Le samedi, Les Broken Hearts jouent dès midi, un DJ prend le relais en après-midi et Rock & Roll Parade monte sur scène à 18 h 30. Après le spectacle de drones, le DJ continue jusqu’à 21 h. Le dimanche, les percussionnistes de Kumpa’nia animent un atelier, puis donnent un spectacle. C’est gratuit, c’est dehors et c’est assez bruyant pour oublier le froid. Amenez les enfants!",
+          ],
+        },
+        {
+          heading: "Saguenay–Lac-Saint-Jean: le retour au bercail",
+          paragraphs: [
+            "Voïvod avec l’Orchestre symphonique du Saguenay–Lac-Saint-Jean (30 janvier). Voïvod est né à Jonquière en 1982 et a fait le tour du monde avec son métal de science-fiction. Le groupe revient maintenant à la maison pour jouer avec l’orchestre de sa région, au Théâtre du Palais municipal de La Baie. Des légendes d’ici et des musiciens d’ici, réunis sur la même scène.",
+          ],
+        },
+        {
+          heading: "Québec: apprendre à danser en une soirée",
+          paragraphs: [
+            "Veillée de danse traditionnelle (23 janvier). Une fois par mois, le Centre Jean-Guy-Drolet se transforme en gros party de cuisine. Benoît Bourque câlle les danses pendant que Paul Marchand (guitare), Daniel Lemieux (violon) et Stéphane Landry (accordéon) jouent. Il y a un cours pour débutants à 19 h 30, vous pouvez venir seul et c’est gratuit pour les 11 ans et moins.",
+          ],
+        },
+        {
+          heading: "Sur scène en région",
+          paragraphs: [
+            "Plusieurs des plus belles soirées de janvier se passent dans les salles de nos régions, loin des grands centres.",
+            "Laurentides: Souldia à Saint-Jérôme (15 janvier). Le rappeur présente son spectacle Monstre au Théâtre Gilles-Vigneault. Si vous connaissez le rap québécois seulement par la radio, c’est le soir pour l’entendre en vrai, fort et près de chez vous.",
+            "Outaouais: Fred Pellerin à Gatineau (17 janvier). Le conteur et chanteur bien-aimé de Saint-Élie-de-Caxton monte sur la scène de la Salle Odyssée. Personne ne raconte une histoire comme lui, et on ressort avec l’impression d’avoir grandi dans son village. Une représentation ajoutée à 15 h en fait une belle sortie du dimanche.",
+            "Bas-Saint-Laurent: Koriass à Rimouski (21 janvier). Le rappeur s’arrête à Rimouski avec sa tournée Sept ans de malheur, présentée par Spect’Art Rimouski. C’est un spectacle debout à l’Espace Scène debout: arrivez de bonne heure si vous voulez être en avant.",
+            "Lanaudière: Dominique Fils-Aimé à Joliette (22 janvier). La chanteuse jazz et soul présente The Sunshine Tour au Centre culturel Desjardins. Sa voix peut faire taire une salle pleine, et c’est la façon la plus chaleureuse de passer un vendredi soir de janvier.",
+            "Côte-Nord: FLIP Fabrique à Baie-Comeau (22 janvier). La compagnie de cirque de Québec présente Rattrape-moi, son spectacle du 15e anniversaire, plein d’acrobaties et de jonglerie, au Centre des arts de Baie-Comeau.",
+            "Chaudière-Appalaches: Stephen Barry Band à Lévis (22 janvier). Un des grands groupes de blues au Québec célèbre ses 50 ans de scène et joue son nouvel album à L’Anglicane. Cinquante ans, c’est rare, et l’entendre dans une petite église transformée en salle de spectacle, c’est une chance qui ne se représentera peut-être pas.",
+            "Centre-du-Québec: Matt Lang à Victoriaville (23 janvier). Le chanteur country présente son spectacle Ain’t That Bad au Carré 150. Si vous aimez le country qui fesse et les refrains qu’on chante à tue-tête, c’est votre samedi soir.",
+            "Gaspésie: Jonny Arsenault à Gaspé (23 janvier). Le Gaspésien Jonny Arsenault lance la série de chansons d’hiver à Gaspé avec Les aurores, un spectacle qui se promène entre le rock, le folk et le blues.",
+            "Mauricie: Viviane Audet à Shawinigan (24 janvier). Du piano, de la musique et des histoires sur Maria, son village natal, dans un spectacle intitulé Le piano et le torrent. Un doux dimanche après-midi, pour tous ceux qui aiment les chansons qui ont une histoire.",
+            "Abitibi-Témiscamingue: Mélodies nomades à Rouyn-Noranda (26 janvier). Jeunesses Musicales Canada, qui fait tourner de jeunes musiciens classiques, présente CordaVox Duo dans des œuvres de Ravel, Britten et Evangelista au Théâtre du cuivre. Une belle occasion d’entendre la relève classique de près, un mardi soir où la ville est tranquille.",
+          ],
+        },
+        {
+          heading: "Pourquoi c’est important",
+          paragraphs: [
+            "L’hiver garde les scènes au chaud. Il donne aux musiciens, aux DJ, aux câlleurs et aux artistes de cirque d’ici un endroit où jouer, à une période de l’année où les contrats sont rares. Et il nous donne, à nous, une raison de décoller du divan. Quand vous achetez un billet ou que vous arrivez tôt pour la première partie, vous ne faites pas juste vous amuser: vous aidez un artiste à décrocher son prochain contrat.",
+          ],
+        },
+        {
+          heading: "En bref",
+          paragraphs: [
+            "Igloofest: du 14 janvier au 6 février · quai Jacques-Cartier, Vieux-Port de Montréal · KAYTRANADA, Tiga, Fatboy Slim, deadmau5, Lia Plutonic, Isla Den, TDJ, Lou Phelps et plus · à partir de 49 $ plus taxes · 18 ans et plus en janvier · le 22 janvier avec KETTAMA affiche complet · [Billets](https://igloofest.ca/en)",
+            "Igloofête: 16, 23 et 30 janvier, de 13 h à 17 h · Vieux-Port de Montréal · DJ (programmation à venir) · gratuit · [Programmation](https://igloofest.ca/en/news/igloofete-2027)",
+            "Nuits Blanches à Bromont: 2, 9 et 23 janvier, de 17 h à 1 h · Bromont, montagne d’expériences · DJ et chanteur sur place · prévente à partir de 49 $ pour les adultes et 31 $ pour les 6 à 12 ans · incluses avec les abonnements de saison admissibles · spectacles à part: [Les Louanges avec comment debord](https://www.bromontmontagne.com/evenements/apres-ski1/) le 16 janvier et les Jeudis Shows les 14, 21 et 28 janvier · [Calendrier de Bromont](https://www.bromontmontagne.com/en/events/)",
+            "BLK WinterFest: Afro Ski + Après: 31 janvier, de 8 h à 19 h · Tremblant, Mont-Tremblant · DJ en direct · adultes seulement · billets sur la page de Tremblant · [Détails](https://www.tremblant.ca/things-to-do/events/blk-winterfest)",
+            "YétiFest: 30 janvier, de 10 h à 21 h, et 31 janvier, de 10 h à 16 h · parc Delpha-Sauvé, Salaberry-de-Valleyfield · Les Broken Hearts, Rock & Roll Parade, DJ, Kumpa’nia · gratuit · [Programmation](https://www.ville.valleyfield.qc.ca/evenements/yetifest)",
+            "Voïvod avec l’OSSLSJ: 30 janvier, 20 h · Théâtre du Palais municipal, La Baie (Saguenay) · Voïvod et l’Orchestre symphonique du Saguenay–Lac-Saint-Jean · billets sur le site du groupe · [Détails](https://www.voivod.com/en/shows/1327)",
+            "Veillée de danse traditionnelle: 23 janvier, de 19 h 30 à 23 h · Centre Jean-Guy-Drolet, Québec · Benoît Bourque, Paul Marchand, Daniel Lemieux, Stéphane Landry · 18 $ en prévente, 20 $ à la porte, de 9 $ à 10 $ pour les 12 à 17 ans, gratuit pour les 11 ans et moins · [Calendrier des veillées](https://cvpv.net/activites/veillees26-27/)",
+            "Souldia, Monstre: 15 janvier, 20 h · Théâtre Gilles-Vigneault, Saint-Jérôme · 58 $ · [Billets](https://theatregillesvigneault.com/calendrier/souldia-janvier-2027/)",
+            "Fred Pellerin, Au nom du père: 17 janvier, 15 h et 20 h · Salle Odyssée, Gatineau · 60 $ plus frais · [Billets](https://www.maisondelaculture.ca/Salle-Odyssee/spectacles/paroles-musique/fred-pellerin.html)",
+            "Koriass, Sept ans de malheur: 21 janvier, 20 h · Espace Scène debout, Spect’Art Rimouski · 36 $, 29 $ pour les étudiants (places limitées) · [Billets](https://spectart.com/programmation/koriass/)",
+            "Dominique Fils-Aimé, The Sunshine Tour: 22 janvier, 20 h · Centre culturel Desjardins, Joliette · 46 $ régulier, 40,45 $ pour les membres, 29,25 $ pour les 18 ans et moins · [Billets](https://www.spectaclesjoliette.com/spectacle/dominique-fils-aime-16)",
+            "FLIP Fabrique, Rattrape-moi: 22 janvier, 20 h · Centre des arts de Baie-Comeau · [Billetterie](https://centredesartsbc.tuxedobillet.com/Centre%20des%20arts/flip-fabrique_)",
+            "Stephen Barry Band, 50 ans de Blues: 22 janvier, 20 h · L’Anglicane, Lévis · 40 $, ou 35 $ pour les 30 ans et moins · [Billets](https://espacedcl.ca/evenements/stephen-barry-band-22-janvier-2027-20h/)",
+            "Matt Lang, Ain’t That Bad: 23 janvier, 20 h · Le Carré 150, Victoriaville · 62 $ régulier, 57,50 $ pour les membres · [Billets](https://lecarre150.com/spectacles/matt-lang-aint-that-bad/?rid=13416)",
+            "Jonny Arsenault, Les aurores: 23 janvier · Gaspé · présenté par le Centre de création diffusion de Gaspé · [Calendrier du diffuseur](https://centredecreationdiffusiondegaspe.com)",
+            "Viviane Audet, Le piano et le torrent: 24 janvier, 16 h · Salle Philippe-Filion, Centre des arts de Shawinigan · 41 $ · [Billets](https://spectacleshawinigan.ca/programmation/musique/viviane-audet-le-piano-et-le-torrent-2/)",
+            "Mélodies nomades: 26 janvier, 19 h 30 · Théâtre du cuivre, Rouyn-Noranda · CordaVox Duo (Bruno Gauthier-Bellerose, guitare, et Lucie St-Martin, soprano) · [Détails du concert](https://jmcanada.ca/en/concerts/cordavox-duo/)",
+            "Avant de partir: la programmation, les heures et les prix peuvent changer. Vérifiez le site de chaque organisateur avant de prendre la route.",
+          ],
+        },
+        {
+          heading: "À vous de jouer",
+          paragraphs: [
+            "Choisissez un spectacle près de chez vous, et un autre un peu plus loin. Ensuite, sortez vos mitaines les plus chaudes et allez-y. Qui allez-vous voir en janvier?",
+          ],
+        },
+      ],
+      tagline: "Quand vous arrivez tôt pour la première partie, vous aidez un artiste à décrocher son prochain contrat.",
+    },
+    en: {
+      category: "What’s on",
+      title: "From Montréal to Gaspé: Live Music and Shows Across Québec in January 2027",
+      seoTitle: "Shows across Québec in January 2027: from Montréal to Gaspé",
+      description: "Igloofest, Nuits Blanches at Bromont, YétiFest, Voïvod with the OSSLSJ, Fred Pellerin, Koriass, Matt Lang and more: the shows to see across Québec in January 2027, region by region.",
+      dek: "January in Québec is cold. Everyone knows that. What fewer people know is how loud it gets. DJs play on frozen quays and ski hills, fiddles fill community halls, and local bands take over town parks. From the Old Port of Montréal to Gaspé, Baie-Comeau and Rouyn-Noranda, here is who is on stage this January, from the big names to the small-town gems.",
+      date: "December 22, 2026",
+      read: "7 min read",
+      author: "The ShowIci team",
+      imageAlt: "ShowIci graphic: shows across Québec in January 2027, from Montréal to Gaspé",
+      keywords: ["shows January 2027", "things to do Québec January", "Igloofest 2027", "Nuits Blanches Bromont", "YétiFest Valleyfield", "Voïvod OSSLSJ", "regional shows Québec", "live music Québec"],
+      sections: [
+        {
+          heading: "Montréal: dancing on the ice",
+          paragraphs: [
+            "Igloofest (January 14 to February 6). For 12 nights, thousands dance outdoors at Quai Jacques-Cartier in the Old Port. KAYTRANADA opens the festival in his home city, and Montréal names like Tiga, Lia Plutonic, Isla Den, TDJ and Lou Phelps share the bill with Fatboy Slim and deadmau5. On January 21, come early for Lia Plutonic at 7:30 p.m. and Tiga at 8:30 p.m. before Fatboy Slim takes over at 9:30 p.m.",
+            "Igloofête (January 16, 23 and 30). Not a night owl? On these Saturdays from 1 p.m. to 5 p.m., the Old Port turns into a free afternoon party with DJs spinning all afternoon, warm bagels and giant games. The DJ lineup is still to be announced.",
+          ],
+        },
+        {
+          heading: "Eastern Townships: DJs on the slopes",
+          paragraphs: [
+            "Nuits Blanches at Bromont (January 2, 9 and 23). Bromont skis until 1 a.m. on these nights, and the party follows you down. A DJ plays the lower slopes from 6 p.m. to 11 p.m., and a live singer warms up Bistro-bar La Débarque. On January 16, comment debord opens for Les Louanges at an outdoor après-ski show starting at 7:30 p.m. On Thursdays, the Jeudis Shows give up-and-coming artists the stage: Arnaud Emar (January 14), Thomas Ariell (January 21) and William Gravel (January 28).",
+          ],
+        },
+        {
+          heading: "Laurentides: Après-ski at Tremblant",
+          paragraphs: [
+            "BLK WinterFest: Afro Ski + Après (January 31). Québec’s largest Afro winter festival opens its 5th edition at Tremblant. Organized by the Montréal collective Routes to Rootz, the day starts with skiing and snowboarding and ends with an après-ski party with live DJs. It is adults only, so this one is a night out with friends.",
+          ],
+        },
+        {
+          heading: "Montérégie: a yeti and a rock band",
+          paragraphs: [
+            "YétiFest (January 30 and 31). Salaberry-de-Valleyfield’s free winter festival takes over Parc Delpha-Sauvé for its 8th edition. On Saturday, Les Broken Hearts play from noon, a DJ spins in the afternoon, and Rock & Roll Parade takes the stage from 6:30 p.m. After the drone show, the DJ keeps going until 9 p.m. On Sunday, the percussionists of Kumpa’nia lead a workshop, then play a show. It is free, it is outdoors, and it is loud enough to forget the cold. Bring the kids.",
+          ],
+        },
+        {
+          heading: "Saguenay–Lac-Saint-Jean: the hometown show",
+          paragraphs: [
+            "Voïvod with the Orchestre symphonique du Saguenay–Lac-Saint-Jean (January 30). Voïvod formed in Jonquière in 1982 and took its sci-fi metal around the world. Now the band comes home to play with its own regional orchestra at the Théâtre du Palais municipal in La Baie. Local legends and local musicians, together on one stage.",
+          ],
+        },
+        {
+          heading: "Québec City: learn to dance in one night",
+          paragraphs: [
+            "Veillée de danse traditionnelle (January 23). Once a month, the Centre Jean-Guy-Drolet becomes one big kitchen party. Benoît Bourque calls the steps while Paul Marchand (guitar), Daniel Lemieux (fiddle) and Stéphane Landry (accordion) play. There is a beginners’ lesson at 7:30 p.m., you can come alone, and kids 11 and under get in free.",
+          ],
+        },
+        {
+          heading: "On stage in the regions",
+          paragraphs: [
+            "Some of January’s best nights happen in local halls, far from the big cities.",
+            "Laurentides: Souldia in Saint-Jérôme (January 15). The rapper brings his show Monstre to the Théâtre Gilles-Vigneault. If you only know Québec rap from the radio, this is the night to hear it live, loud and close to home.",
+            "Outaouais: Fred Pellerin in Gatineau (January 17). The beloved storyteller and singer from Saint-Élie-de-Caxton takes the stage at the Salle Odyssée. Nobody tells a story like him, and you walk out feeling like you grew up in his village too. An added 3 p.m. show makes it an easy Sunday outing.",
+            "Bas-Saint-Laurent: Koriass in Rimouski (January 21). The rapper stops in Rimouski with his Sept ans de malheur tour, presented by Spect’Art Rimouski. It is a standing show in the Espace Scène debout, so get there early if you want to be up front.",
+            "Lanaudière: Dominique Fils-Aimé in Joliette (January 22). The jazz and soul singer brings The Sunshine Tour to the Centre culturel Desjardins. Her voice can make a full room go quiet, and it is the warmest way to spend a Friday night in January.",
+            "Côte-Nord: FLIP Fabrique in Baie-Comeau (January 22). The Québec City circus company brings Rattrape-moi, its 15th-anniversary show of acrobatics and juggling, to the Centre des arts de Baie-Comeau.",
+            "Chaudière-Appalaches: Stephen Barry Band in Lévis (January 22). One of Québec’s great blues bands celebrates 50 years on stage and plays its new album at L’Anglicane. Fifty years is a rare milestone, and hearing it in a small converted church is a chance you may not get twice.",
+            "Centre-du-Québec: Matt Lang in Victoriaville (January 23). The country singer plays his Ain’t That Bad show at Le Carré 150. If you like your country loud and your choruses easy to sing along to, this is your Saturday night.",
+            "Gaspésie: Jonny Arsenault in Gaspé (January 23). Gaspésie’s own Jonny Arsenault kicks off the winter song series in Gaspé with Les aurores, a show that moves between rock, folk and blues.",
+            "Mauricie: Viviane Audet in Shawinigan (January 24). Piano, music and stories about her home village of Maria, in a show called Le piano et le torrent. It is a gentle Sunday afternoon, made for anyone who loves songs with a story behind them.",
+            "Abitibi-Témiscamingue: Mélodies nomades in Rouyn-Noranda (January 26). Jeunesses Musicales Canada, which tours young classical musicians, brings CordaVox Duo, playing Ravel, Britten and Evangelista, to the Théâtre du cuivre. It is a chance to hear young classical talent up close, on a Tuesday night when the city is quiet.",
+          ],
+        },
+        {
+          heading: "Why it matters",
+          paragraphs: [
+            "Winter keeps the stages warm. It gives local musicians, DJs, callers and circus artists a place to play at a time of year when gigs are hard to find. It also gives the rest of us a reason to leave the couch. When you buy a ticket or show up early for the opening act, you are not just having fun. You are helping an artist get the next gig.",
+          ],
+        },
+        {
+          heading: "Key details",
+          paragraphs: [
+            "Igloofest: January 14 to February 6 · Quai Jacques-Cartier, Old Port of Montréal · KAYTRANADA, Tiga, Fatboy Slim, deadmau5, Lia Plutonic, Isla Den, TDJ, Lou Phelps and more · From $49 plus tax · January nights are 18+ · January 22 with KETTAMA is sold out · [Festival tickets](https://igloofest.ca/en)",
+            "Igloofête: January 16, 23 and 30, 1 p.m. to 5 p.m. · Old Port of Montréal · DJs (lineup to be announced) · Free · [Igloofête program](https://igloofest.ca/en/news/igloofete-2027)",
+            "Nuits Blanches at Bromont: January 2, 9 and 23, 5 p.m. to 1 a.m. · Bromont, montagne d’expériences · DJ and live singer · Nuit Blanche presale from $49 for adults and $31 for ages 6 to 12 · Included with eligible season passes · Separate shows include [Les Louanges with comment debord](https://www.bromontmontagne.com/evenements/apres-ski1/) on January 16 and the Jeudis Shows on January 14, 21 and 28 · [Bromont calendar](https://www.bromontmontagne.com/en/events/)",
+            "BLK WinterFest: Afro Ski + Après: January 31, 8 a.m. to 7 p.m. · Tremblant, Mont-Tremblant · Live DJs · Adults only · Tickets via the Tremblant page · [Event details](https://www.tremblant.ca/things-to-do/events/blk-winterfest)",
+            "YétiFest: January 30, 10 a.m. to 9 p.m., and January 31, 10 a.m. to 4 p.m. · Parc Delpha-Sauvé, Salaberry-de-Valleyfield · Les Broken Hearts, Rock & Roll Parade, DJs, Kumpa’nia · Free · [Festival program](https://www.ville.valleyfield.qc.ca/evenements/yetifest)",
+            "Voïvod with the OSSLSJ: January 30, 8 p.m. · Théâtre du Palais municipal, La Baie (Saguenay) · Voïvod and the Orchestre symphonique du Saguenay–Lac-Saint-Jean · Tickets via the band’s site · [Show details](https://www.voivod.com/en/shows/1327)",
+            "Veillée de danse traditionnelle: January 23, 7:30 p.m. to 11 p.m. · Centre Jean-Guy-Drolet, Québec City · Benoît Bourque, Paul Marchand, Daniel Lemieux, Stéphane Landry · $18 presale, $20 at the door, $9 to $10 for ages 12 to 17, free for 11 and under · [Dance schedule](https://cvpv.net/activites/veillees26-27/)",
+            "Souldia, Monstre: January 15, 8 p.m. · Théâtre Gilles-Vigneault, Saint-Jérôme · $58 · [Tickets](https://theatregillesvigneault.com/calendrier/souldia-janvier-2027/)",
+            "Fred Pellerin, Au nom du père: January 17, 3 p.m. and 8 p.m. · Salle Odyssée, Gatineau · $60 plus fees · [Tickets](https://www.maisondelaculture.ca/Salle-Odyssee/spectacles/paroles-musique/fred-pellerin.html)",
+            "Koriass, Sept ans de malheur: January 21, 8 p.m. · Espace Scène debout, Spect’Art Rimouski · $36, $29 for students (limited availability) · [Tickets](https://spectart.com/programmation/koriass/)",
+            "Dominique Fils-Aimé, The Sunshine Tour: January 22, 8 p.m. · Centre culturel Desjardins, Joliette · $46 regular, $40.45 for members, $29.25 for ages 18 and under · [Tickets](https://www.spectaclesjoliette.com/spectacle/dominique-fils-aime-16)",
+            "FLIP Fabrique, Rattrape-moi: January 22, 8 p.m. · Centre des arts de Baie-Comeau · [Box office](https://centredesartsbc.tuxedobillet.com/Centre%20des%20arts/flip-fabrique_)",
+            "Stephen Barry Band, 50 ans de Blues: January 22, 8 p.m. · L’Anglicane, Lévis · $40, or $35 for ages 30 and under · [Tickets](https://espacedcl.ca/evenements/stephen-barry-band-22-janvier-2027-20h/)",
+            "Matt Lang, Ain’t That Bad: January 23, 8 p.m. · Le Carré 150, Victoriaville · $62 regular, $57.50 for members · [Tickets](https://lecarre150.com/spectacles/matt-lang-aint-that-bad/?rid=13416)",
+            "Jonny Arsenault, Les aurores: January 23 · Gaspé · Presented by the Centre de Création Diffusion de Gaspé · [Presenter’s calendar](https://centredecreationdiffusiondegaspe.com)",
+            "Viviane Audet, Le piano et le torrent: January 24, 4 p.m. · Salle Philippe-Filion, Centre des arts de Shawinigan · $41 · [Tickets](https://spectacleshawinigan.ca/programmation/musique/viviane-audet-le-piano-et-le-torrent-2/)",
+            "Mélodies nomades: January 26, 7:30 p.m. · Théâtre du cuivre, Rouyn-Noranda · CordaVox Duo (Bruno Gauthier-Bellerose, guitar, and Lucie St-Martin, soprano) · [Concert details](https://jmcanada.ca/en/concerts/cordavox-duo/)",
+            "Before you go: lineups, times and prices can change, so check each organizer’s website before you head out.",
+          ],
+        },
+        {
+          heading: "Your turn",
+          paragraphs: [
+            "Pick one show close to home and one that is a little further away. Then grab your warmest mittens and go. Who are you going to see this January?",
+          ],
+        },
+      ],
+      tagline: "When you show up early for the opening act, you are helping an artist get the next gig.",
+    },
+  },
+  {
     slug: "igloofest-2027-vedettes-talents-locaux",
     published: "2026-12-21",
     tone: "ph-2",
