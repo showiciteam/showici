@@ -9,6 +9,21 @@ import { SITE_URL } from "@/lib/site";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
+/** Turns [text](https://…) in an article paragraph into an outside link that opens in a new tab. */
+function withLinks(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g);
+  return parts.map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+    return m ? (
+      <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer" className="font-semibold">
+        {m[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang, slug } = await params;
   const article = getNewsArticle(slug);
@@ -74,7 +89,7 @@ export default async function NewsArticlePage({ params }: { params: Params }) {
           {a.sections.map((section, i) => (
             <section key={section.heading ?? i}>
               {section.heading && <h2 className="h-display mb-3 mt-10 text-[26px] leading-tight text-ink">{section.heading}</h2>}
-              {section.paragraphs.map((p) => <p key={p} className="mt-4">{p}</p>)}
+              {section.paragraphs.map((p) => <p key={p} className="mt-4">{withLinks(p)}</p>)}
               {section.photo && (
                 <figure className="mt-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
