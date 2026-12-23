@@ -32,17 +32,17 @@ export default async function NewsPage({ params }: { params: Promise<{ lang: str
       </div>
 
       {featured && (
-        <Link href={`/news/${featured.slug}`} className="card flex flex-wrap items-center gap-7 overflow-hidden text-ink no-underline hover:text-ink">
+        <Link href={`/news/${featured.slug}`} className="card flex flex-wrap items-center gap-x-7 gap-y-0 overflow-hidden text-ink no-underline hover:text-ink">
           {featured.image ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={featured.image} alt={featured[lang].imageAlt ?? ""} className="min-h-[340px] w-0 min-w-0 flex-[1_1_480px] self-stretch object-cover" />
+            <img src={featured.image} alt={featured[lang].imageAlt ?? ""} className="m-4 aspect-video w-0 min-w-0 flex-[1.3_1_520px] self-center rounded-xl object-cover" />
           ) : (
             <Placeholder tone={featured.tone} className="min-h-[340px] flex-[1_1_480px] self-stretch" />
           )}
           <div className="flex flex-[1_1_380px] flex-col gap-3 py-7 pl-1 pr-8">
             <span className="eyebrow">{featured[lang].category}</span>
             <span className="h-display text-4xl leading-tight">{featured[lang].title}</span>
-            <span className="text-[17px] leading-relaxed text-slate">{featured[lang].dek}</span>
+            <span className="line-clamp-4 text-[17px] leading-relaxed text-slate">{featured[lang].dek}</span>
             <span className="text-sm text-muted">{featured[lang].date} · {featured[lang].read}</span>
           </div>
         </Link>
@@ -54,9 +54,9 @@ export default async function NewsPage({ params }: { params: Promise<{ lang: str
             <Link key={a.slug} href={`/news/${a.slug}`} className="flex flex-wrap items-center gap-5 border-t border-line py-5 text-ink no-underline hover:text-ink">
               {a.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={a.image} alt={a[lang].imageAlt ?? ""} loading="lazy" className="aspect-[16/10] w-[200px] flex-none rounded-xl object-cover" />
+                <img src={a.image} alt={a[lang].imageAlt ?? ""} loading="lazy" className="aspect-video w-[200px] flex-none rounded-xl object-cover" />
               ) : (
-                <Placeholder tone={a.tone} className="aspect-[16/10] w-[200px] flex-none rounded-xl" />
+                <Placeholder tone={a.tone} className="aspect-video w-[200px] flex-none rounded-xl" />
               )}
               <div className="flex flex-[1_1_260px] flex-col gap-1.5">
                 <span className="eyebrow">{a[lang].category}</span>
