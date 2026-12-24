@@ -54,7 +54,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         {
           paragraphs: [
             "Imaginez. Une chaude soirée de juin au centre-ville, une scène gratuite et une foule qui chante chaque mot en français. Un soir de juillet sur les plaines d’Abraham, avec des dizaines de milliers de personnes qui attendent que les lumières s’éteignent. Une nuit sur une île du Saint-Laurent, avec les gratte-ciel de Montréal qui scintillent derrière la scène. Et une petite ville de Charlevoix où un groupe pourrait se mettre à jouer sur un balcon, juste au-dessus de votre tête.",
-            "Voilà l’été 2027 au Québec. Cinq festivals, environ sept semaines et plus de musique que vous pourrez jamais en voir. Certaines programmations sont déjà connues, d’autres restent secrètes, et chacun de ces festivals mérite qu’on planifie son été autour. Voici ce qui s’en vient, qui sera sur scène et comment profiter au maximum de chaque soirée.",
+            "Voilà l’été 2027 au Québec. Cinq festivals, environ sept semaines et plus de musique que vous pourrez jamais en voir. Certaines programmations sont déjà connues, d’autres restent secrètes, et chacun de ces festivals mérite qu’on planifie son été en fonction de lui. Voici ce qui s’en vient, qui sera sur scène et comment profiter au maximum de chaque soirée.",
             "Que vous soyez un habitué des festivals avec une collection de bracelets ou quelqu’un qui répète toujours « peut-être l’an prochain », voici votre signe. L’an prochain, c’est bientôt. Servez-vous un café, ouvrez votre calendrier et planifions le meilleur été que le Québec a à offrir.",
           ],
         },
@@ -128,7 +128,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
             "Le secret que tout le monde adore: Les spectacles-surprises. Des artistes surgissent là où on s’y attend le moins: sur un balcon, sur les marches de l’église, dans une cour arrière, au coin d’une rue. Impossible de savoir d’où viendra la prochaine chanson, et c’est toute la magie.",
             "Qui sera sur scène: La programmation 2027 n’a pas encore été dévoilée, et l’annonce arrive habituellement au printemps. Attendez-vous à ce qui fait la force du Festif!: les noms les plus en vue de la musique québécoise, des découvertes internationales et des artistes pour qui vous craquerez dès la première chanson. Le Festif! organise aussi le Cabaret Festif!, un concours qui lance des artistes émergents du Québec; pour dénicher de nouveaux talents, cette équipe sait ce qu’elle fait.",
             "Un festival qui a du cœur: Le Festif! est fier de ses racines locales et de son approche écoresponsable. C’est le genre de festival où les bénévoles, les commerces du coin et toute la ville travaillent ensemble, et ça se sent partout où l’on marche.",
-            "Le conseil d’initié: Réservez votre hébergement dès que vous décidez d’y aller, parce que Baie-Saint-Paul est petite et se remplit vite. Téléchargez l’appli du Festif! pour ne rien manquer des dernières nouvelles. La ville est à environ 90 km de Québec, alors vous pouvez facilement combiner le tout avec votre séjour pour le FEQ.",
+            "Le conseil d’initié: Réservez votre hébergement dès que vous décidez d’y aller, parce que Baie-Saint-Paul est petite et se remplit vite. Téléchargez l’application du Festif! pour ne rien manquer des dernières nouvelles. La ville est à environ 90 km de Québec, alors vous pouvez facilement combiner le tout avec votre séjour pour le FEQ.",
           ],
         },
         {
@@ -146,13 +146,13 @@ export const NEWS_ARTICLES: NewsArticle[] = [
             "Vous voulez de la grande musique sans trop dépenser: le Jazz Fest. Les deux tiers de la programmation sont habituellement gratuits, en plein cœur du centre-ville.",
             "Vous adorez chanter en français: les Francos. Des légendes, des nouvelles voix et une foule qui connaît toutes les paroles.",
             "Vous voulez une histoire d’été à raconter pendant des années: Le Festif! Des spectacles-surprises, le charme d’une petite ville et le Saint-Laurent à vos pieds.",
-            "Et si vous n’arrivez pas à choisir? Faites-en deux. Jumelez les Francos et le Jazz Fest à Montréal, ou le FEQ et Le Festif! dans la région de Québec. Les dates s’enchaînent à merveille: Montréal en juin, Québec et Charlevoix en juillet, puis retour à Montréal pour clore l’été. Si vous avez déjà rêvé d’un voyage sur la route au cœur de l’été québécois, c’est votre année.",
+            "Et si vous n’arrivez pas à choisir? Faites-en deux. Jumelez les Francos et le Jazz Fest à Montréal, ou le FEQ et Le Festif! dans la région de Québec. Les dates s’enchaînent à merveille: Montréal en juin, Québec et Charlevoix en juillet, puis retour à Montréal pour clore l’été. Si vous avez déjà rêvé d’une balade en voiture au cœur de l’été québécois, c’est votre année.",
           ],
         },
         {
           heading: "Votre trousse de survie de festivalier",
           paragraphs: [
-            "Une belle journée de festival tient à quelques petits détails. Apportez des souliers confortables, parce que vous marcherez plus que vous pensez. Prenez un imperméable léger, car la météo estivale au Québec adore les surprises. Chargez votre cellulaire et glissez une petite batterie externe dans votre sac pour les photos, les cartes et les retrouvailles avec vos amis. Les bouchons d’oreilles sont un cadeau à votre futur vous, surtout près des gros haut-parleurs. Buvez beaucoup d’eau, mettez de la crème solaire et vérifiez toujours les règlements officiels de chaque festival avant de partir, puisque chaque site a sa propre liste de ce que vous pouvez apporter.",
+            "Une belle journée de festival tient à quelques petits détails. Apportez des souliers confortables, parce que vous marcherez plus que vous pensez. Prenez un imperméable léger, car la météo estivale au Québec adore les surprises. Chargez votre cellulaire et glissez une petite batterie portative dans votre sac pour les photos, les cartes et les retrouvailles avec vos amis. Les bouchons d’oreilles sont un cadeau à votre futur vous, surtout près des gros haut-parleurs. Buvez beaucoup d’eau, mettez de la crème solaire et vérifiez toujours les règlements officiels de chaque festival avant de partir, puisque chaque site a sa propre liste de ce que vous pouvez apporter.",
             "Surtout, laissez de la place aux surprises. Certains des meilleurs souvenirs de festival viennent du groupe dont vous n’aviez jamais entendu parler, de la scène trouvée par hasard ou de l’inconnu devenu votre compagnon de spectacle pour la soirée.",
           ],
         },
