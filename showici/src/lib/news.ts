@@ -36,7 +36,7 @@ export interface NewsArticle extends Record<Lang, NewsArticleText> {
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
     slug: "festivals-musique-quebec-2027",
-    published: "2026-12-24",
+    published: "2026-12-26",
     tone: "ph-2",
     image: "/images/festivals-musique-quebec-2027.webp",
     fr: {
@@ -45,7 +45,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       seoTitle: "5 festivals de musique à ne pas manquer au Québec en 2027",
       description: "Francos, Jazz Fest, FEQ, Le Festif! et OSHEAGA: dates, programmations, conseils d’initié et FAQ pour planifier votre été de festivals au Québec en 2027.",
       dek: "Les étés québécois sont courts. Tout le monde le sait. Alors on les fait bruyants. Cinq festivals, environ sept semaines et plus de musique que vous pourrez jamais en voir: voici ce qui s’en vient, qui sera sur scène et comment profiter de chaque soirée.",
-      date: "24 décembre 2026",
+      date: "26 décembre 2026",
       read: "10 min de lecture",
       author: "L’équipe ShowIci",
       imageAlt: "Affiche ShowIci: 5 festivals de musique à ne pas manquer au Québec en 2027",
@@ -201,7 +201,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       seoTitle: "5 must-attend music festivals in Québec in 2027",
       description: "Francos, Jazz Fest, FEQ, Le Festif! and OSHEAGA: dates, lineups, insider tips and a festival FAQ to plan your summer of music in Québec in 2027.",
       dek: "Québec summers are short. Everyone knows that. So, we make them loud. Five festivals, about seven weeks, and more music than you can possibly see: here is what is coming, who is on stage, and how to get the most out of every night.",
-      date: "December 24, 2026",
+      date: "December 26, 2026",
       read: "10 min read",
       author: "The ShowIci team",
       imageAlt: "ShowIci graphic: 5 must-attend music festivals in Québec in 2027",
