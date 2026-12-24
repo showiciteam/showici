@@ -35,6 +35,324 @@ export interface NewsArticle extends Record<Lang, NewsArticleText> {
 /** Published News articles, newest first. Each one lives at /news/<slug> (French) and /en/news/<slug> (English). */
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    slug: "festivals-musique-quebec-2027",
+    published: "2026-12-24",
+    tone: "ph-2",
+    image: "/images/festivals-musique-quebec-2027.webp",
+    fr: {
+      category: "Festivals",
+      title: "5 festivals de musique à ne pas manquer au Québec en 2027",
+      seoTitle: "5 festivals de musique à ne pas manquer au Québec en 2027",
+      description: "Francos, Jazz Fest, FEQ, Le Festif! et OSHEAGA: dates, programmations, conseils d’initié et FAQ pour planifier votre été de festivals au Québec en 2027.",
+      dek: "Les étés québécois sont courts. Tout le monde le sait. Alors on les fait bruyants. Cinq festivals, environ sept semaines et plus de musique que vous pourrez jamais en voir: voici ce qui s’en vient, qui sera sur scène et comment profiter de chaque soirée.",
+      date: "24 décembre 2026",
+      read: "10 min de lecture",
+      author: "L’équipe ShowIci",
+      imageAlt: "Affiche ShowIci: 5 festivals de musique à ne pas manquer au Québec en 2027",
+      keywords: ["festivals Québec 2027", "festivals de musique 2027", "FEQ 2027", "OSHEAGA 2027", "Festival de jazz de Montréal 2027", "Francos de Montréal 2027", "Le Festif! 2027", "été 2027 Québec"],
+      sections: [
+        {
+          paragraphs: [
+            "Imaginez. Une chaude soirée de juin au centre-ville, une scène gratuite et une foule qui chante chaque mot en français. Un soir de juillet sur les plaines d’Abraham, avec des dizaines de milliers de personnes qui attendent que les lumières s’éteignent. Une nuit sur une île du Saint-Laurent, avec les gratte-ciel de Montréal qui scintillent derrière la scène. Et une petite ville de Charlevoix où un groupe pourrait se mettre à jouer sur un balcon, juste au-dessus de votre tête.",
+            "Voilà l’été 2027 au Québec. Cinq festivals, environ sept semaines et plus de musique que vous pourrez jamais en voir. Certaines programmations sont déjà connues, d’autres restent secrètes, et chacun de ces festivals mérite qu’on planifie son été autour. Voici ce qui s’en vient, qui sera sur scène et comment profiter au maximum de chaque soirée.",
+            "Que vous soyez un habitué des festivals avec une collection de bracelets ou quelqu’un qui répète toujours « peut-être l’an prochain », voici votre signe. L’an prochain, c’est bientôt. Servez-vous un café, ouvrez votre calendrier et planifions le meilleur été que le Québec a à offrir.",
+          ],
+        },
+        {
+          heading: "En un coup d’œil",
+          paragraphs: [
+            "Festival d’été de Québec (FEQ) · Ville de Québec · 8 au 18 juillet",
+            "OSHEAGA · Montréal · 30 juillet au 1er août",
+            "Festival International de Jazz de Montréal · Montréal · 25 juin au 4 juillet",
+            "Les Francos de Montréal · Montréal · 11 au 19 juin",
+            "Le Festif! de Baie-Saint-Paul · Baie-Saint-Paul · 22 au 25 juillet",
+          ],
+        },
+        {
+          heading: "1. Festival d’été de Québec (FEQ): le grand rendez-vous",
+          paragraphs: [
+            "Du 8 au 18 juillet 2027 · Ville de Québec",
+            "L’ambiance: Onze soirs. Un seul bracelet. Toute une ville transformée en festival. Le FEQ est le plus grand événement musical extérieur au Canada, et l’édition 2027 sera la 59e. La scène principale s’installe sur les historiques plaines d’Abraham, et d’autres scènes sont réparties dans le Vieux-Québec, si bien qu’une même soirée peut vous mener d’un spectacle de stade à une petite scène à quelques rues de là. Il y a même ElectroFEQ pour les noctambules et le Petit FEQ pour les tout-petits.",
+            "Qui sera sur scène: La programmation est encore secrète, et à Québec, le dévoilement est un événement en soi. Il est habituellement dévoilé en février ou en mars. Attendez-vous au mélange pour lequel les gens font la route: des têtes d’affiche internationales sur les plaines, des favoris québécois en vedette et des artistes de la relève locale que vous serez fiers d’avoir vus les premiers. Suivez le FEQ sur les réseaux sociaux et abonnez-vous à son infolettre pour connaître la programmation dès sa sortie. Vous pourrez ainsi choisir vos soirs avant tout le monde.",
+            "Le conseil d’initié: N’attendez pas la programmation pour commencer à planifier. Les hôtels de la ville de Québec se remplissent vite en juillet, et les passes du FEQ ont l’habitude de s’envoler. Les membres Desjardins profitent d’une prévente à rabais au printemps 2027, et les passes se vendent seulement sur le site officiel du FEQ; évitez donc les sites de revente.",
+            "Faites-en une escapade: Le FEQ est la parfaite excuse pour une escapade estivale dans la ville de Québec. Passez vos journées à flâner dans les vieilles rues, à manger sur une terrasse et à admirer la vue sur le fleuve, puis dirigez-vous vers les scènes quand le soleil se couche. Le festival offre même des forfaits passe et hôtel sur son site, ce qui vous permet de tout réserver d’un coup.",
+          ],
+        },
+        {
+          heading: "2. OSHEAGA: la 20e édition à célébrer",
+          paragraphs: [
+            "Du 30 juillet au 1er août 2027 · Parc Jean-Drapeau, Montréal",
+            "L’ambiance: Trois jours sur une île, le fleuve tout autour et les gratte-ciel de Montréal qui s’illuminent derrière la scène au coucher du soleil. OSHEAGA est né en 2006, et 2027 marque sa 20e édition. Vingt éditions de pop, de rock, de hip-hop, d’indie et de musique électronique, célébrées à l’endroit même où tout a commencé. Des jalons comme celui-là, ça n’arrive pas souvent.",
+            "Qui sera sur scène: Les têtes d’affiche n’ont pas encore été annoncées, et ça fait partie du suspense. Une 20e édition est le genre de jalon pour lequel les festivals gardent leurs plus grosses surprises, alors ce dévoilement est à surveiller de près. OSHEAGA aime aussi offrir une grande scène aux artistes québécois. Arcade Fire, KAYTRANADA et Cœur de pirate y sont tous passés.",
+            "Le conseil d’initié: Abonnez-vous à l’infolettre d’OSHEAGA pour recevoir les annonces de programmation et l’accès aux préventes exclusives. Les journées avec de grosses têtes d’affiche peuvent se vendre rapidement; consultez donc la programmation et choisissez votre journée avant la mise en vente des billets. Et prenez le métro jusqu’à la station Jean-Drapeau, sur la ligne jaune. Vos pieds vous remercieront à minuit.",
+            "Plus que de la musique: OSHEAGA est un festival de musique et d’arts, et ça se voit. Entre les spectacles, vous trouverez des installations artistiques, beaucoup de choix de nourriture et de boissons, et des coins ombragés sous les arbres de l’île. C’est une journée complète, pas juste un concert: arrivez tôt, prenez votre temps et profitez de l’île avant que les têtes d’affiche prennent la scène.",
+          ],
+        },
+        {
+          heading: "3. Festival International de Jazz de Montréal: le paradis de la musique gratuite",
+          paragraphs: [
+            "Du 25 juin au 4 juillet 2027 · Quartier des spectacles, Montréal",
+            "L’ambiance: Dix jours, des centaines de concerts, et la plupart sont gratuits. Tout le Quartier des spectacles se transforme en immense salle de musique extérieure, et vous pouvez passer d’un trio de jazz à un groupe funk, puis à une soirée dansante, le tout dans la même soirée, sans dépenser un sou. 2027 marque la 47e édition, et les premiers spectacles sont déjà en vente.",
+            "Qui sera sur scène: C’est le festival où vous pouvez commencer à encercler des dates dès maintenant. Plus de 25 spectacles sont déjà annoncés.",
+            "Norah Jones donne deux soirs à la salle Wilfrid-Pelletier, les 30 juin et 1er juillet.",
+            "Samara Joy présente An Evening with Samara Joy dans la même salle le 2 juillet.",
+            "Snarky Puppy, le collectif cinq fois lauréat d’un Grammy, se produit le 26 juin.",
+            "The Flaming Lips prennent d’assaut le MTELUS le 29 juin.",
+            "Flying Lotus joue au MTELUS le 2 juillet, et George Thorogood & The Destroyers font vibrer la même salle le 28 juin.",
+            "Corinne Bailey Rae, Al Di Meola, Arthur Verocai, le Dave Holland Quintet, Glass Beams, Bon Entendeur, Charlotte Adigéry & Bolis Pupul, Jesse Cook, ainsi que Vieux Farka Touré avec Roberto Fonseca sont aussi au programme.",
+            "Les perles cachées: Certains des plus beaux moments du Jazz Fest se vivent dans les plus petites salles. Le Tord Gustavsen Trio se produit le soir d’ouverture au Théâtre Jean-Duceppe, le 25 juin. Le pianiste Jason Moran et le trompettiste Ambrose Akinmusire jouent en duo le 27 juin. Les Django Festival Allstars apportent le jazz manouche au Gesù le 29 juin, TEKE::TEKE célèbrent avec un spectacle anniversaire au Club Soda le 2 juillet, et Isaac Delusion clôt le festival au Club Soda le 4 juillet.",
+            "Les talents d’ici à ne pas manquer: Le pianiste québécois Jean-Michel Blais joue à la salle Wilfrid-Pelletier le 27 juin. The Brooks, de Montréal, lancent le festival au MTELUS le 25 juin, et BEYRIES chante au Club Soda le même soir. Le DJ et conteur Kid Koala présente The Storyville Mosquito à la Cinquième Salle pour quatre spectacles, et Clerel chante les chansons de Donny Hathaway au Gesù le 3 juillet.",
+            "Le conseil d’initié: Procurez-vous dès maintenant des billets pour les spectacles en salle que vous ne voulez pas rater, parce que les grands noms partent en premier. Ensuite, gardez quelques soirées complètement libres. La programmation complète, avec les spectacles extérieurs gratuits, sortira au printemps 2027, et les meilleures soirées du Jazz Fest sont souvent celles qu’on n’avait pas prévues.",
+          ],
+        },
+        {
+          heading: "4. Les Francos de Montréal: là où l’été commence",
+          paragraphs: [
+            "Du 11 au 19 juin 2027 · Quartier des spectacles, Montréal",
+            "L’ambiance: Les Francos donnent le coup d’envoi de la saison des festivals à Montréal, et ils le font en français, aux quatre coins de la francophonie. Pop, rap, folk, rock, électro, chanson: tout y est, et une bonne partie se passe dehors, gratuitement. 2027 marque la 38e édition, et ça ressemble à la première vraie journée d’été.",
+            "Si vous n’êtes jamais allé à un festival de musique, commencez ici. Les Francos sont faciles à aimer: au centre-ville, gratuits pour la plupart à l’extérieur, et pleins de gens venus juste pour chanter en chœur. Pas besoin de parler un français parfait. La musique fait tout le travail.",
+            "Qui sera sur scène: Les premiers noms sont dévoilés, et c’est un beau mélange de légendes et de nouvelles voix.",
+            "Claude Dubois présente son nouveau spectacle Légende à la salle Wilfrid-Pelletier le 19 juin. C’est sa seule date à Montréal.",
+            "Une soirée consacrée aux chansons de Gilles Vigneault prend l’affiche dans la même salle le 12 juin.",
+            "Dumas joue à la Cinquième Salle le 18 juin, et Stéphane Lafleur, d’Avec pas d’casque, se produit en solo au même endroit les 16 et 17 juin.",
+            "P’tit Belliveau met le party au Club Soda avec Bombe le 17 juin.",
+            "Des quatre coins du monde francophone: Suzane et Meryl au MTELUS, Carbonne au Club Soda, et Nono La Grinta, qui fait ses tout premiers Francos au MTELUS le 13 juin.",
+            "Le conseil d’initié: Réservez tôt les spectacles d’un soir seulement, parce qu’ils ne reviendront pas. Ensuite, rendez-vous simplement au centre-ville un soir de juin et suivez la musique. Certains des meilleurs souvenirs des Francos commencent par un arrêt à une scène extérieure pour une seule chanson, et on reste pour tout le spectacle.",
+          ],
+        },
+        {
+          heading: "5. Le Festif! de Baie-Saint-Paul: le festival magique",
+          paragraphs: [
+            "Du 22 au 25 juillet 2027 · Baie-Saint-Paul, Charlevoix",
+            "L’ambiance: Imaginez une ville entière qui devient un festival. Des scènes du centre-ville jusqu’au bord de l’eau, de la musique de l’après-midi jusqu’à tard dans la nuit, et le Parvis, le cœur du festival, qui bourdonne entre les spectacles. Le Festif! est le plus petit festival de cette liste, et celui dont on parle le plus en rentrant à la maison. 2027 marque sa 18e édition.",
+            "Le secret que tout le monde adore: Les spectacles-surprises. Des artistes surgissent là où on s’y attend le moins: sur un balcon, sur les marches de l’église, dans une cour arrière, au coin d’une rue. Impossible de savoir d’où viendra la prochaine chanson, et c’est toute la magie.",
+            "Qui sera sur scène: La programmation 2027 n’a pas encore été dévoilée, et l’annonce arrive habituellement au printemps. Attendez-vous à ce qui fait la force du Festif!: les noms les plus en vue de la musique québécoise, des découvertes internationales et des artistes pour qui vous craquerez dès la première chanson. Le Festif! organise aussi le Cabaret Festif!, un concours qui lance des artistes émergents du Québec; pour dénicher de nouveaux talents, cette équipe sait ce qu’elle fait.",
+            "Un festival qui a du cœur: Le Festif! est fier de ses racines locales et de son approche écoresponsable. C’est le genre de festival où les bénévoles, les commerces du coin et toute la ville travaillent ensemble, et ça se sent partout où l’on marche.",
+            "Le conseil d’initié: Réservez votre hébergement dès que vous décidez d’y aller, parce que Baie-Saint-Paul est petite et se remplit vite. Téléchargez l’appli du Festif! pour ne rien manquer des dernières nouvelles. La ville est à environ 90 km de Québec, alors vous pouvez facilement combiner le tout avec votre séjour pour le FEQ.",
+          ],
+        },
+        {
+          heading: "Un nom à surveiller en 2027",
+          paragraphs: [
+            "S’il y a un artiste qui résume la musique québécoise en ce moment, c’est Angine de Poitrine. Le duo du Saguenay est l’un des groupes dont on parle le plus dans la province, tout juste couronné de six prix Félix au gala de l’ADISQ 2026. Il n’a pas encore été annoncé dans l’un ou l’autre de ces festivals. Mais gardez l’œil ouvert à chaque dévoilement de programmation, parce que si son nom apparaît, les billets ne feront pas long feu.",
+          ],
+        },
+        {
+          heading: "Quel festival est fait pour vous?",
+          paragraphs: [
+            "Vous ne savez pas par où commencer? Voici un petit guide.",
+            "Vous aimez les grosses soirées et les foules: le FEQ. Onze soirs de têtes d’affiche sur les plaines d’Abraham, c’est difficile à battre.",
+            "Vous voulez découvrir la prochaine grande révélation: OSHEAGA. Venez pour les têtes d’affiche, repartez avec cinq nouveaux artistes préférés.",
+            "Vous voulez de la grande musique sans trop dépenser: le Jazz Fest. Les deux tiers de la programmation sont habituellement gratuits, en plein cœur du centre-ville.",
+            "Vous adorez chanter en français: les Francos. Des légendes, des nouvelles voix et une foule qui connaît toutes les paroles.",
+            "Vous voulez une histoire d’été à raconter pendant des années: Le Festif! Des spectacles-surprises, le charme d’une petite ville et le Saint-Laurent à vos pieds.",
+            "Et si vous n’arrivez pas à choisir? Faites-en deux. Jumelez les Francos et le Jazz Fest à Montréal, ou le FEQ et Le Festif! dans la région de Québec. Les dates s’enchaînent à merveille: Montréal en juin, Québec et Charlevoix en juillet, puis retour à Montréal pour clore l’été. Si vous avez déjà rêvé d’un voyage sur la route au cœur de l’été québécois, c’est votre année.",
+          ],
+        },
+        {
+          heading: "Votre trousse de survie de festivalier",
+          paragraphs: [
+            "Une belle journée de festival tient à quelques petits détails. Apportez des souliers confortables, parce que vous marcherez plus que vous pensez. Prenez un imperméable léger, car la météo estivale au Québec adore les surprises. Chargez votre cellulaire et glissez une petite batterie externe dans votre sac pour les photos, les cartes et les retrouvailles avec vos amis. Les bouchons d’oreilles sont un cadeau à votre futur vous, surtout près des gros haut-parleurs. Buvez beaucoup d’eau, mettez de la crème solaire et vérifiez toujours les règlements officiels de chaque festival avant de partir, puisque chaque site a sa propre liste de ce que vous pouvez apporter.",
+            "Surtout, laissez de la place aux surprises. Certains des meilleurs souvenirs de festival viennent du groupe dont vous n’aviez jamais entendu parler, de la scène trouvée par hasard ou de l’inconnu devenu votre compagnon de spectacle pour la soirée.",
+          ],
+        },
+        {
+          heading: "FAQ des festivals: vos questions, nos réponses",
+          paragraphs: [
+            "Puis-je me faire rembourser ou échanger mon billet? Dans la plupart des cas, non. Les billets de festival sont habituellement non remboursables. Le Festif! précise clairement que ses billets ne peuvent être ni échangés ni remboursés; vérifiez donc la politique de chaque festival avant d’acheter et assurez-vous que vos dates conviennent.",
+            "Comment présenter mon billet à l’entrée? Ça dépend du festival. Au FEQ, vous activez votre passe dans votre compte FEQ, qui contient aussi vos billets mobiles. Au Festif!, les passes sont remises sous forme de bracelet. Une fois le bracelet au poignet, gardez-le: un bracelet coupé ou abîmé ne vous donnera pas accès au site. Pour les spectacles en salle au Jazz Fest et aux Francos, vous présentez votre billet à la porte de la salle.",
+            "Puis-je emmener mes enfants? Oui, et ils entrent souvent gratuitement. Au FEQ, les enfants de 10 ans et moins n’ont pas besoin de bracelet pour les zones d’accès général, pourvu qu’ils soient accompagnés d’un adulte (maximum de deux enfants par adulte). OSHEAGA a déjà admis gratuitement les enfants de 10 ans et moins accompagnés d’un adulte muni d’un billet; vérifiez sa politique 2027 avant de partir. Au Festif!, les enfants de 10 ans et moins entrent gratuitement à toutes les scènes, sauf au Bus Festif! Menaud, réservé aux 18 ans et plus. À la Place des Arts, chaque enfant doit avoir un billet. Les enfants de moins de deux ans assis sur les genoux d’un adulte sont généralement admis gratuitement, à moins que l’organisateur ne précise autrement; allez chercher leur billet gratuit à la billetterie. Prévoyez une protection auditive pour les tout-petits et, au FEQ, sachez que seules les poussettes-parapluies compactes sont permises sur les plaines d’Abraham.",
+            "Puis-je partager ma passe avec un ami? Au FEQ, oui. La passe n’est pas nominative, et le festival vous encourage à la prêter à vos amis et à votre famille. Au Festif!, non. Les passes ne peuvent pas être partagées, d’où le bracelet.",
+            "Peut-on profiter d’un festival sans acheter de billet? Absolument. Le Jazz Fest et les Francos sont réputés pour leurs spectacles extérieurs gratuits, et Le Festif! offre de nombreux spectacles gratuits dans toute la ville. Dans les dernières éditions, le FEQ a aussi proposé des scènes en accès libre dans la ville. Gratuit ne veut pas dire petit: certaines des plus belles soirées de l’été se passent là.",
+            "Et s’il pleut? Un peu de pluie arrête rarement la musique. La plupart des festivals extérieurs ont lieu beau temps, mauvais temps, même si des conditions météo sévères peuvent causer des retards, des changements de lieu ou des annulations. Prenez un imperméable léger et suivez les annonces officielles du festival. Laissez le parapluie à la maison pour Le Festif!, car les parapluies sont interdits sur ses sites.",
+            "Où acheter mes billets? Toujours sur le site officiel du festival ou chez son partenaire de billetterie officiel. Le FEQ avertit que les passes affichées en ligne avant la mise en vente officielle, ou encore offertes une fois le festival complet, viennent de revendeurs. Les faux billets et les billets à prix gonflé existent bel et bien, et c’est le moyen le plus rapide de gâcher une soirée de festival.",
+          ],
+        },
+        {
+          heading: "Pourquoi c’est important",
+          paragraphs: [
+            "Ces festivals sont les endroits où les rêves grandissent. L’artiste qui chante sur une scène gratuite en juin pourrait être en tête d’affiche sur les plaines d’Abraham dans quelques étés. Chaque fois que vous arrivez tôt pour voir une première partie ou que vous vous arrêtez à une petite scène dont vous n’avez jamais entendu parler, vous aidez un artiste québécois à franchir l’étape suivante.",
+            "Alors, cet été, choisissez au moins un spectacle d’un artiste que vous ne connaissez pas encore. Suivez-le ensuite. Parlez-en à un ami. C’est comme ça que naît le prochain grand nom du Québec.",
+          ],
+        },
+        {
+          heading: "Les détails à retenir",
+          paragraphs: [
+            "Les Francos de Montréal: du 11 au 19 juin · Quartier des spectacles, Montréal · 38e édition · Programmation à ce jour: Claude Dubois, Dumas, Stéphane Lafleur, P’tit Belliveau, Suzane, Meryl, Carbonne, Nono La Grinta et un hommage à Gilles Vigneault · Billets: spectacles en salle en vente maintenant, plusieurs spectacles extérieurs gratuits · [francosmontreal.com/fr](https://francosmontreal.com/fr)",
+            "Festival International de Jazz de Montréal: du 25 juin au 4 juillet · Quartier des spectacles et Place des Arts · 47e édition · Programmation à ce jour: Norah Jones, Samara Joy, Snarky Puppy, The Flaming Lips, Flying Lotus, Jean-Michel Blais, The Brooks, BEYRIES, Kid Koala et plus encore · Billets: spectacles en salle en vente maintenant, la plupart des spectacles extérieurs gratuits · [montrealjazzfest.com](https://montrealjazzfest.com)",
+            "Festival d’été de Québec: du 8 au 18 juillet · plaines d’Abraham et scènes un peu partout dans la ville de Québec · 59e édition · Programmation: à annoncer · Billets: une passe pour les 11 jours, vendue seulement sur le site officiel, avec une prévente Desjardins au printemps 2027 · [www.feq.ca](https://www.feq.ca)",
+            "Le Festif! de Baie-Saint-Paul: du 22 au 25 juillet · centre-ville de Baie-Saint-Paul, Charlevoix · 18e édition · Programmation: à annoncer · Billets: sur le site officiel, avec de nombreux spectacles gratuits dans la ville · [www.lefestif.ca](https://www.lefestif.ca)",
+            "OSHEAGA: du 30 juillet au 1er août · parc Jean-Drapeau, Montréal · 20e édition · Programmation: à annoncer · Billets: inscrivez-vous à l’infolettre pour les préventes exclusives · [osheaga.com/fr](https://osheaga.com/fr)",
+            "Avant de partir: Les programmations, les prix, les politiques d’âge et les dates de mise en vente viennent de chaque festival. Consultez les sites officiels et abonnez-vous aux infolettres. N’achetez vos passes et vos billets qu’auprès de sources officielles.",
+          ],
+        },
+        {
+          heading: "À vous de jouer",
+          paragraphs: [
+            "Choisissez un festival que vous savez que vous aimez et un que vous n’avez jamais essayé. Notez les dates, abonnez-vous aux infolettres et préparez-vous, car les dévoilements de programmation s’en viennent. Lequel est sur votre liste pour l’été 2027?",
+          ],
+        },
+      ],
+      tagline: "Les grands noms font vendre des billets. Ce sont les artistes d’ici qui nous font revenir.",
+    },
+    en: {
+      category: "Festivals",
+      title: "5 Must-Attend Music Festivals in Québec in 2027",
+      seoTitle: "5 must-attend music festivals in Québec in 2027",
+      description: "Francos, Jazz Fest, FEQ, Le Festif! and OSHEAGA: dates, lineups, insider tips and a festival FAQ to plan your summer of music in Québec in 2027.",
+      dek: "Québec summers are short. Everyone knows that. So, we make them loud. Five festivals, about seven weeks, and more music than you can possibly see: here is what is coming, who is on stage, and how to get the most out of every night.",
+      date: "December 24, 2026",
+      read: "10 min read",
+      author: "The ShowIci team",
+      imageAlt: "ShowIci graphic: 5 must-attend music festivals in Québec in 2027",
+      keywords: ["Québec festivals 2027", "music festivals 2027", "FEQ 2027", "OSHEAGA 2027", "Montréal Jazz Festival 2027", "Francos de Montréal 2027", "Le Festif! 2027", "Québec summer 2027"],
+      sections: [
+        {
+          paragraphs: [
+            "Picture it. A warm June night downtown, a free stage, and a crowd singing every word in French. A July evening on the Plains of Abraham, with tens of thousands of people waiting for the lights to drop. A night on an island in the St. Lawrence, the Montréal skyline glowing behind the stage. And a small town in Charlevoix where a band might start playing on a balcony right above your head.",
+            "That is summer 2027 in Québec. Five festivals, about seven weeks, and more music than you can possibly see. Some lineups are already out, some are still secret, and every one of these festivals is worth planning your summer around. Here is what is coming, who is on stage, and how to get the most out of every night.",
+            "Whether you are a festival veteran with a wristband collection or someone who has always said, “maybe next year,” this is your sign. Next year is just around the corner. Grab a coffee, open your calendar, and let’s plan the best summer Québec has to offer.",
+          ],
+        },
+        {
+          heading: "At a glance",
+          paragraphs: [
+            "Festival d’été de Québec (FEQ) · Québec City · July 8 to 18",
+            "OSHEAGA · Montréal · July 30 to August 1",
+            "Festival International de Jazz de Montréal · Montréal · June 25 to July 4",
+            "Les Francos de Montréal · Montréal · June 11 to 19",
+            "Le Festif! de Baie-Saint-Paul · Baie-Saint-Paul · July 22 to 25",
+          ],
+        },
+        {
+          heading: "1. Festival d’été de Québec (FEQ): the big one",
+          paragraphs: [
+            "July 8 to 18, 2027 · Québec City",
+            "The vibe: Eleven nights. One wristband. A whole city turned into a festival. The FEQ is Canada’s largest outdoor music event, and 2027 marks its 59th edition. The main stage sits on the historic Plains of Abraham, and more stages are spread around Old Québec, so one night can take you from a stadium-sized show to a smaller stage a few streets away. There is even ElectroFEQ for the night owls and Petit FEQ for the little ones.",
+            "Who’s on stage: The lineup is still under wraps, and in Québec City, the reveal is an event in itself. It usually drops in February or March. Expect the FEQ mix people travel for: global headliners on the Plains, Québec favourites in prime time, and rising local artists you will brag about having seen first. Follow the FEQ on social media and sign up for its newsletter so you hear about the lineup the day it comes out. Then you can choose your nights before everyone else.",
+            "Insider tip: Do not wait for the lineup to start planning. Hotels in Québec City fill up fast in July, and FEQ passes have a habit of selling out. Desjardins members get a discounted presale in spring 2027, and passes are sold only on the official FEQ website, so skip the resale sites.",
+            "Make it a getaway: The FEQ is the perfect excuse for a summer trip to Québec City. Spend your days wandering the old streets, eating on a terrace and catching the view from the river, then head to the stages when the sun goes down. The festival even offers pass-and-hotel packages on its website, so you can book the whole trip in one go.",
+          ],
+        },
+        {
+          heading: "2. OSHEAGA: celebrating its 20th edition",
+          paragraphs: [
+            "July 30 to August 1, 2027 · Parc Jean-Drapeau, Montréal",
+            "The vibe: Three days on an island, the river all around you, and the Montréal skyline lighting up behind the stage at sunset. OSHEAGA started in 2006, and 2027 is its 20th edition. Twenty editions of pop, rock, hip-hop, indie and electronic music, celebrated right where it all began. Milestones like this do not come around often.",
+            "Who’s on stage: The headliners have not been announced yet, and that is part of the thrill. A 20th edition is the kind of milestone festivals save their biggest surprises for, so this is one reveal to watch closely. OSHEAGA also loves to give Québec artists a big stage. Arcade Fire, KAYTRANADA and Cœur de pirate have all played it.",
+            "Insider tip: Sign up for the OSHEAGA newsletter to receive lineup announcements and access to exclusive presales. Days featuring major headliners can sell out quickly, so check the lineup and pick your day before tickets go on sale. And take the metro to Jean-Drapeau station on the Yellow line. Your feet will thank you at midnight.",
+            "More than music: OSHEAGA is a music and arts festival, and it shows. Between sets, you will find art installations, plenty of food and drinks, and shady spots under the trees of the island. It is a full day out, not just a concert, so come early, take your time, and enjoy the island before the headliners take over.",
+          ],
+        },
+        {
+          heading: "3. Festival International de Jazz de Montréal: the free-music paradise",
+          paragraphs: [
+            "June 25 to July 4, 2027 · Quartier des spectacles, Montréal",
+            "The vibe: Ten days, hundreds of concerts, and most of them free. The whole Quartier des spectacles turns into one big outdoor music room, and you can drift from a jazz trio to a funk band to a dance party in a single evening without spending a dollar. 2027 is the 47th edition, and the first shows are already on sale.",
+            "Who’s on stage: This is the festival where you can start circling dates right now. More than 25 shows are already announced.",
+            "Norah Jones plays two nights at the Salle Wilfrid-Pelletier, June 30 and July 1.",
+            "Samara Joy brings An Evening with Samara Joy to the same hall on July 2.",
+            "Snarky Puppy, the five-time Grammy-winning collective, plays June 26.",
+            "The Flaming Lips take over MTELUS on June 29.",
+            "Flying Lotus plays MTELUS on July 2, and George Thorogood & The Destroyers rock the same room on June 28.",
+            "Corinne Bailey Rae, Al Di Meola, Arthur Verocai, the Dave Holland Quintet, Glass Beams, Bon Entendeur, Charlotte Adigéry & Bolis Pupul, Jesse Cook, and Vieux Farka Touré with Roberto Fonseca are also coming.",
+            "Hidden gems: Some of the best Jazz Fest moments happen in the smaller rooms. The Tord Gustavsen Trio performs on opening night at Théâtre Jean-Duceppe on June 25. Pianist Jason Moran and trumpeter Ambrose Akinmusire play as a duo on June 27. The Django Festival Allstars bring gypsy jazz to the Gesù on June 29, TEKE::TEKE celebrate with an anniversary show at Club Soda on July 2, and Isaac Delusion closes the festival at Club Soda on July 4.",
+            "Local stars to catch: Québec pianist Jean-Michel Blais plays the Salle Wilfrid-Pelletier on June 27. Montréal’s The Brooks kick off the festival at MTELUS on June 25, and BEYRIES sings at Club Soda the same night. DJ and storyteller Kid Koala brings The Storyville Mosquito to the Cinquième Salle for four shows, and Clerel sings the songs of Donny Hathaway at the Gesù on July 3.",
+            "Insider tip: Grab tickets now for the indoor shows you cannot miss, because the big names go first. Then leave a few evenings completely open. The full program, free outdoor shows included, comes out in spring 2027, and the best Jazz Fest nights are often the ones you never planned.",
+          ],
+        },
+        {
+          heading: "4. Les Francos de Montréal: where summer starts",
+          paragraphs: [
+            "June 11 to 19, 2027 · Quartier des spectacles, Montréal",
+            "The vibe: The Francos kick off Montréal’s festival season, and they do it in French, from every corner of the francophone world. Pop, rap, folk, rock, electro, chanson: it is all here, much of it outdoors and free. 2027 is the 38th edition, and it feels like the first real day of summer.",
+            "If you have never been to a music festival, start here. The Francos are easy to love: downtown, mostly free outdoors, and full of people who came just to sing along. You do not need to speak perfect French. The music does all the talking.",
+            "Who’s on stage: The first names are out, and they are a beautiful mix of legends and new voices.",
+            "Claude Dubois brings his new show Légende to the Salle Wilfrid-Pelletier on June 19. It is his only Montréal date.",
+            "A night celebrating the songs of Gilles Vigneault takes over the same hall on June 12.",
+            "Dumas plays the Cinquième Salle on June 18, and Stéphane Lafleur of Avec pas d’casque performs solo there on June 16 and 17.",
+            "P’tit Belliveau brings the party to Club Soda with Bombe on June 17.",
+            "From across the French-speaking world: Suzane and Meryl at MTELUS, Carbonne at Club Soda, and Nono La Grinta, who plays his very first Francos at MTELUS on June 13.",
+            "Insider tip: Book the one-night-only shows early, because they will not come back. Then simply head downtown on a June evening and follow the music. Some of the best Francos memories start with stopping at an outdoor stage for one song and staying for the whole set.",
+          ],
+        },
+        {
+          heading: "5. Le Festif! de Baie-Saint-Paul: the magic one",
+          paragraphs: [
+            "July 22 to 25, 2027 · Baie-Saint-Paul, Charlevoix",
+            "The vibe: Imagine a whole town becoming a festival. Stages from downtown to the waterfront, music from the afternoon until late at night, and the Parvis, the heart of the festival, buzzing between shows. Le Festif! is the smallest festival on this list and the one people talk about most when they get home. 2027 is its 18th edition.",
+            "The secret everyone loves: The surprise shows. Artists pop up where you least expect them: on a balcony, on the church steps, in someone’s backyard, at a street corner. You never know where the next song will come from, and that is the whole magic.",
+            "Who’s on stage: The 2027 lineup has not been revealed yet, and the reveal usually comes in spring. Expect what Le Festif! does best: the hottest names in Québec music, international discoveries, and artists you will fall for on the spot. Le Festif! also runs the Cabaret Festif!, a competition that launches emerging Québec artists, so when it comes to spotting new talent, this team knows what it is doing.",
+            "A festival with a heart: Le Festif! is proud of its local roots and its eco-responsible approach. It is the kind of festival where volunteers, local businesses and the whole town work together, and you can feel it everywhere you walk.",
+            "Insider tip: Book where you will sleep the moment you decide to go, because Baie-Saint-Paul is small and fills up fast. Download the Le Festif! app so you never miss the latest news. It is about 90 km from Québec City, so you can easily pair it with FEQ week.",
+          ],
+        },
+        {
+          heading: "One name to watch in 2027",
+          paragraphs: [
+            "If one artist sums up Québec music right now, it is Angine de Poitrine. The Saguenay duo is one of the most talked-about acts in the province, fresh from winning six Félix awards at the 2026 ADISQ celebrations. They have not been announced for any of these festivals yet. But keep an eye on every lineup reveal, because if their name shows up, those tickets will not last.",
+          ],
+        },
+        {
+          heading: "Which festival is right for you?",
+          paragraphs: [
+            "Not sure where to start? Here is a quick guide.",
+            "You love big nights and big crowds: the FEQ. Eleven nights of headliners on the Plains of Abraham is hard to beat.",
+            "You want to discover the next big thing: OSHEAGA. Come for the headliners, leave with five new favourite artists.",
+            "You want great music without spending much: Jazz Fest. Two-thirds of the program is usually free, right in the heart of downtown.",
+            "You love singing along in French: the Francos. Legends, new voices and a downtown crowd that knows every word.",
+            "You want a summer story you will tell for years: Le Festif! Surprise shows, small-town charm and the St. Lawrence at your feet.",
+            "And if you cannot choose? Do two. Pair the Francos with Jazz Fest in Montréal, or the FEQ with Le Festif! in the Québec City region. The dates line up beautifully: Montréal in June, Québec City and Charlevoix in July, and back to Montréal to close it out. If you have ever dreamed of a Québec summer road trip, this is your year.",
+          ],
+        },
+        {
+          heading: "Your festival survival kit",
+          paragraphs: [
+            "A great festival day comes down to a few small things. Pack comfortable shoes, because you will walk more than you think. Bring a light rain jacket, since Québec summer weather loves a surprise. Charge your phone and carry a small power bank for photos, maps, and meeting up with friends. Earplugs are a gift to your future self, especially near the big speakers. Drink plenty of water, wear sunscreen, and always check each festival’s official rules before you go, since every site has its own list of what you can bring.",
+            "Most of all, leave room for surprises. Some of the best festival memories come from the band you had never heard of, the stage you found by accident, or the stranger who became your concert buddy for the night.",
+          ],
+        },
+        {
+          heading: "Festival FAQ: your questions, answered",
+          paragraphs: [
+            "Can I get a refund or exchange my ticket? In most cases, no. Festival tickets are usually final sale. Le Festif! says clearly that its tickets cannot be exchanged or refunded, so check each festival’s policy before you buy and make sure your dates work.",
+            "How do I show my ticket at the gate? It depends on the festival. At the FEQ, you activate your pass in your FEQ account, which also holds your mobile tickets. At Le Festif!, passes come as a wristband. Once it is on your wrist, keep it there, because a cut or damaged wristband will not get you in. For indoor shows at Jazz Fest and the Francos, you show your ticket at the venue door.",
+            "Can I bring my kids? Yes, and they often get in free. At the FEQ, children aged 10 and under do not need a wristband for general admission areas, as long as they are with an adult (a maximum of two children per adult). OSHEAGA has previously admitted children aged 10 and under free with a ticketed adult. Check its 2027 policy before you go. At Le Festif!, children aged 10 and under get in free at all stages, except for the Bus Festif! Menaud, which is reserved for those aged 18 and over. At Place des Arts, every child needs a ticket. Children under two sitting on an adult’s lap are generally admitted free unless the organizer specifies otherwise. Pick up their complimentary ticket at the box office. Bring ear protection for little ones, and at the FEQ, only compact umbrella strollers are allowed on the Plains of Abraham.",
+            "Can I share my pass with a friend? At the FEQ, yes. The pass is not personal, and the festival encourages you to lend it to friends and family. At Le Festif!, no. Passes cannot be shared, which is why they come on a wristband.",
+            "Can I enjoy a festival without buying a ticket? Absolutely. Jazz Fest and the Francos are famous for their free outdoor shows, and Le Festif! has many free shows around town. In recent editions, the FEQ has also had stages with free access in the city. Free does not mean small: some of the best nights of the summer happen there.",
+            "What if it rains? A little rain rarely stops the music. Most outdoor festivals continue rain or shine, although severe weather may cause delays, relocations or cancellations. Pack a light rain jacket and keep an eye on official festival announcements. Leave the umbrella at home for Le Festif!, because umbrellas are not allowed on its sites.",
+            "Where should I buy tickets? Always from the official festival website or its official ticket partner. The FEQ warns that passes listed online before the official sale, or still for sale after a sellout, come from resellers. Fake and overpriced tickets are real, and they are the fastest way to ruin a festival night.",
+          ],
+        },
+        {
+          heading: "Why it matters",
+          paragraphs: [
+            "These festivals are where dreams get bigger. The singer on a free stage this June could be headlining the Plains of Abraham a few summers from now. Every time you show up early for an opening act or stop at a small stage you have never heard of, you help a Québec artist get to the next stage.",
+            "So, this summer, pick at least one show by an artist you do not know yet. Follow them after. Tell a friend. That is how Québec’s next big name gets made.",
+          ],
+        },
+        {
+          heading: "Key details",
+          paragraphs: [
+            "Les Francos de Montréal: June 11 to 19 · Quartier des spectacles, Montréal · 38th edition · Lineup so far: Claude Dubois, Dumas, Stéphane Lafleur, P’tit Belliveau, Suzane, Meryl, Carbonne, Nono La Grinta and a Gilles Vigneault tribute · Tickets: indoor shows on sale now, many outdoor shows free · [francosmontreal.com/fr](https://francosmontreal.com/fr)",
+            "Festival International de Jazz de Montréal: June 25 to July 4 · Quartier des spectacles and Place des Arts · 47th edition · Lineup so far: Norah Jones, Samara Joy, Snarky Puppy, The Flaming Lips, Flying Lotus, Jean-Michel Blais, The Brooks, BEYRIES, Kid Koala and more · Tickets: indoor shows on sale now, most outdoor shows free · [montrealjazzfest.com/en/program/artists](https://montrealjazzfest.com/en/program/artists)",
+            "Festival d’été de Québec: July 8 to 18 · Plains of Abraham and stages across Québec City · 59th edition · Lineup: to be announced · Tickets: one pass for all 11 days, sold only on the official site, Desjardins presale in spring 2027 · [www.feq.ca/en](https://www.feq.ca/en)",
+            "Le Festif! de Baie-Saint-Paul: July 22 to 25 · Downtown Baie-Saint-Paul, Charlevoix · 18th edition · Lineup: to be announced · Tickets: on the official site, with many free shows around town · [www.lefestif.ca](https://www.lefestif.ca)",
+            "OSHEAGA: July 30 to August 1 · Parc Jean-Drapeau, Montréal · 20th edition · Lineup: to be announced · Tickets: sign up for the newsletter for exclusive presales · [osheaga.com/en](https://osheaga.com/en)",
+            "Before you go: Lineups, prices, age policies and sale dates come from each festival, so check the official websites and sign up for their newsletters. Buy passes and tickets only from official sources.",
+          ],
+        },
+        {
+          heading: "Your turn",
+          paragraphs: [
+            "Pick one festival you know you love and one you have never tried. Mark the dates, sign up for the newsletters, and get ready, because the lineup reveals are coming. Which one is on your list for summer 2027?",
+          ],
+        },
+      ],
+      tagline: "Big names sell tickets. Local artists are the reason we keep coming back.",
+    },
+  },
+  {
     slug: "spectacles-quebec-janvier-2027",
     published: "2026-12-22",
     tone: "ph-1",
